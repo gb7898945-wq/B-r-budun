@@ -72,14 +72,8 @@ Arazi: kuzeyde Hangay Dağları yükselir, güneye doğru vadi açılır. Ağaç
 5. Katun onu misafir eder, ama önce ateşten atlamasını ister
 6. Atlarken bir hatıra parlar: yere düşen tuğ
 
-## 10. Teknik notlar (Claude Code için)
-- Babylon.js, bilgisayar ve telefon tarayıcısı, dokunmatik kontrol
-- Harita 500 x 500 m parçalar hâlinde yüklenir
-- Bölge ve görev verileri ayrı JSON dosyalarında tutulur
+## 10. Yön ve renk
+Kuzey kara, güney kızıl, doğu gök, batı ak, merkez sarı. Pusulada K/D/G/B harfi yerine renk adları kullanılır. Ara yönler: Kara Gök, Kızıl Gök, Kızıl Ak, Kara Ak.
 
-**Yapım sırası**
-1. Düz arazide yürüyen karakter ve kamera
-2. Vadi arazisi ve oba
-3. Konuşma ve ilk görev
-4. Açılış sineması
-5. Savaş, sonra inşa ve rütbe
+## 11. Teknik
+Kurallar KURALLAR.md, sonraki aşamalar PLAN.md, sıradaki iş DURUM.md içinde.

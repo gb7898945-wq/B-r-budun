@@ -1,51 +1,70 @@
 # DURUM (yeni yapay zekâ önce burayı okur)
 
 ## Oyun
-3D, tek oyunculu, açık dünya Göktürk oyunu. Hafızasını kaybetmiş bir er, fırtınada Asena'nın yol göstermesiyle bir obaya sığınır. Babylon.js, bilgisayar ve telefon tarayıcısı. Depo: https://github.com/gb7898945-wq/B-r-budun
-Ayrıntılar harita.md içinde. Yalnızca görevle ilgili bölümünü iste.
+3D, tek oyunculu, açık dünya Göktürk oyunu. Hafızasını kaybetmiş bir er, fırtınada Asena'nın yol göstermesiyle bir obaya sığınır. three.js, bilgisayar ve telefon tarayıcısı. Depo: https://github.com/gb7898945-wq/B-r-budun
+İlk sohbette KURALLAR.md'yi de iste. harita.md ve PLAN.md yalnızca gerekirse istenir. Her şey sıfırdan yazılır, eski kod kullanılmaz.
 
-## Yapay zekâ için kurallar
-1. Sadece "SIRADAKİ GÖREV"i yap, başka şeye dokunma.
-2. İhtiyacın olan dosyaları kullanıcıdan iste, görmediğin kodu tahmin etme.
-3. Değişen dosyayı tam olarak ver. Dosyalar küçük olsun (en fazla 200 satır civarı).
-4. Kısa yaz, Türkçe ve adım adım anlat.
-5. Kullanıcı deneyip "çalıştı" demeden tik koyma.
-6. Sonunda bu dosyanın güncel halini ver.
+## Sohbet düzeni (yapay zekâ bunu kendiliğinden uygular)
+**Başlarken**
+1. SIRADAKİ GÖREV'e bak. Aşağıdaki rehberden yalnız gereken dosya ve bölümü seç.
+2. Gerekenleri tek mesajda iste. Görmediğin içeriği tahmin etme.
+
+**Çalışırken**
+3. Yalnız sıradaki görevi yap. Kısa, Türkçe, adım adım anlat.
+4. Kullanıcı "çalıştı" demeden tik koyma.
+
+**Sohbet yarıda kesildiyse**
+- DURUM.md'de tiki olmayan sıradaki görev bitmemiş sayılır. Depodaki ilgili dosyaları iste, eksik veya yarım mı kontrol et, görevi tamamla.
+
+**Bitirirken (kullanıcı istemeden)**
+5. Değişen her dosyayı tam ver: kodlar ve md'ler. Hangi klasöre yükleneceğini yaz.
+6. DURUM.md'yi güncelle: tik, sıradaki görev, dosyalar, hata, son not.
+7. Yeni dosya açıldıysa KOD.md'ye, yeni karar çıktıysa ilgili md'ye ekle.
+8. Kullanıcı "kapat" derse (hakkı azaldıysa) yarım işi "Son not"a yaz ve güncel DURUM.md'yi ver.
+
+## Dosya rehberi
+| Dosya | İçinde ne var | Ne zaman istenir |
+|---|---|---|
+| KURALLAR.md | Çalışma ve teknik kurallar | İlk kod yazımında |
+| KOD.md | Kod dosyaları ve görevleri | Koda dokunmadan önce |
+| harita.md 1 | Oyun özeti | Hikâyeye dokunan işlerde |
+| harita.md 2-4 | Dünya, vadi, oba | 2.1, 2.2 |
+| harita.md 5-6 | Kişiler, görevler, güven | 1.4, 2.3, 2.4 |
+| harita.md 7-8 | Savaş, rütbe, inşa | 1.5, Aşama 3 |
+| harita.md 9 | Açılış sineması | 2.6 |
+| harita.md 10 | Yön ve renkler | Pusula, mini harita |
+| PLAN.md | Sonraki aşamalar | Aşama bitince |
+
+**Yeni md:** Bir konu büyürse (ör. KISILER.md, GOREVLER.md, SESLER.md, HATALAR.md) kullanıcıya nedenini söyle, dosyayı oluştur ve bu rehbere ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 1.1
+- SIRADAKİ GÖREV: 1.1.1
 - Dosyalar: henüz kod yok
 - Bilinen hata: yok
 - Son not: tasarım hazır, kodlamaya başlanacak
 
-## Aşama 0: Ön hazırlık
-- [x] 0.1 Fikir ve tasarım (harita.md)
-- [x] 0.2 GitHub deposu
+## Aşama 1: Prototip
+1.1 Temel sahne
+- [ ] 1.1.1 index.html ve klasörler, GitHub Pages'te açılıyor
+- [ ] 1.1.2 Düz zemin, ışık, gökyüzü rengi
+- [ ] 1.1.3 FPS göstergesi
 
-## Aşama 1: Prototip (basit şekillerle, eğlenceli mi?)
-- [ ] 1.1 Sayfa, düz zemin, ışık; GitHub Pages'te açılıyor
-- [ ] 1.2 Yürüyen karakter ve takip kamerası (klavye-fare)
-- [ ] 1.3 Telefonda dokunmatik kontrol
-- [ ] 1.4 Bir NPC, konuşma ve bir görev (odun getir)
-- [ ] 1.5 Basit kılıç savaşı, bir haydut, can
+1.2 Karakter
+- [ ] 1.2.1 Basit şekilden karakter
+- [ ] 1.2.2 Klavye ile yürüme ve koşma
+- [ ] 1.2.3 Fare ile dönen takip kamerası
 
-## Aşama 2: Dikey kesit (küçük ama tam bir bölüm)
-- [ ] 2.1 Vadi arazisi ve dere
-- [ ] 2.2 Oba, çadırlar, kişiler
-- [ ] 2.3 Güven puanı ve 1. bölüm görevleri
-- [ ] 2.4 Kayıt sistemi
-- [ ] 2.5 Açılış sineması
-- [ ] 2.6 Arkadaşlara denet, sorunları düzelt
+1.3 Telefon
+- [ ] 1.3.1 Sol parmak: hareket çubuğu
+- [ ] 1.3.2 Sağ parmak: bakış
+- [ ] 1.3.3 Ekran boyutuna uyum
 
-## Aşama 3: Üretim
-- [ ] 3.1 Yay, mızrak, at
-- [ ] 3.2 İnşa
-- [ ] 3.3 Rütbe ve birlik
-- [ ] 3.4 Haydutlar, rakip obalar, Çinliler
-- [ ] 3.5 Harita parça yükleme ve yeni bölgeler
+1.4 İlk görev
+- [ ] 1.4.1 Bir NPC ve konuşma kutusu
+- [ ] 1.4.2 Odun toplama
+- [ ] 1.4.3 Görevi teslim etme
 
-## Aşama 4: Alfa, beta, yayın
-- [ ] 4.1 Tüm özellikler tamam, hata temizliği
-- [ ] 4.2 Ses, müzik, modeller
-- [ ] 4.3 Telefonda hız iyileştirme
-- [ ] 4.4 Yayın
+1.5 İlk savaş
+- [ ] 1.5.1 Kılıç vuruşu
+- [ ] 1.5.2 Haydut: takip ve saldırı
+- [ ] 1.5.3 Can ve yeniden başlama

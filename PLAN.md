@@ -1,0 +1,25 @@
+# PLAN (sonraki aşamalar)
+Bir aşamaya gelince alt görevleri daha da bölünür ve DURUM.md'ye taşınır.
+
+## Aşama 2: Küçük ama tam bir bölüm
+- 2.1 Vadi: yükseklikler, dere, orman, patika
+- 2.2 Oba: çadırlar, otağ, ağıl, ateş
+- 2.3 Kişiler: model, konuşma, günlük hayat
+- 2.4 Güven puanı ve 1. bölüm görevleri
+- 2.5 Kayıt: kaydet, yükle
+- 2.6 Açılış sineması: tipi, Asena, ateşten atlama
+- 2.7 Deneme ve düzeltme
+
+## Aşama 3: Üretim
+- 3.1 Silahlar: yay, mızrak, kalkan
+- 3.2 At: binme, koşma, atlı savaş
+- 3.3 İnşa: onarım, yeni yapılar
+- 3.4 Rütbe ve birlik emirleri
+- 3.5 Haydutlar, rakip obalar, Çinliler
+- 3.6 Yeni bölgeler
+
+## Aşama 4: Alfa, beta, yayın
+- 4.1 Hata temizliği
+- 4.2 Modeller, sesler, müzik
+- 4.3 Telefonda hız
+- 4.4 Yayın
