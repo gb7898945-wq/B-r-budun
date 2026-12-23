@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bör Budun</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1c2a3a; }
+  canvas { display: block; touch-action: none; }
+  #bilgi { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 12px;
+           color: #f0d58a; font: 18px Georgia, serif; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="bilgi">Yükleniyor… (yazı değişmezse js/ana.js eksik olabilir)</div>
+<script type="module" src="./js/ana.js?v=1"></script>
+</body>
+</html>
