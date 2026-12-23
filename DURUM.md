@@ -38,14 +38,14 @@
 **Yeni md:** Bir konu büyürse (ör. KISILER.md, GOREVLER.md, SESLER.md, HATALAR.md) kullanıcıya nedenini söyle, dosyayı oluştur ve bu rehbere ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 1.1.1
-- Dosyalar: index.html, js/ana.js (bkz. KOD.md)
+- SIRADAKİ GÖREV: 1.1.2
+- Dosyalar: index.html, js/ana.js, js/dunya.js (bkz. KOD.md)
 - Bilinen hata: yok
-- Son not: 1.1.1 teslim edildi, kullanıcı denemesi bekleniyor
+- Son not: 1.1.1 onaylandı; 1.1.2 teslim edildi, deneme bekliyor
 
 ## Aşama 1: Prototip
 1.1 Temel sahne
-- [ ] 1.1.1 index.html ve klasörler, GitHub Pages'te açılıyor
+- [x] 1.1.1 index.html ve klasörler, GitHub Pages'te açılıyor
 - [ ] 1.1.2 Düz zemin, ışık, gökyüzü rengi
 - [ ] 1.1.3 FPS göstergesi
 
