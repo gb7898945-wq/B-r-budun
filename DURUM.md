@@ -39,9 +39,9 @@
 
 ## Şu an
 - SIRADAKİ GÖREV: 1.1.1
-- Dosyalar: henüz kod yok
+- Dosyalar: index.html, js/ana.js (bkz. KOD.md)
 - Bilinen hata: yok
-- Son not: tasarım hazır, kodlamaya başlanacak
+- Son not: 1.1.1 teslim edildi, kullanıcı denemesi bekleniyor
 
 ## Aşama 1: Prototip
 1.1 Temel sahne

@@ -3,4 +3,5 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 
 | Dosya | İşi | Kullandığı dosyalar |
 |---|---|---|
-| (henüz kod yok) | | |
+| index.html | Sayfa, three.js bağlantısı | js/ana.js |
+| js/ana.js | Sahne, kamera, çizim döngüsü | three |
