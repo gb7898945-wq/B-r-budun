@@ -13,6 +13,8 @@ export function bakisKur(tuval) {
 
   tuval.addEventListener("pointerdown", (e) => {
     if (parmak !== null || e.button !== 0) return;
+    // Dokunmatikte sol yarı hareket çubuğunundur (cubuk.js).
+    if (e.pointerType !== "mouse" && e.clientX < window.innerWidth / 2) return;
     parmak = e.pointerId;
     sonX = e.clientX;
     sonY = e.clientY;

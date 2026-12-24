@@ -1,11 +1,13 @@
 // hareket.js: yürüme ve koşma. Yön, kameranın baktığı tarafa göredir.
 // Sayılar MEKANIK.md M1'den: yürüme 1,6 m/sn, koşma 5 m/sn, yumuşak hızlanma.
-// Girdiyi girdi.js'den okur (klavye ya da GEÇİCİ dokunmatik düğmeler fark etmez).
+// Girdiyi girdi.js'den okur (klavye ya da hareket çubuğu).
 import * as THREE from "three";
-import { tus } from "./girdi.js?v=1";
+import { tus, cubuk } from "./girdi.js?v=2";
 
 const YURUME = 1.6;
 const KOSMA = 5;
+const OLU_BOLGE = 0.15; // çubukta bundan küçük itme sayılmaz
+const KOSMA_ITME = 0.9;  // çubuk sona kadar itilince koşulur
 const HIZLANMA = 8; // hız ne kadar çabuk değişir, yumuşaklık için
 
 export function hareketKur() {
@@ -22,10 +24,13 @@ export function hareketKur() {
     if (tus.KeyA || tus.ArrowLeft) yon.x -= 1;
     if (tus.KeyD || tus.ArrowRight) yon.x += 1;
 
+    const itme = Math.hypot(cubuk.x, cubuk.y);
+    if (itme > OLU_BOLGE) yon.set(cubuk.x, 0, cubuk.y); // çubuk klavyeden önce gelir
+
     const girdiVar = yon.lengthSq() > 0;
     if (girdiVar) yon.normalize().applyAxisAngle(yukari, kameraAcisi);
 
-    const kosuyor = tus.ShiftLeft || tus.ShiftRight;
+    const kosuyor = tus.ShiftLeft || tus.ShiftRight || itme >= KOSMA_ITME;
     const hedefHiz = girdiVar ? (kosuyor ? KOSMA : YURUME) : 0;
     hedef.copy(yon).multiplyScalar(hedefHiz);
     hiz.lerp(hedef, Math.min(1, HIZLANMA * dt));

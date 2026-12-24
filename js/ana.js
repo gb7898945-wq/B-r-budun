@@ -3,8 +3,9 @@ import * as THREE from "three";
 import { dunyaKur } from "./dunya.js?v=1";
 import { fpsKur } from "./fps.js?v=1";
 import { karakterKur } from "./kisi/karakter.js?v=1";
-import { hareketKur } from "./hareket.js?v=3";
-import { bakisKur } from "./bakis.js?v=1";
+import { hareketKur } from "./hareket.js?v=4";
+import { cubukKur } from "./cubuk.js?v=1";
+import { bakisKur } from "./bakis.js?v=2";
 
 const cizici = new THREE.WebGLRenderer({ antialias: true });
 cizici.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -28,6 +29,7 @@ boyutla();
 const olc = fpsKur(document.getElementById("bilgi"));
 const hareketGuncelle = hareketKur();
 const bakis = bakisKur(cizici.domElement);
+cubukKur(cizici.domElement);
 const saat = new THREE.Clock();
 
 cizici.setAnimationLoop(() => {
