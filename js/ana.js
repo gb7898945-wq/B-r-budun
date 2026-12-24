@@ -6,8 +6,8 @@ import { karakterKur } from "./kisi/karakter.js?v=2";
 import { hareketKur } from "./hareket.js?v=4";
 import { cubukKur } from "./cubuk.js?v=2";
 import { npcKur } from "./kisi/npc.js?v=1";
-import { konusmaKur } from "./konusma.js?v=2";
-import { odunKur } from "./odun.js?v=1";
+import { konusmaKur } from "./konusma.js?v=3";
+import { odunKur } from "./odun.js?v=2";
 import { bakisKur } from "./bakis.js?v=2";
 
 const cizici = new THREE.WebGLRenderer({ antialias: true });
@@ -38,8 +38,8 @@ const hareketGuncelle = hareketKur();
 const bakis = bakisKur(cizici.domElement);
 cubukKur(cizici.domElement);
 const npcGuncelle = npcKur(sahne);
-const konusma = konusmaKur();
 const odun = odunKur(sahne);
+const konusma = konusmaKur(odun);
 const saat = new THREE.Clock();
 
 cizici.setAnimationLoop(() => {

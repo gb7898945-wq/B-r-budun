@@ -51,6 +51,11 @@ export function odunKur(sahne) {
   }
 
   return {
+    hazir: () => sayi >= GEREKEN, // götürülecek kadar dal toplandı mı
+    teslim() {
+      sayac.textContent = "Görev tamamlandı";
+      setTimeout(() => { sayac.hidden = true; }, 4000);
+    },
     mesgul: () => alinan !== null, // eğilirken yürünmez
     // Her karede çağrılır. gorevde: görev alındı mı.
     guncelle(kisi, gorevde, dt) {

@@ -1,5 +1,5 @@
 // konusma.js: "Konuş" düğmesi ve konuşma kutusu. Sözler veri/sozler.json'dan gelir.
-export function konusmaKur() {
+export function konusmaKur(odun) {
   const oge = (tur, id, ust) => {
     const o = document.createElement(tur);
     if (id) o.id = id;
@@ -13,7 +13,7 @@ export function konusmaKur() {
   kutu.hidden = true;
 
   let sozler = null;
-  fetch("./veri/sozler.json?v=1")
+  fetch("./veri/sozler.json?v=2")
     .then((c) => { if (!c.ok) throw new Error(c.status); return c.json(); })
     .then((v) => { sozler = v; })
     .catch(() => { sozler = {}; });
@@ -39,13 +39,17 @@ export function konusmaKur() {
       d.addEventListener("click", () => {
         guven = Math.max(0, Math.min(100, guven + (s.guven || 0)));
         if (s.durum) durum[kim] = s.durum;
+        if (s.teslim) odun.teslim();
         if (s.git) goster(kim, s.git); else kapat();
       });
     }
   }
 
   function ac() {
-    if (yakin && kutu.hidden && sozler) goster(yakin, durum[yakin] || "ilk");
+    if (!yakin || !kutu.hidden || !sozler) return;
+    let dugum = durum[yakin] || "ilk";
+    if (dugum === "gorevde" && odun.hazir()) dugum = "teslim";
+    goster(yakin, dugum);
   }
   dugme.addEventListener("click", ac);
   window.addEventListener("keydown", (e) => { if (e.code === "KeyE") ac(); });
