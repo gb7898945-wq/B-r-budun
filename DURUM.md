@@ -2,7 +2,7 @@
 
 ## Oyun
 3D, tek oyunculu, açık dünya Göktürk oyunu. Hafızasını kaybetmiş bir er, fırtınada Asena'nın yol göstermesiyle bir obaya sığınır. three.js, bilgisayar ve telefon tarayıcısı. Depo: https://github.com/gb7898945-wq/B-r-budun
-İlk sohbette KURALLAR.md'yi de iste. harita.md ve PLAN.md yalnızca gerekirse istenir. Her şey sıfırdan yazılır, eski kod kullanılmaz.
+İlk sohbette KURALLAR.md'yi de iste. harita.md ve PLAN.md yalnızca gerekirse istenir. Depodaki mevcut kodun üzerine devam edilir.
 
 ## Sohbet düzeni (yapay zekâ bunu kendiliğinden uygular)
 **Başlarken**
@@ -34,6 +34,7 @@
 | harita.md 9 | Açılış sineması | 2.6 |
 | harita.md 10 | Yön ve renkler | Pusula, mini harita |
 | GERCEKCILIK.md | Gerçekçilik kuralları, ilgili bölüm | Görüntü, karakter, hava, savaş, kişi, hayvan işlerinde |
+| KAHRAMAN.md | Karakter, yaralar, at, beceri | 1.2, 1.5, karakter ve at işleri |
 | PLAN.md | Sonraki aşamalar | Aşama bitince |
 
 **Yeni md:** Bir konu büyürse (ör. KISILER.md, GOREVLER.md, SESLER.md, HATALAR.md) kullanıcıya nedenini söyle, dosyayı oluştur ve bu rehbere ekle. Aynı bilgiyi iki dosyada tutma.

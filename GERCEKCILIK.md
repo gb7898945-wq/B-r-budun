@@ -31,3 +31,15 @@ Burada yazmayan bir ayrıntı gerekirse tahmin etme, kullanıcıya sor.
 - Günümüz Türkçesi.
 - Konuşmalar hem sesli hem yazılı.
 - Can çubuğu ve harita var; ikisi de ayarlardan kapatılabilir.
+
+## 7. İnşa
+- Malzeme taşınır, yapı aşama aşama kurulur.
+
+## 8. Alışveriş (hikâye 680'lerde varsayıldı)
+- Temel yol takas: koyun, at, kürk, keçe, demir.
+- Değerli ödeme: ipek topu.
+- Nadir sikkeler: Çin bakır Kaiyuan Tongbao (621 sonrası), Soğd bakır sikkeleri, gümüş para. Çoğunlukla tüccarlarla kullanılır.
+- Obada günlük işler parayla yapılmaz.
+
+## 9. Ses
+- Kaydedilmiş gerçek insan sesleri, ses/ klasöründe. Kaydı olmayan satır yalnız yazıyla görünür.
