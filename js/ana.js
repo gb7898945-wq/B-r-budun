@@ -8,6 +8,7 @@ import { cubukKur } from "./cubuk.js?v=2";
 import { npcKur } from "./kisi/npc.js?v=1";
 import { konusmaKur } from "./konusma.js?v=3";
 import { odunKur } from "./odun.js?v=2";
+import { kilicKur } from "./kilic.js?v=1";
 import { bakisKur } from "./bakis.js?v=2";
 
 const cizici = new THREE.WebGLRenderer({ antialias: true });
@@ -40,14 +41,16 @@ cubukKur(cizici.domElement);
 const npcGuncelle = npcKur(sahne);
 const odun = odunKur(sahne);
 const konusma = konusmaKur(odun);
+const kilic = kilicKur(sahne, kahraman);
 const saat = new THREE.Clock();
 
 cizici.setAnimationLoop(() => {
   const dt = Math.min(saat.getDelta(), 0.1); // sekme olursa büyük sıçramayı sınırlar
-  // Konuşurken ve dal alırken kahraman yerinde durur.
-  if (!konusma.acik() && !odun.mesgul()) hareketGuncelle(kahraman, bakis.yatayAci(), dt);
+  // Konuşurken, dal alırken ve vururken kahraman yerinde durur.
+  if (!konusma.acik() && !odun.mesgul() && !kilic.mesgul()) hareketGuncelle(kahraman, bakis.yatayAci(), dt);
   konusma.yakinlik(npcGuncelle(kahraman, konusma.acik()));
   odun.guncelle(kahraman, konusma.gorevde(), dt);
+  kilic.guncelle(!konusma.acik() && !odun.mesgul(), dt);
   bakis.guncelle(kahraman, kamera);
   cizici.render(sahne, kamera);
   olc();
