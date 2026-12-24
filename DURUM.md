@@ -64,6 +64,20 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 ## Beklenenler
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
 
+## Bekleyen sorular (cevaplanınca ilgili md'ye yaz, buradan sil; parantez içi öneri)
+29. Uyanınca ilk iş (Ay Katun ateşten atlatır, Kam Ana yarayı sarar, sonra uyku) -> HIKAYE
+30. İlk görev (topallayarak ocağa kuru dal ve tezek getirmek) -> HIKAYE
+31. İlk tanışılan kişiler sırası (Ay Katun, Kam Ana, Tonga, Temir Usta, Buğra Alp) -> HIKAYE
+32. İlk bölüm süresi (1-2 saat) -> PLAN
+33. Görev takibi (işaret yok; kişiler tarif eder, haritada kısa not) -> GORSEL
+34. Görev reddedilebilir ya da başarısız olabilir mi (evet; güven düşer, hikâye tıkanmaz) -> MEKANIK M6
+35. Konuşma seçeneklerinin etkisi (kişiler hatırlar) -> MEKANIK M5
+36. Emeğin karşılığı (yemek, barınak, eşya, güven) -> MEKANIK M8
+37. Ganimet paylaşımı (töreye göre toyda pay) -> OBA
+38. Obanın ortak ambarı (yiyecek, yem, odun görünür biçimde azalıp artar) -> MEKANIK M7
+39. Sürü büyümesi (yavrulama baharda; yem sınırı ekonomiyi frenler) -> MEKANIK M5
+40. Kahramanın kendi malı, damgası (çadır alınca kendi damgası) -> OBA
+
 ## Aşama 1: Prototip
 1.1 Temel sahne
 - [x] 1.1.1 index.html ve klasörler, GitHub Pages'te açılıyor
