@@ -1,4 +1,4 @@
-// hareket.js: yürüme ve koşma. Karakteri ve kamerayı birlikte taşır.
+// hareket.js: yürüme ve koşma. Yön, kameranın baktığı tarafa göredir.
 // Sayılar MEKANIK.md M1'den: yürüme 1,6 m/sn, koşma 5 m/sn, yumuşak hızlanma.
 // Girdiyi girdi.js'den okur (klavye ya da GEÇİCİ dokunmatik düğmeler fark etmez).
 import * as THREE from "three";
@@ -11,11 +11,11 @@ const HIZLANMA = 8; // hız ne kadar çabuk değişir, yumuşaklık için
 export function hareketKur() {
   const yon = new THREE.Vector3();
   const hiz = new THREE.Vector3();
-  const eskiKonum = new THREE.Vector3();
-  const fark = new THREE.Vector3();
+  const hedef = new THREE.Vector3();
+  const yukari = new THREE.Vector3(0, 1, 0);
 
-  // Her karede çağrılır: kisi = karakter grubu, kamera = THREE kamerası, dt = geçen süre (sn).
-  return function guncelle(kisi, kamera, dt) {
+  // Her karede çağrılır: kisi = karakter grubu, kameraAcisi = yatay açı, dt = geçen süre (sn).
+  return function guncelle(kisi, kameraAcisi, dt) {
     yon.set(0, 0, 0);
     if (tus.KeyW || tus.ArrowUp) yon.z -= 1;
     if (tus.KeyS || tus.ArrowDown) yon.z += 1;
@@ -23,25 +23,20 @@ export function hareketKur() {
     if (tus.KeyD || tus.ArrowRight) yon.x += 1;
 
     const girdiVar = yon.lengthSq() > 0;
-    if (girdiVar) yon.normalize();
+    if (girdiVar) yon.normalize().applyAxisAngle(yukari, kameraAcisi);
 
     const kosuyor = tus.ShiftLeft || tus.ShiftRight;
     const hedefHiz = girdiVar ? (kosuyor ? KOSMA : YURUME) : 0;
-    const hedef = yon.clone().multiplyScalar(hedefHiz);
+    hedef.copy(yon).multiplyScalar(hedefHiz);
     hiz.lerp(hedef, Math.min(1, HIZLANMA * dt));
 
     if (hiz.lengthSq() < 0.0001) return;
 
-    eskiKonum.copy(kisi.position);
     kisi.position.addScaledVector(hiz, dt);
 
     if (girdiVar) {
       // Karakter yüzü varsayılan olarak -z yönüne bakar (bkz. karakter.js).
       kisi.rotation.y = Math.atan2(-yon.x, -yon.z);
     }
-
-    // Kamera, karakterle aynı miktarda kayar; dönme 1.2.3'te eklenecek.
-    fark.copy(kisi.position).sub(eskiKonum);
-    kamera.position.add(fark);
   };
 }

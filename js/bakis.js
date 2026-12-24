@@ -1,0 +1,49 @@
+// bakis.js: omuz arkası takip kamerası (GORSEL G3). Ekranı parmakla ya da fareyle
+// sürükleyince kamera karakterin çevresinde döner.
+const MESAFE = 3.5;          // m
+const BAKILAN = 1.3;         // kameranın baktığı yükseklik (omuz), m
+const EN_ALT = -0.2;         // dikey açı sınırları (radyan)
+const EN_UST = 1.0;
+const HASSASLIK = 0.006;     // piksel başına dönüş (radyan)
+
+export function bakisKur(tuval) {
+  let yatay = 0;
+  let dikey = Math.asin((1.8 - BAKILAN) / MESAFE); // başlangıçta yükseklik 1,8 m
+  let parmak = null, sonX = 0, sonY = 0;
+
+  tuval.addEventListener("pointerdown", (e) => {
+    if (parmak !== null || e.button !== 0) return;
+    parmak = e.pointerId;
+    sonX = e.clientX;
+    sonY = e.clientY;
+    tuval.setPointerCapture(parmak);
+  });
+  tuval.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== parmak) return;
+    yatay -= (e.clientX - sonX) * HASSASLIK;
+    dikey += (e.clientY - sonY) * HASSASLIK;
+    dikey = Math.max(EN_ALT, Math.min(EN_UST, dikey));
+    sonX = e.clientX;
+    sonY = e.clientY;
+  });
+  const birak = (e) => { if (e.pointerId === parmak) parmak = null; };
+  tuval.addEventListener("pointerup", birak);
+  tuval.addEventListener("pointercancel", birak);
+  tuval.addEventListener("lostpointercapture", birak);
+
+  return {
+    // hareket.js yürüme yönünü buna göre çevirir.
+    yatayAci: () => yatay,
+    // Her karede çağrılır: kamerayı karakterin arkasına yerleştirir.
+    guncelle(kisi, kamera) {
+      const p = kisi.position;
+      const uzaklik = MESAFE * Math.cos(dikey);
+      kamera.position.set(
+        p.x + Math.sin(yatay) * uzaklik,
+        p.y + BAKILAN + MESAFE * Math.sin(dikey),
+        p.z + Math.cos(yatay) * uzaklik
+      );
+      kamera.lookAt(p.x, p.y + BAKILAN, p.z);
+    },
+  };
+}
