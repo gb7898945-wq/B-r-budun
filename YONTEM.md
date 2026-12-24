@@ -1,5 +1,5 @@
 # YÖNTEM (görsel ve mekanik nasıl yapılır)
-İlgili: GORSEL.md, MEKANIK.md, KURALLAR.md, KOD.md
+İlgili: GORSEL.md, MEKANIK.md, KURALLAR.md, KOD.md, TEKNIK.md, GORUNTU.md, ETKILESIM.md
 Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
 Sayılar hedeftir, telefonda FPS ile denenir.
 

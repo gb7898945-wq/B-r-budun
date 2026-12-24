@@ -1,5 +1,5 @@
 # MEKANİK (ne nasıl çalışır)
-İlgili: GORSEL.md, YONTEM.md Y4-Y6, KAHRAMAN.md, DOGA.md, HIKAYE.md
+İlgili: GORSEL.md, YONTEM.md Y4-Y6, KAHRAMAN.md, DOGA.md, HIKAYE.md, ETKILESIM.md, SAVAS.md
 Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
 "(ö)" öneridir, denenip ayarlanır.
 
@@ -41,3 +41,4 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 - Kahraman ölümlük bir töre suçu işlerse idam edilir (gösterilmez), kayıt silinir, oyun baştan başlar. M2 ve M9'daki ölüm ve kayıt kurallarının istisnasıdır.
 - Baskın: mevsimde en çok bir kez, ilk mevsimde yok. Gözcü haberinden sonra pusat ve at için yaklaşık 1 gerçek dakika hazırlık.
 - Yaban hayvanı yakalama: iz sür, rüzgâr altından yaklaş, kementle yakala, birkaç gün alıştır. Günde en çok bir başarılı yakalama.
+

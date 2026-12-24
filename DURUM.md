@@ -3,6 +3,7 @@
 ## Oyun
 3D, tek oyunculu, açık dünya Göktürk oyunu. Hafızasını kaybetmiş bir er, fırtınada Asena'nın yol göstermesiyle bir obaya sığınır. three.js, bilgisayar ve telefon tarayıcısı. Depo: https://github.com/gb7898945-wq/B-r-budun
 Depodaki mevcut kodun üzerine devam edilir.
+Çalışma ortamı: yalnız telefon, Claude ücretsiz planı (TEKNIK.md T3, T3b).
 
 ## Sohbet düzeni (yapay zekâ bunu kendiliğinden uygular)
 **Başlarken**
@@ -37,6 +38,11 @@ Depodaki mevcut kodun üzerine devam edilir.
 | 2.3-2.4 | KISILER, HIKAYE; MEKANIK M5, M6 |
 | 2.5 | MEKANIK M9 |
 | 2.6 | HIKAYE, GORSEL G4 |
+| Yazılım, araç, iş bölümü | TEKNIK |
+| Işık, gök, arazi, ağaç, renk | GORUNTU |
+| Kazma, odun, ateş, çadır, üretim | ETKILESIM |
+| Savaş | SAVAS |
+| Ses ve konuşma | SES |
 | Aşama 3-4 | PLAN, sonra oradaki konuya uyan dosya |
 
 Dosyayı parça parça okuyabiliyorsan önce yalnız başlıklara bak, sonra tablodaki bölümü (ör. G3, M1) oku. Okuyamıyorsan yalnız gereken dosyayı iste.
@@ -52,7 +58,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - SIRADAKİ GÖREV: 1.1.3
 - Dosyalar: index.html, js/ana.js, js/dunya.js, js/fps.js (bkz. KOD.md)
 - Bilinen hata: yok
-- Son not: HIKAYE, KISILER, KAHRAMAN, OBA, harita, DOGA, MEKANIK, GORSEL soruları bitti. SIRADA kodlama: 1.1.3 (FPS).
+- Son not: HIKAYE, KISILER, KAHRAMAN, OBA, harita, DOGA, MEKANIK, GORSEL soruları bitti. Teknik md'ler (TEKNIK, GORUNTU, ETKILESIM, SAVAS, SES) yazıldı; içlerindeki (ö) maddeleri kullanıcı onayı bekliyor. Kullanıcı isteyene kadar kodlamaya geçilmez.
 
 ## Aşama 1: Prototip
 1.1 Temel sahne

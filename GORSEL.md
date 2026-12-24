@@ -1,5 +1,5 @@
 # GÖRSEL (ne nasıl görünür)
-İlgili: YONTEM.md Y1-Y3, MEKANIK.md, OBA.md, KAHRAMAN.md
+İlgili: YONTEM.md Y1-Y3, MEKANIK.md, OBA.md, KAHRAMAN.md, GORUNTU.md, SES.md
 Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
 "(ö)" öneridir, telefonda denenip değiştirilebilir.
 
