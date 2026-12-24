@@ -58,10 +58,10 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 1.5.2 (onay bekliyor)
-- Dosyalar: index.html, js/ana.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, veri/sozler.json (bkz. KOD.md)
+- SIRADAKİ GÖREV: 1.5.3 (onay bekliyor)
+- Dosyalar: index.html, js/ana.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, veri/sozler.json (bkz. KOD.md)
 - Bilinen hata/eksik: Kamera henüz duvar ve yamaç içine girmiyor kontrolü yapmıyor (GORSEL G3). Dünyada henüz duvar/engel olmadığı için şimdilik sorun yaratmıyor; oba/vadi (2.1-2.2) eklenince bakis.js'e çarpışma kontrolü eklenecek.
-- Son not: 1.5.1 onaylandı. 1.5.2 yazıldı: haydut fark eder, kovalar, sopayla vurur, uzaklaşınca yerine döner; kılıç değince sendeler (js/kisi/haydut.js, kilic.js, ana.js, index.html). Can yok. Telefonda denenmedi. "çalıştı" denince 1.5.2 tiklenir ve 1.5.3 yapılır (can ve yeniden başlama; MEKANIK M2, M3, M11).
+- Son not: 1.5.2 onaylandı. 1.5.3 yazıldı: can çubuğu, düşünce obada yaralı uyanma, dört darbede aman dileyen haydut (js/can.js, haydut.js, kilic.js, ana.js, index.html). Telefonda denenmedi. "çalıştı" denince 1.5.3 tiklenir, Aşama 1 biter ve 2.1'e geçilir (harita, DOGA, GORSEL G5).
 
 ## Beklenenler
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
@@ -89,5 +89,5 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 
 1.5 İlk savaş
 - [x] 1.5.1 Kılıç vuruşu
-- [~] 1.5.2 Haydut: takip ve saldırı (onay bekliyor)
-- [ ] 1.5.3 Can ve yeniden başlama
+- [x] 1.5.2 Haydut: takip ve saldırı
+- [~] 1.5.3 Can ve yeniden başlama (onay bekliyor)
