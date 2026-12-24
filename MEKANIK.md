@@ -36,3 +36,8 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 ## M9. Zaman ve kayıt
 - 1 gün 30 dakika, mevsim 10 gün, yıl 40 gün. Uyuyunca zaman ilerler. Zorluk seçeneği yok.
 - Otomatik tek kayıt: visibilitychange ve pagehide, önemli olaylar, uyku, 30 saniyede bir. Eski kayda dönülmez.
+
+## M10. Töre, baskın, hayvan yakalama
+- Kahraman ölümlük bir töre suçu işlerse idam edilir (gösterilmez), kayıt silinir, oyun baştan başlar. M2 ve M9'daki ölüm ve kayıt kurallarının istisnasıdır.
+- Baskın: mevsimde en çok bir kez, ilk mevsimde yok. Gözcü haberinden sonra pusat ve at için yaklaşık 1 gerçek dakika hazırlık.
+- Yaban hayvanı yakalama: iz sür, rüzgâr altından yaklaş, kementle yakala, birkaç gün alıştır. Günde en çok bir başarılı yakalama.

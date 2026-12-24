@@ -52,7 +52,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - SIRADAKİ GÖREV: 1.1.3
 - Dosyalar: index.html, js/ana.js, js/dunya.js, js/fps.js (bkz. KOD.md)
 - Bilinen hata: yok
-- Son not: HIKAYE, KISILER, KAHRAMAN, OBA, harita, DOGA soruları bitti. SIRADA MEKANIK, sonra GORSEL. Kullanıcı kodlamaya dönelim derse 1.1.3 (FPS) denemesiyle devam et.
+- Son not: HIKAYE, KISILER, KAHRAMAN, OBA, harita, DOGA, MEKANIK soruları bitti. SIRADA GORSEL. Kullanıcı kodlamaya dönelim derse 1.1.3 (FPS) denemesiyle devam et.
 
 ## Aşama 1: Prototip
 1.1 Temel sahne
