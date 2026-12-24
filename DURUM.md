@@ -58,10 +58,10 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 1.4.3 (onay bekliyor)
-- Dosyalar: index.html, js/ana.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kisi/karakter.js, js/kisi/npc.js, veri/sozler.json (bkz. KOD.md)
+- SIRADAKİ GÖREV: 1.5.1 (onay bekliyor)
+- Dosyalar: index.html, js/ana.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/kisi/karakter.js, js/kisi/npc.js, veri/sozler.json (bkz. KOD.md)
 - Bilinen hata/eksik: Kamera henüz duvar ve yamaç içine girmiyor kontrolü yapmıyor (GORSEL G3). Dünyada henüz duvar/engel olmadığı için şimdilik sorun yaratmıyor; oba/vadi (2.1-2.2) eklenince bakis.js'e çarpışma kontrolü eklenecek.
-- Son not: 1.4.2 onaylandı. 1.4.3 yazıldı: 5 demetle Ay Katun'a dönünce teslim seçeneği çıkar, güven +5, sayaç kapanır (konusma.js, odun.js, sozler.json, ana.js). Telefonda denenmedi; kayıt yok, sayfa yenilenince görev sıfırlanır. "çalıştı" denince 1.4.3 tiklenir ve 1.5.1 yapılır (kılıç vuruşu: MEKANIK M2, M3; KAHRAMAN).
+- Son not: 1.4.3 onaylandı. 1.5.1 yazıldı: tahta talim kılıcı, "Vur" düğmesi (dokun: üstten, kaydır: yandan), talim kazığı (js/kilic.js, ana.js, index.html). Telefonda denenmedi. "çalıştı" denince 1.5.1 tiklenir ve 1.5.2 yapılır (haydut: takip ve saldırı; SAVAS, MEKANIK M3).
 
 ## Beklenenler
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
@@ -85,9 +85,9 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 1.4 İlk görev
 - [x] 1.4.1 Bir NPC ve konuşma kutusu
 - [x] 1.4.2 Odun toplama
-- [~] 1.4.3 Görevi teslim etme (onay bekliyor)
+- [x] 1.4.3 Görevi teslim etme
 
 1.5 İlk savaş
-- [ ] 1.5.1 Kılıç vuruşu
+- [~] 1.5.1 Kılıç vuruşu (onay bekliyor)
 - [ ] 1.5.2 Haydut: takip ve saldırı
 - [ ] 1.5.3 Can ve yeniden başlama

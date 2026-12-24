@@ -16,6 +16,8 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 - Yönlü vuruş, savuşturma, kaçınma. Her darbe tehlikeli.
 - Kılıç ve ok yıpranır; oklar sınırlı, yerden toplanır.
 
+- (ö) Vuruş denetimi: "Vur"a dokunmak üstten, sola ya da sağa kaydırmak o yandan vurur (klavye F, Z, C). Prototipte talim için tahta kılıç ve talim kazığı kullanılır; asıl kılıç hikâyede edinilir.
+
 ## M4. At
 - Bkz. KAHRAMAN.md "At".
 

@@ -5,7 +5,8 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 
 | Dosya | İşi | Kullandığı dosyalar |
 |---|---|---|
-| index.html | Sayfa, three.js bağlantısı | js/ana.js | Sahne, kamera, çizim döngüsü | three, js/dunya.js, js/fps.js, js/kisi/karakter.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/kisi/npc.js, js/konusma.js, js/odun.js |
+| index.html | Sayfa, three.js bağlantısı | js/ana.js |
+| js/ana.js | Sahne, kamera, çizim döngüsü | three, js/dunya.js, js/fps.js, js/kisi/karakter.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/kisi/npc.js, js/konusma.js, js/odun.js, js/kilic.js |
 | js/dunya.js | Gökyüzü, ışık, zemin | three |
 | js/fps.js | FPS göstergesi | yok |
 | js/kisi/karakter.js | Basit şekilli kahraman | three |
@@ -16,4 +17,5 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 | js/kisi/npc.js | Obadaki kişiler: yer, yakınlık, yüzünü dönme | js/kisi/karakter.js |
 | js/odun.js | Kuru dallar, "Topla" düğmesi, sayaç | three |
 | js/konusma.js | "Konuş" düğmesi, konuşma kutusu, güven | veri/sozler.json |
+| js/kilic.js | Talim kılıcı, yönlü vuruş, talim kazığı | three |
 | veri/sozler.json | Kişilerin sözleri ve seçenekleri | yok |

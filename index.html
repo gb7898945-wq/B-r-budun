@@ -25,7 +25,13 @@
                     color: inherit; font: inherit; }
   #sayac { position: fixed; left: max(12px, env(safe-area-inset-left));
            top: calc(40px + env(safe-area-inset-top)); color: #2b2410; font: bold 18px Georgia, serif; }
-  #topla-dugmesi[hidden], #konus-dugmesi[hidden], #konusma[hidden] { display: none; }
+  #vur-dugmesi { position: fixed; right: max(20px, env(safe-area-inset-right));
+                 bottom: calc(140px + env(safe-area-inset-bottom)); width: 84px; height: 84px;
+                 border-radius: 50%; border: none; background: rgba(230,190,160,0.85);
+                 color: #2b2410; font: bold 17px Georgia, serif; z-index: 6; touch-action: none; }
+  #isabet { position: fixed; left: 0; right: 0; top: 22%; text-align: center; pointer-events: none;
+            color: #2b2410; font: bold 20px Georgia, serif; }
+  #vur-dugmesi[hidden], #topla-dugmesi[hidden], #konus-dugmesi[hidden], #konusma[hidden] { display: none; }
 </style>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
@@ -34,6 +40,6 @@
 <body>
 <div id="bilgi">Yükleniyor… (yazı değişmezse js/ana.js eksik olabilir)</div>
 
-<script type="module" src="./js/ana.js?v=12"></script>
+<script type="module" src="./js/ana.js?v=13"></script>
 </body>
 </html>
