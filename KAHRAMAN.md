@@ -24,7 +24,7 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 - Erkek: Tegin. Kadın: Tan Tala. Hatırlayana kadar "Adsız".
 
 ## İyileşme
-- Kam Ana tedavi eder. (öneri) Kol 3 oyun günü, bacak 7 oyun günü; ot toplamak ve dinlenmek hızlandırır.
+- Kam Ana tedavi eder. Kol 3 oyun günü, bacak 7 oyun günü; ot toplamak ve dinlenmek hızlandırır.
 - İyileşince iz kalır: hafif topallık, yara izi. Başta silahı yoktur.
 
 ## Gelişim
@@ -34,3 +34,6 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 ## Konuşma ve at
 - Kahraman sesli konuşur. Seçenekler vardır (dürüst, sert, kurnaz) ve güveni etkiler.
 - At üstünden düşülebilir, at yaralanabilir.
+
+## At adı ve ölümü
+- Ata adını oyuncu verir; at ölebilir.

@@ -64,3 +64,7 @@ Blender, MakeHuman, gltf-transform gibi araçlar plana alınmaz. Model küçült
 | Model ve doku seçimi, lisans kaydı | Yapay zekâ önerir, kullanıcı yükler | [A2-A4] |
 
 Yeni yapay zekâ: DURUM.md, sonra KURALLAR.md, KOD.md ve T1'den yalnız gereken dosya.
+
+## T6. İnternetsiz oyun ve grafik ayarı
+- İlk yüklemeden sonra internetsiz oynanır (service worker) [A4].
+- Grafik ayarı: düşük, orta, otomatik.

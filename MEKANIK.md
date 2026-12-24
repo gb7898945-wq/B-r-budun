@@ -42,3 +42,7 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 - Baskın: mevsimde en çok bir kez, ilk mevsimde yok. Gözcü haberinden sonra pusat ve at için yaklaşık 1 gerçek dakika hazırlık.
 - Yaban hayvanı yakalama: iz sür, rüzgâr altından yaklaş, kementle yakala, birkaç gün alıştır. Günde en çok bir başarılı yakalama.
 
+## M11. Beden, düşme, yaşlanma
+- Açlık ve soğuk orta sertlikte.
+- Savaşta düşünce zaman geçer, bazı eşya kaybolur (idam hariç, M10).
+- Çocuklar büyür, yaşlılar ölebilir.

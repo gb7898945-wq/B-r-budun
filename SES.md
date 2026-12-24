@@ -29,3 +29,6 @@ Tümü (ö). [3.10, 4.2]
 - Kayıt varsa ses + yazı, yoksa yalnız yazı. Sözler veri/sozler.json: kim, ne zaman, metin, ses dosyası.
 - Sessiz odada telefonla kayıt, Audacity ile temizleme. Kaydeden kişinin izni alınır (depo herkese açık).
 - Hazır sesler yalnız CC0 ya da yüklemeye izinli; kaynak ses/KAYNAK.md'ye yazılır.
+
+## A5. Dil
+- Sade günümüz Türkçesi, arada eski söz.

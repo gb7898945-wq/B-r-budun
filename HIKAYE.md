@@ -47,3 +47,7 @@ Güven puanı yüksekse oba kefaret şansı verir, düşükse kovar; kahraman d�
 - **Hükümdarlık:** taşı saklar. Güç ve ordu kazanır, hava ve insanlar ona karşı döner; yalnız bir kağan olur.
 
 Her sonu Asena'nın görünüşü kapatır.
+
+## Anlatım
+- Oyunu kişiler oyun içinde göstererek öğretir; yazılı ders yok.
+- Hatıralar kısa, soluk renkli sahneler.

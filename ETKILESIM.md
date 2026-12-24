@@ -48,3 +48,8 @@ Tümü (ö). Ortak akış: bak → tek düğme → animasyon + ses → dünya de
 - Ağırlık sınırı ve at heybesi (MEKANIK M2).
 - Kar ve çamurda ayak izi; zamanla silinir.
 - Hayvan yakalama: MEKANIK M10.
+
+## E9. Eşya ekranı
+- Kahramanın üstündekiler için kendi heybe ekranı.
+- At heybesi yalnız atın yanına gidip düğmeye basınca görünür.
+- Ağırlık sınırı var.

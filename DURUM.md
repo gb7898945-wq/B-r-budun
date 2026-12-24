@@ -62,24 +62,17 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - Son not: HIKAYE, KISILER, KAHRAMAN, OBA, harita, DOGA, MEKANIK, GORSEL soruları bitti. Teknik md'ler (TEKNIK, GORUNTU, ETKILESIM, SAVAS, SES) yazıldı; içlerindeki (ö) maddeleri kullanıcı onayı bekliyor. Kullanıcı isteyene kadar kodlamaya geçilmez.
 
 ## Bekleyen sorular (cevaplanınca ilgili md'ye yaz, buradan sil; parantez içi öneri)
-1. Kamera (omuz arkası; ok atarken yakınlaşır) -> GORSEL
-2. Dokunmatik savaş (sağda vur, savun, ok; kaydırma yönü vuruş yönü) -> SAVAS
-3. Hayatta kalma sertliği (orta) -> MEKANIK M2
-4. Yaralanıp düşünce kayıp (zaman geçer, bazı eşya kaybolur) -> MEKANIK M2
-5. Yaşlanma (çocuklar büyür, yaşlılar ölebilir) -> MEKANIK M9
-6. Envanter (heybe ekranı, ağırlık) -> ETKILESIM
-7. Öğretme (kişiler oyun içinde gösterir) -> HIKAYE
-8. Konuşma dili (sade Türkçe, az eski söz) -> SES
-9. Göktürk yazısı (taş, sancak, menü süsü) -> GORSEL
-10. Kış (yem biriktirilmezse sürü kırılır) -> DOGA
-11. Kurt sürüye saldırır mı (evet; Asena'nın sürüsüne dokunmak uğursuz) -> OBA
-12. At (adını oyuncu verir, ölebilir) -> KAHRAMAN
-13. Hatıralar (kısa, soluk renkli sahne) -> HIKAYE
-14. Kağanın oğlunun adı Bars; Kam Ana'nın rüyası -> KISILER
-15. Kol 3, bacak 7 günde iyileşir -> KAHRAMAN
-16. İnternetsiz oynama (evet) -> TEKNIK
-17. Grafik ayarı (düşük, orta, otomatik) -> TEKNIK
-18. İlk oynanabilir bölümde en önemli şey (yürüme ve atmosfer) -> PLAN
+18. İlk oynanabilir sürümde en önemli şey (yürüme ve atmosfer) -> PLAN
+19. Evlilik nasıl ilerler (sohbet, hediye, birlikte iş; sonunda töreye uygun istek ve toy) -> KISILER
+20. Evlenince ne değişir (ortak çadır; eş işlere ve savaşa katılır) -> KISILER
+21. Çocuk sahibi olunur mu (evet; çocuk zamanla büyür) -> KISILER
+22. Kaç rakip oba (ilk vadide bir; sonra artar) -> harita
+23. Rakip obayla barış (elçi, hediye, evlilik ya da savaş) -> OBA
+24. Tüccar kervanı (mevsimde bir gelir; takas) -> MEKANIK M8
+25. Yan görevler (kişilerin günlük ihtiyacından doğar) -> HIKAYE
+26. Obaya kaç kişi savaşa götürülür (rütbeye göre; ekranda en çok 50) -> SAVAS
+27. Av hayvanları (geyik, dağ keçisi, tavşan, kuş, yaban atı) -> ETKILESIM
+28. Müzik ne zaman çalar (yalnız törende, baskında, ateş başında) -> SES
 
 ## Aşama 1: Prototip
 1.1 Temel sahne

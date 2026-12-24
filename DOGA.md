@@ -19,3 +19,6 @@ Ağaç kesmek toprağı zayıflatır. Telefonda akıcılık için hesap bölge b
 - Tüm hava olaylarını etkiler. Sonuçları yine yukarıdaki kurallarla doğar (yağmur yağdırmak heyelana yol açabilir).
 - Bedeli: kullanınca can ve güç azalır, kahraman hastalanır; sık kullanınca hava kontrolden çıkar.
 - Görülürse: Kam Ana havadan şüphelenir; Buğra Alp şüphelenir; oba öğrenirse bir kısmı yardım bekler, bir kısmı uğursuzluk sayar, güven düşebilir.
+
+## Kış
+- Yem biriktirilmezse sürü kırılır.

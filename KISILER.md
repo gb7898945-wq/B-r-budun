@@ -6,10 +6,10 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 - **Buğra Alp:** sert, disiplinli, zeki, tam bir asker. Obası ve halkı için töreye uyarak her şeyi göze alır.
 
 ## İlişkiler ve sırlar
-- **Bars** (ad öneridir): kağanın oğlu, 8 yaşında.
+- **Bars**: kağanın oğlu, 8 yaşında.
 - **Ay Katun:** gerçeği öğrenirse töreye uyar.
 - **Buğra Alp:** kahramanı savaştan yarım yamalak hatırlar, gizlice araştırır. Bu yüzden onu en baştan istemeyen kişidir.
-- **Kam Ana:** kahramanın obadaki ilk dostu. Bildiği ama söylemediği bir sırrı vardır (öneri: rüyasında kağanın öldüğünü görmüştür).
+- **Kam Ana:** kahramanın obadaki ilk dostu. Bildiği ama söylemediği bir sırrı vardır (rüyasında kağanın öldüğünü görmüştür).
 - **Çinli elçi:** güler yüzlü ve sinsi; obaya gelip gider, kan davasını körükler.
 
 ## Diğerleri

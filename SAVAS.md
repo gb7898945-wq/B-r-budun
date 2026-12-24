@@ -31,3 +31,6 @@ Sayılar (ö). [1.5, 3.1]
 - Aman dileyene vurmak töre suçudur (töre 16).
 - Baskın: OBA.md "Baskın"; yaşlı ve çocuk geri çekilir.
 - Bağırışlar: SES.md A3.
+
+## S6. Dokunmatik denetim
+- Sağ yanda vur, savun, ok düğmeleri; kaydırma yönü vuruş yönü olur.

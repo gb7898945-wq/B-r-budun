@@ -34,3 +34,8 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 ## G8. Oba görünümü
 - Baykuş ongunu: tuğ direği, sancak, otağ kapısı, hayvan damgaları.
 - Boz ve ak keçe çadırlar. Otağda gök mavisi ve Türk kırmızısı süs. Yıkık çadırlarda is ve yırtık.
+
+## G9. Kamera ve yazı
+- Kamera omuz arkası; ok atarken yakınlaşır (G3).
+- Menü, konuşma ve arayüz güncel Latin harfli Türkçe.
+- Yalnız anıt ve yazıtlarda Göktürk yazısı: Gökbey Uluç'un Çağdaş Türk Bitiği (çağdaş bir uyarlama), sağdan sola. Harf tablosu kullanıcıdan alınacak; yazı tipi ve lisansı kontrol edilecek.

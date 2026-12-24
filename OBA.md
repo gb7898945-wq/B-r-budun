@@ -71,3 +71,6 @@ Kaynaklı: Çin kayıtlarını aktaran Türkçe kaynaklardan. Kurgu: oyun için 
 - Yaz başında (5. ay) nehir kıyısında at ve koyun kurbanlı Tengri töreni.
 - Yuğ: çadır önüne kurban, çadır çevresinde dolanma, ağıt, yüz çizme (oyunda sade ve uzaktan gösterilir).
 - Kam: rüya, şifa ve ayinler (ayin ayrıntıları oyun için kurgudur).
+
+## Kurtlar
+- Kurtlar sürüye saldırır. Asena sıradan kurtlardan ayrıdır.
