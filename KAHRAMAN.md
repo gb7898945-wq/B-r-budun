@@ -1,7 +1,7 @@
 # KAHRAMAN
 
 ## Oluşturma
-- Erkek veya kadın, 20-25 yaş.
+- Erkek veya kadın, 20-25 yaş. Hikâye aynıdır. Kadınlar da savaşçıdır, erkeklerin yaptığı her şeyi yapar ve savaşa katılır.
 - Boy, yapı, yüz, saç ve sakal dönemine uygun seçeneklerle özelleştirilir. Sonradan da değiştirilebilir.
 
 ## Başlangıç hâli
