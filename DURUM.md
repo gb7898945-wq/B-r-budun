@@ -58,9 +58,9 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 
 ## Şu an
 - SIRADAKİ GÖREV: 1.2.2
-- Dosyalar: index.html, js/ana.js, js/hareket.js, js/kisi/karakter.js (bkz. KOD.md)
+- Dosyalar: index.html, js/ana.js, js/girdi.js, js/hareket.js, js/test_dugmeleri.js, js/kisi/karakter.js (bkz. KOD.md)
 - Bilinen hata: yok
-- Son not: 1.2.1 (basit şekilden karakter) telefonda denendi, çalıştı, tiklendi. 1.2.2 için hareket kodu (js/hareket.js) yazıldı, klavye dinliyor (WASD/ok + Shift, 1,6 ve 5 m/sn), ama kullanıcı yalnız telefondan deniyor ve fiziksel klavyesi yok — bu yüzden kod tek başına telefonda denenemez. Karar bekleniyor: geçici dokunmatik test düğmeleri mi eklensin (asıl dokunmatik arayüz 1.3'te), yoksa 1.2.2 ile 1.3.1'i birleştirip doğrudan kalıcı hareket çubuğu mu yapılsın? Kullanıcıya soruldu, cevap bekleniyor.
+- Son not: 1.2.1 tiklendi. 1.2.2 (klavye ile yürüme/koşma) kodu verildi: js/girdi.js (yeni, ortak girdi durumu), js/hareket.js (girdi.js'den okuyacak şekilde güncellendi), js/test_dugmeleri.js (GEÇİCİ: kullanıcının klavyesi olmadığı için eklenen dokunmatik test düğmeleri — 1.3.1'de kalıcı arayüz gelince silinecek), index.html (düğmeler + ana.js v5->v6). Yürüme 1,6 m/sn, koşma 5 m/sn. Telefonda ekrandaki ▲▼◀▶ ve Koş düğmeleriyle denenecek; "çalıştı" denince tik konur.
 
 ## Beklenenler
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
