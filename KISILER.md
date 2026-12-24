@@ -4,5 +4,6 @@
 - **Buğra Alp:** sert, disiplinli, zeki, tam bir asker. Obası ve halkı için töreye uyarak her şeyi göze alır.
 
 ## Bağlar
-- Arkadaşlık ve evlilik vardır; güven ve davranışlarla gelişir.
+- Arkadaşlık güvenle gelişir.
+- Evlilik yalnız güveni kazanılmış yetişkin bir kişiyle olur ve oyuncunun o kişiye evlilik yönünde bilerek gösterdiği davranışlarla ilerler; yalnız güven puanı yetmez.
 - Çocuklar ve yaşlılar da açlık veya baskında ölebilir (öneri: çocuk ölümü gösterilmez, haberi ve yası işlenir).
