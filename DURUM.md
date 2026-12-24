@@ -38,7 +38,7 @@ Depodaki mevcut kodun üzerine devam edilir.
 | 2.6 | HIKAYE, GORSEL G4 |
 | Aşama 3-4 | PLAN, sonra oradaki konuya uyan dosya |
 
-Yüklenen dosyanın tamamı token harcar; gereksiz dosya isteme.
+Dosyayı parça parça okuyabiliyorsan önce yalnız başlıklara bak, sonra tablodaki bölümü (ör. G3, M1) oku. Okuyamıyorsan yalnız gereken dosyayı iste.
 
 ## Görevi anlama
 Kodlamadan önce en fazla 5 maddeyle "bitince ne görülecek" yaz. Dosyalarda yazmayan bir görsel ya da mekanik ayrıntı gerekiyorsa en fazla 3 soru sor; cevabı GORSEL.md veya MEKANIK.md'ye ekle.
