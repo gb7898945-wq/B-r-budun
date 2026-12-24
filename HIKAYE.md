@@ -54,3 +54,9 @@ Her sonu Asena'nın görünüşü kapatır.
 
 ## Yan görevler
 - Kişilerin günlük ihtiyaçlarından doğar.
+
+## İlk bölümün akışı
+- Ateşten atlama, Kam Ana yarayı sarar, uyku.
+- İlk görev: topallayarak ocağa kuru dal ve tezek getirmek.
+- Tanışma sırası: Ay Katun, Kam Ana, Tonga, Temir Usta, Buğra Alp.
+- Görev reddedilebilir ya da başarısız olabilir: güven düşer, hikâye tıkanmaz.

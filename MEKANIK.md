@@ -49,3 +49,15 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 
 ## M12. Kervan
 - Tüccar kervanı mevsimde bir gelir; takas yapar, haber getirir (M8).
+
+## M13. Kişi hafızası
+- Her kişinin kendi hafızası vardır ve oyun kaydında tutulur.
+- Kayıt: ne oldu, kim yaptı, ne zaman, nerede, kişi kendi mi gördü yoksa duydu mu, iyi mi kötü mü, ne kadar önemli.
+- Konuşma seçenekleri, görev sonuçları, yardım, hırsızlık, töre suçu hatırlanır. Haber kişiden kişiye yayılır.
+- Küçük olaylar zamanla unutulur; büyükleri (can kurtarma, ihanet, yalan) kalıcıdır.
+- Davranışa etkisi: selam, söz, fiyat, yardım, güven. Hazır sözlerle yapılır (veri/sozler.json); internet ve canlı yapay zekâ gerekmez.
+
+## M14. Ekonomi
+- Emeğin karşılığı: yemek, barınak, eşya, güven.
+- Obanın ortak ambarı: yiyecek, yem, odun gözle görülür biçimde azalıp artar.
+- Sürü baharda yavrular; yem sınırı aşırı büyümeyi önler.

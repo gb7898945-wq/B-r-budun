@@ -32,3 +32,5 @@ Bir aşamaya gelince alt görevleri daha da bölünür ve DURUM.md'ye taşınır
 
 ## Öncelik
 - İlk oynanabilir sürümde en önemlisi yürüme hissi ve atmosfer.
+
+- İlk bölüm 1-2 saat sürer.

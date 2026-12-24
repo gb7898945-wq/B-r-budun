@@ -77,3 +77,7 @@ Kaynaklı: Çin kayıtlarını aktaran Türkçe kaynaklardan. Kurgu: oyun için 
 
 ## Rakip obayla barış
 - Elçi, hediye ya da evlilik bağı; olmazsa savaş.
+
+## Pay ve damga
+- Ganimet toyda töreye göre paylaşılır.
+- Kahraman çadırını alınca kendi hayvan damgasını da alır.

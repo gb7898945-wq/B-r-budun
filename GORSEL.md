@@ -39,3 +39,8 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 - Kamera omuz arkası; ok atarken yakınlaşır (G3).
 - Menü, konuşma ve arayüz güncel Latin harfli Türkçe.
 - Yalnız anıt ve yazıtlarda Göktürk yazısı: Gökbey Uluç'un Çağdaş Türk Bitiği (çağdaş bir uyarlama), sağdan sola. Harf tablosu kullanıcıdan alınacak; yazı tipi ve lisansı kontrol edilecek.
+
+## G10. Görev işaretleri
+- İşaretler dünyanın içinde gerçek nesnelerdir ve görevle ilgilidir: ayak ve nal izi, ağaca bağlı çaput, taş yığını, kırık dal, duman, düşen tüy ya da yün.
+- Havada duran simge yok. Kişiler yeri tarif eder, haritada kısa not düşer.
+- İzler kar, yağmur ve zamanla silinebilir; görev tıkanmasın diye kişiden yeniden tarif alınır.
