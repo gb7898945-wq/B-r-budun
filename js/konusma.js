@@ -52,6 +52,7 @@ export function konusmaKur() {
 
   return {
     acik: () => !kutu.hidden,
+    gorevde: () => durum.ay_katun === "gorevde", // kuru dal görevi alındı mı
     // Her karede çağrılır: kim = yakındaki kişinin kimliği ya da null.
     yakinlik(kim) {
       yakin = kim;

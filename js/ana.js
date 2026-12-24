@@ -6,7 +6,8 @@ import { karakterKur } from "./kisi/karakter.js?v=2";
 import { hareketKur } from "./hareket.js?v=4";
 import { cubukKur } from "./cubuk.js?v=2";
 import { npcKur } from "./kisi/npc.js?v=1";
-import { konusmaKur } from "./konusma.js?v=1";
+import { konusmaKur } from "./konusma.js?v=2";
+import { odunKur } from "./odun.js?v=1";
 import { bakisKur } from "./bakis.js?v=2";
 
 const cizici = new THREE.WebGLRenderer({ antialias: true });
@@ -15,6 +16,7 @@ document.body.appendChild(cizici.domElement);
 const sahne = new THREE.Scene();
 dunyaKur(sahne);
 const kahraman = karakterKur();
+kahraman.rotation.order = "YXZ"; // eğilme, döndüğü yöne doğru olsun
 sahne.add(kahraman);
 
 const kamera = new THREE.PerspectiveCamera(60, 1, 0.1, 1000);
@@ -37,13 +39,15 @@ const bakis = bakisKur(cizici.domElement);
 cubukKur(cizici.domElement);
 const npcGuncelle = npcKur(sahne);
 const konusma = konusmaKur();
+const odun = odunKur(sahne);
 const saat = new THREE.Clock();
 
 cizici.setAnimationLoop(() => {
   const dt = Math.min(saat.getDelta(), 0.1); // sekme olursa büyük sıçramayı sınırlar
-  // Konuşurken kahraman yerinde durur.
-  if (!konusma.acik()) hareketGuncelle(kahraman, bakis.yatayAci(), dt);
+  // Konuşurken ve dal alırken kahraman yerinde durur.
+  if (!konusma.acik() && !odun.mesgul()) hareketGuncelle(kahraman, bakis.yatayAci(), dt);
   konusma.yakinlik(npcGuncelle(kahraman, konusma.acik()));
+  odun.guncelle(kahraman, konusma.gorevde(), dt);
   bakis.guncelle(kahraman, kamera);
   cizici.render(sahne, kamera);
   olc();
