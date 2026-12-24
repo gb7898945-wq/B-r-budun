@@ -1,7 +1,7 @@
 // haydut.js: tek haydut. Fark eder, kovalar, sopayla vurur, uzaklaşılırsa yerine döner.
 // Dört darbe yerse aman diler, yerine döner ve bir süre saldırmaz. Ölüm gösterilmez.
 import * as THREE from "three";
-import { karakterKur } from "./karakter.js?v=2";
+import { karakterKur } from "./karakter.js?v=3";
 import { yukseklik } from "../arazi.js?v=1";
 
 const YER_X = -48, YER_Z = -34; // nöbet yeri: obanın kuzeybatı kıyısı
@@ -24,17 +24,17 @@ const DINLENME = 30;  // sn, sonrasında saldırmadığı süre
 
 // can: js/can.js
 export function haydutKur(sahne, can) {
-  const govde = karakterKur({ kaftan: 0x34302b, kusak: 0x222222 });
+  const govde = karakterKur({ kaftan: 0x34302b, kusak: 0x222222, sakal: true });
   govde.position.set(YER_X, 0, YER_Z);
   govde.rotation.order = "YXZ";
-  const { solBacak, sagBacak, sagKol } = govde.userData;
+  const { solBacak, sagBacak, sagKol, sagDirsek, solDiz, sagDiz } = govde.userData;
 
   const sopa = new THREE.Mesh(
     new THREE.CylinderGeometry(0.05, 0.028, 0.7, 8),
     new THREE.MeshStandardMaterial({ color: 0x3b2a1a, roughness: 1 }));
-  sopa.position.set(0, -0.61, -0.3); // elde, ucu öne
+  sopa.position.set(0, -0.3, -0.3); // elde, ucu öne
   sopa.rotation.x = -Math.PI / 2;
-  sagKol.add(sopa);
+  sagDirsek.add(sopa);
   sahne.add(govde);
 
   const uyari = document.createElement("div");
@@ -58,6 +58,8 @@ export function haydutKur(sahne, can) {
     adim += hiz * dt * 3.2;
     solBacak.rotation.x = Math.sin(adim) * 0.6;
     sagBacak.rotation.x = -solBacak.rotation.x;
+    solDiz.rotation.x = -Math.max(0, Math.cos(adim)) * 1.1;
+    sagDiz.rotation.x = -Math.max(0, -Math.cos(adim)) * 1.1;
   }
 
   function vurusAni(kahraman, dx, dz, uzaklik) {
@@ -146,7 +148,7 @@ export function haydutKur(sahne, can) {
 
       sagKol.rotation.x = kolX;
       govde.rotation.x = egim;
-      if (!yuruyor) solBacak.rotation.x = sagBacak.rotation.x = 0;
+      if (!yuruyor) solBacak.rotation.x = sagBacak.rotation.x = solDiz.rotation.x = sagDiz.rotation.x = 0;
 
       // İç içe geçmeyi önle.
       const ax = kahraman.position.x - govde.position.x;
