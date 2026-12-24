@@ -5,6 +5,18 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 ## Gerçek (oyuncu başta bilmez)
 Kahraman savaşta obanın kağanını öldürdü ve yada taşını ondan aldı. Hakkı olmadan kullandığı taş büyük bir tipi başlattı; hafızasını o fırtınada yitirdi.
 
+## Sebep ve arka plan
+- İki boy arasında kan davası güdülüyordu. Kahraman düşman (rakip boy) ordusundaydı; ordular çarpışırken fırsatını bulup kağanı öldürdü. Olağan bir savaş durumu.
+- Kan davasını ortaya çıkaran ve kargaşa çıkaran gizli el: Çin elçisi.
+- Kağan obanın yöneticisiydi, iyi biriydi.
+- Kağanın bir çocuğu var. Büyüyünce intikam isteyip istemeyeceği, kahramanın obayla ve onunla ilişkisine bağlı.
+
+## Ad ve geçmiş
+- Gerçek adı Tegin. Hatırlayana kadar "Adsız".
+- Onu öldü sandıkları için arayan yok.
+- Hatıralar ilgili yerlere gidince gelir.
+- Ana hikâye bitince oyun devam eder.
+
 ## Bölümler
 0. **Açılış:** tipi, Asena yol gösterir, obanın ateşi, ateşten atlama, düşen tuğ hatırası.
 1. **Sığıntı:** yaralı ve topal. Küçük işlerle güven kazanma. Taşı bulur, ne olduğunu bilmeden saklar.
