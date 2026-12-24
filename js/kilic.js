@@ -24,7 +24,8 @@ function parca(ust, geo, renk, x, y, z) {
   return p;
 }
 
-export function kilicKur(sahne, kisi) {
+// haydut: { konum, vuruldu(ileriX, ileriZ) } (js/kisi/haydut.js)
+export function kilicKur(sahne, kisi, haydut) {
   const kol = kisi.userData.sagKol;
   kol.rotation.order = "YXZ";
 
@@ -56,6 +57,9 @@ export function kilicKur(sahne, kisi) {
 
   function vur(secilen) {
     if (yon || !izinli) return;
+    // Dokunmatikte nişan zor: haydut yakınsa kahraman ona döner.
+    const hx = haydut.konum.x - kisi.position.x, hz = haydut.konum.z - kisi.position.z;
+    if (Math.hypot(hx, hz) < 2.2) kisi.rotation.y = Math.atan2(-hx, -hz);
     yon = secilen;
     sure = 0;
     bakildi = false;
@@ -81,13 +85,26 @@ export function kilicKur(sahne, kisi) {
     if (e.code === "KeyC") vur("sag");
   });
 
-  function isabetDenetle() {
-    const dx = kazik.position.x - kisi.position.x, dz = kazik.position.z - kisi.position.z;
+  // Hedef menzilde ve öndeyse ona doğru yönü döndürür, değilse null.
+  function ulasir(konum) {
+    const dx = konum.x - kisi.position.x, dz = konum.z - kisi.position.z;
     const uzaklik = Math.hypot(dx, dz);
     // Kahramanın yüzü -z yönüne bakar.
     const onde = (-Math.sin(kisi.rotation.y) * dx - Math.cos(kisi.rotation.y) * dz) / (uzaklik || 1);
-    if (uzaklik > MENZIL || onde < 0.5) return;
-    const ileriX = dx / uzaklik, ileriZ = dz / uzaklik;
+    if (uzaklik > MENZIL || onde < 0.5) return null;
+    return [dx / uzaklik, dz / uzaklik];
+  }
+
+  function isabetDenetle() {
+    const h = ulasir(haydut.konum);
+    if (h) {
+      yazi.textContent = `${haydut.vuruldu(h[0], h[1])} (${AD[yon]})`;
+      yaziSuresi = 1;
+      return;
+    }
+    const k = ulasir(kazik.position);
+    if (!k) return;
+    const [ileriX, ileriZ] = k;
     // Üstten vuruş ileri, yandan vuruş karşı yana yatırır.
     const yanal = yon === "sag" ? -1 : yon === "sol" ? 1 : 0;
     yanX = yanal ? -ileriZ * yanal : ileriX;

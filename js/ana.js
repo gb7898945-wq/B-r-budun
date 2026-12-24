@@ -8,8 +8,9 @@ import { cubukKur } from "./cubuk.js?v=2";
 import { npcKur } from "./kisi/npc.js?v=1";
 import { konusmaKur } from "./konusma.js?v=3";
 import { odunKur } from "./odun.js?v=2";
-import { kilicKur } from "./kilic.js?v=2";
-import { haydutKur } from "./kisi/haydut.js?v=2";
+import { kilicKur } from "./kilic.js?v=3";
+import { canKur } from "./can.js?v=1";
+import { haydutKur } from "./kisi/haydut.js?v=3";
 import { bakisKur } from "./bakis.js?v=2";
 
 const cizici = new THREE.WebGLRenderer({ antialias: true });
@@ -42,18 +43,20 @@ cubukKur(cizici.domElement);
 const npcGuncelle = npcKur(sahne);
 const odun = odunKur(sahne);
 const konusma = konusmaKur(odun);
-const haydut = haydutKur(sahne);
+const can = canKur(kahraman);
+const haydut = haydutKur(sahne, can);
 const kilic = kilicKur(sahne, kahraman, haydut);
 const saat = new THREE.Clock();
 
 cizici.setAnimationLoop(() => {
   const dt = Math.min(saat.getDelta(), 0.1); // sekme olursa büyük sıçramayı sınırlar
   // Konuşurken, dal alırken ve vururken kahraman yerinde durur.
-  if (!konusma.acik() && !odun.mesgul() && !kilic.mesgul()) hareketGuncelle(kahraman, bakis.yatayAci(), dt);
+  if (!konusma.acik() && !odun.mesgul() && !kilic.mesgul() && !can.yerde()) hareketGuncelle(kahraman, bakis.yatayAci(), dt);
   konusma.yakinlik(npcGuncelle(kahraman, konusma.acik()));
   odun.guncelle(kahraman, konusma.gorevde(), dt);
-  kilic.guncelle(!konusma.acik() && !odun.mesgul(), dt);
+  kilic.guncelle(!konusma.acik() && !odun.mesgul() && !can.yerde(), dt);
   haydut.guncelle(kahraman, !konusma.acik(), dt);
+  can.guncelle(dt); // odundan sonra: düşme eğilmesi ezilmesin
   bakis.guncelle(kahraman, kamera);
   cizici.render(sahne, kamera);
   olc();
