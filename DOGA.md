@@ -12,8 +12,10 @@ Doğa olayı rastgele olmaz, koşulları birikince olur. Her bölgede toprak nem
 - Toz fırtınası: kuraklık + güçlü rüzgâr
 Ağaç kesmek toprağı zayıflatır. Telefonda akıcılık için hesap bölge bazında ve seyrek yapılır.
 
+- Sel, çığ, yangın ve cut obaya zarar verir (çadır ve sürü kaybı); önceden belirtileri görülür, oyuncu önlem alabilir.
+
 ## Yada taşı
 - Kutsaldır; yalnız hükümdarlarda ve büyük kamlarda bulunur. Hikâyesi HIKAYE.md içinde.
 - Tüm hava olaylarını etkiler. Sonuçları yine yukarıdaki kurallarla doğar (yağmur yağdırmak heyelana yol açabilir).
-- Bedeli (öneri): kullanınca can ve güç azalır, kahraman hastalanır; sık kullanınca hava kontrolden çıkar.
-- Görülürse (öneri): Kam Ana havadan şüphelenir; Buğra Alp şüphelenir; oba öğrenirse bir kısmı yardım bekler, bir kısmı uğursuzluk sayar, güven düşebilir.
+- Bedeli: kullanınca can ve güç azalır, kahraman hastalanır; sık kullanınca hava kontrolden çıkar.
+- Görülürse: Kam Ana havadan şüphelenir; Buğra Alp şüphelenir; oba öğrenirse bir kısmı yardım bekler, bir kısmı uğursuzluk sayar, güven düşebilir.
