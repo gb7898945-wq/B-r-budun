@@ -33,6 +33,7 @@
 | harita.md 7-8 | Savaş, rütbe, inşa | 1.5, Aşama 3 |
 | harita.md 9 | Açılış sineması | 2.6 |
 | harita.md 10 | Yön ve renkler | Pusula, mini harita |
+| GERCEKCILIK.md | Gerçekçilik kuralları, ilgili bölüm | Görüntü, karakter, hava, savaş, kişi, hayvan işlerinde |
 | PLAN.md | Sonraki aşamalar | Aşama bitince |
 
 **Yeni md:** Bir konu büyürse (ör. KISILER.md, GOREVLER.md, SESLER.md, HATALAR.md) kullanıcıya nedenini söyle, dosyayı oluştur ve bu rehbere ekle. Aynı bilgiyi iki dosyada tutma.

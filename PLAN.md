@@ -17,6 +17,10 @@ Bir aşamaya gelince alt görevleri daha da bölünür ve DURUM.md'ye taşınır
 - 3.4 Rütbe ve birlik emirleri
 - 3.5 Haydutlar, rakip obalar, Çinliler
 - 3.6 Yeni bölgeler
+- 3.7 Hayatta kalma ve yaralanma
+- 3.8 Gün, ay döngüsü, hava ve mevsimler
+- 3.9 Hayvanlar ve av
+- 3.10 Sesli konuşma
 
 ## Aşama 4: Alfa, beta, yayın
 - 4.1 Hata temizliği
