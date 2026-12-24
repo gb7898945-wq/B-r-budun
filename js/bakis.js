@@ -2,6 +2,8 @@
 // sürükleyince kamera karakterin çevresinde döner.
 import { yukseklik } from "./arazi.js?v=1";
 
+import { cadirIcinde } from "./oba.js?v=1";
+
 const MESAFE = 3.5;          // m
 const BAKILAN = 1.3;         // kameranın baktığı yükseklik (omuz), m
 const EN_ALT = -0.2;         // dikey açı sınırları (radyan)
@@ -41,7 +43,9 @@ export function bakisKur(tuval) {
     // Her karede çağrılır: kamerayı karakterin arkasına yerleştirir.
     guncelle(kisi, kamera) {
       const p = kisi.position;
-      const uzaklik = MESAFE * Math.cos(dikey);
+      let uzaklik = MESAFE * Math.cos(dikey);
+      // Kamera çadırın içine girmez: kahramana doğru yaklaşır.
+      while (uzaklik > 0.4 && cadirIcinde(p.x + Math.sin(yatay) * uzaklik, p.z + Math.cos(yatay) * uzaklik)) uzaklik -= 0.2;
       kamera.position.set(
         p.x + Math.sin(yatay) * uzaklik,
         p.y + BAKILAN + MESAFE * Math.sin(dikey),
