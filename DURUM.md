@@ -58,10 +58,10 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 2.2 (onay bekliyor)
+- SIRADAKİ GÖREV: 2.3.1 (onay bekliyor)
 - Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, veri/sozler.json (bkz. KOD.md)
 - Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
-- Son not: 2.1 onaylandı. 2.2 yazıldı: js/oba.js (25 çadır, otağ, tuğ, ağıllar, demirci, kam çadırı, ateş), kamera çadıra girmiyor, haydut obanın kuzeybatı kıyısına taşındı (-48, z -34). Telefonda denenmedi. "çalıştı" denince 2.2 tiklenir ve 2.3'e geçilir (KISILER, HIKAYE; MEKANIK M5, M6).
+- Son not: 2.2 onaylandı. 2.3.1 yazıldı: beş kişi obada (js/kisi/npc.js), her birine tek söz (veri/sozler.json). Telefonda denenmedi. "çalıştı" denince 2.3.1 tiklenir ve 2.3.2'ye geçilir (konuşmalar: KISILER, HIKAYE; MEKANIK M6). Karar: bir gün 24 dakika, modeller kodla.
 
 ## Beklenenler
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
@@ -94,4 +94,10 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 
 ## Aşama 2: Küçük ama tam bir bölüm
 - [x] 2.1 Vadi: yükseklikler, dere, orman, patika
-- [~] 2.2 Oba: çadırlar, otağ, ağıl, ateş (onay bekliyor)
+- [x] 2.2 Oba: çadırlar, otağ, ağıl, ateş
+
+2.3 Kişiler
+- [~] 2.3.1 Kişiler obada yerlerinde (onay bekliyor)
+- [ ] 2.3.2 Konuşmalar
+- [ ] 2.3.3 Günlük hayat (bir gün 24 dk)
+- [ ] 2.3.4 Daha iyi insan modeli ve yürüyüş

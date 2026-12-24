@@ -27,6 +27,7 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 - Kişiler uyur, yer, çalışır; yapılanları hatırlar.
 - Hayvanlar: av izi, rüzgârla taşınan koku, sürü davranışı.
 - Kaynaklar tükenir, mevsimle geri gelir.
+- Oyunda bir gün 24 gerçek dakika sürer. İnsan modelleri kodla yapılır, hafif tutulur.
 
 ## M6. Güven ve rütbe
 - Güven 0-100: 25 silah verilir, 50 otağa giriş, 75 birlik emaneti.
