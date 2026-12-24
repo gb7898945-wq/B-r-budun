@@ -57,10 +57,10 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 1.2.2
-- Dosyalar: index.html, js/ana.js, js/girdi.js, js/hareket.js, js/test_dugmeleri.js, js/kisi/karakter.js (bkz. KOD.md)
-- Bilinen hata: yok
-- Son not: 1.2.1 tiklendi. 1.2.2 (klavye ile yürüme/koşma) kodu verildi: js/girdi.js (yeni, ortak girdi durumu), js/hareket.js (girdi.js'den okuyacak şekilde güncellendi), js/test_dugmeleri.js (GEÇİCİ: kullanıcının klavyesi olmadığı için eklenen dokunmatik test düğmeleri — 1.3.1'de kalıcı arayüz gelince silinecek), index.html (düğmeler + ana.js v5->v6). Yürüme 1,6 m/sn, koşma 5 m/sn. Telefonda ekrandaki ▲▼◀▶ ve Koş düğmeleriyle denenecek; "çalıştı" denince tik konur.
+- SIRADAKİ GÖREV: 1.2.3
+- Dosyalar: index.html, js/ana.js, js/girdi.js, js/hareket.js, js/bakis.js, js/test_dugmeleri.js, js/kisi/karakter.js (bkz. KOD.md)
+- Bilinen hata/eksik: Kamera henüz duvar ve yamaç içine girmiyor kontrolü yapmıyor (GORSEL G3). Dünyada henüz duvar/engel olmadığı için şimdilik sorun yaratmıyor; oba/vadi (2.1-2.2) eklenince bakis.js'e çarpışma kontrolü eklenecek.
+- Son not: Kullanıcı onayladı, 1.2.3 (fare ile dönen kamera) ve 1.3.2 (sağ parmak: bakış) birlikte, Pointer Events (hem fare hem parmak) ile çözüldü: yeni js/bakis.js dosyası omuz arkası kamerayı (G3: mesafe 3,5 m, yükseklik 1,8 m) ekranı sürükleyince döndürüyor. js/hareket.js sadeleşti (artık kamerayla ilgilenmiyor), js/ana.js ve index.html (ana.js v6->v7) güncellendi. Telefonda ekranı (hareket düğmeleri dışındaki boşluğu) parmakla sürükleyip kameranın döndüğünü deneyecek; "çalıştı" denince hem 1.2.3 hem 1.3.2 tiklenir.
 
 ## Beklenenler
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
@@ -73,7 +73,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 
 1.2 Karakter
 - [x] 1.2.1 Basit şekilden karakter
-- [ ] 1.2.2 Klavye ile yürüme ve koşma
+- [x] 1.2.2 Klavye ile yürüme ve koşma
 - [ ] 1.2.3 Fare ile dönen takip kamerası
 
 1.3 Telefon
