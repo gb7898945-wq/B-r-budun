@@ -51,8 +51,18 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 ## Şu an
 - SIRADAKİ GÖREV: 1.1.3
 - Dosyalar: index.html, js/ana.js, js/dunya.js, js/fps.js (bkz. KOD.md)
-- Bilinen hata: js/dunya.js depodan silinmiş, oyun açılmıyor; dosya yeniden verildi, yüklenecek
-- Son not: 1.1.2 onaylandı; 1.1.3 teslim edildi. js/dunya.js yüklendikten sonra telefonda denenecek
+- Bilinen hata: yok
+- Son not: md'ler sorularla geliştiriliyor. HIKAYE, KISILER, KAHRAMAN soruları bitti. SIRADA aşağıdaki OBA soruları; sonra harita, DOGA, MEKANIK, GORSEL. Kullanıcı kodlamaya dönelim derse 1.1.3 (FPS) denemesiyle devam et.
+
+## Bekleyen sorular (OBA.md; cevaplanınca OBA.md'ye yaz, buradan sil)
+1. Obanın adı ve tamgası (hayvan simgesi)?
+2. Sabah, öğle, akşam düzeni?
+3. Yaylak ve kışlağa göç olsun mu?
+4. Toy, güreş, at ve ok yarışı?
+5. Töreyi çiğneyene ceza?
+6. Oba büyüsün mü?
+7. Baskında savunma nasıl?
+8. Kahramanın kendi çadırı ne zaman?
 
 ## Aşama 1: Prototip
 1.1 Temel sahne
