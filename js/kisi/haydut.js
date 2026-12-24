@@ -1,5 +1,5 @@
 // haydut.js: tek haydut. Fark eder, kovalar, sopayla vurur, uzaklaşılırsa yerine döner.
-// Can ve ölüm 1.5.3'te eklenecek; şimdilik darbe yalnız sendeletir.
+// Dört darbe yerse aman diler, yerine döner ve bir süre saldırmaz. Ölüm gösterilmez.
 import * as THREE from "three";
 import { karakterKur } from "./karakter.js?v=2";
 
@@ -16,8 +16,13 @@ const HAZIRLIK = 0.7; // sn, sopayı kaldırır (kaçmak için süre)
 const VURUS = 0.15;
 const TOPARLANMA = 0.9;
 const SENDELEME = 0.7;
+const DARBE = 25;     // kahramanın canından götürdüğü (can 100)
+const DAYANMA = 4;    // kaç darbede aman diler
+const AMAN = 4;       // sn, diz çökme
+const DINLENME = 30;  // sn, sonrasında saldırmadığı süre
 
-export function haydutKur(sahne) {
+// can: js/can.js
+export function haydutKur(sahne, can) {
   const govde = karakterKur({ kaftan: 0x34302b, kusak: 0x222222 });
   govde.position.set(YER_X, 0, YER_Z);
   govde.rotation.order = "YXZ";
@@ -37,8 +42,9 @@ export function haydutKur(sahne) {
   parlama.id = "parlama";
   document.body.append(uyari, parlama);
 
-  let durum = "bekle"; // bekle, kovala, saldir, sendele, don
+  let durum = "bekle"; // bekle, kovala, saldir, sendele, don, aman
   let sure = 0, adim = 0, vurdu = false, uyariSuresi = 0, kizillik = 0;
+  let dayanma = DAYANMA, dinlenme = 0;
 
   function soyle(metin) { uyari.textContent = metin; uyariSuresi = 1.2; }
   function gec(yeni) { durum = yeni; sure = 0; }
@@ -60,16 +66,24 @@ export function haydutKur(sahne) {
     kahraman.position.z += (dz / (uzaklik || 1)) * 0.3;
     kizillik = 1;
     soyle("Darbe aldın!");
+    // Kahraman düşerse haydut bırakıp gider.
+    if (can.yara(DARBE)) { gec("don"); dinlenme = DINLENME; dayanma = DAYANMA; uyari.textContent = ""; }
     if (navigator.vibrate) navigator.vibrate(90);
   }
 
   return {
     konum: govde.position,
-    // Kahramanın kılıcı değince kilic.js çağırır.
+    // Kahramanın kılıcı değince kilic.js çağırır; ekrana yazılacak sözü döndürür.
     vuruldu(ileriX, ileriZ) {
+      if (durum === "aman" || dinlenme > 0) return "Aman dileyene vurulmaz";
       govde.position.x += ileriX * 0.45;
       govde.position.z += ileriZ * 0.45;
-      gec("sendele");
+      dayanma--;
+      if (dayanma > 0) { gec("sendele"); return "Haydut sendeledi"; }
+      gec("aman");
+      dinlenme = DINLENME;
+      soyle("Haydut: Aman!");
+      return "Haydut yenildi";
     },
     // Her karede. aktif = false iken (konuşma) haydut durur.
     guncelle(kahraman, aktif, dt) {
@@ -82,6 +96,10 @@ export function haydutKur(sahne) {
         parlama.style.opacity = kizillik;
       }
       if (!aktif) return;
+      if (dinlenme > 0 && durum !== "aman") {
+        dinlenme -= dt;
+        if (dinlenme <= 0) dayanma = DAYANMA;
+      }
 
       const dx = kahraman.position.x - govde.position.x;
       const dz = kahraman.position.z - govde.position.z;
@@ -92,7 +110,7 @@ export function haydutKur(sahne) {
       let kolX = 0, egim = 0, yuruyor = false;
 
       if (durum === "bekle") {
-        if (uzaklik < GORME) { gec("kovala"); soyle("Haydut seni gördü!"); }
+        if (uzaklik < GORME && dinlenme <= 0) { gec("kovala"); soyle("Haydut seni gördü!"); }
       } else if (durum === "kovala") {
         if (uzaklik > BIRAKMA || yerden > SINIR) gec("don");
         else if (uzaklik <= SALDIRI) { bak(dx, dz); gec("saldir"); vurdu = false; }
@@ -103,7 +121,7 @@ export function haydutKur(sahne) {
           yuru(yerX, yerZ, yerden, DONUS, dt);
           yuruyor = true;
           // Yerine yakınken kahraman yaklaşırsa yeniden kovalar.
-          if (uzaklik < GORME && yerden < SINIR * 0.6) gec("kovala");
+          if (dinlenme <= 0 && uzaklik < GORME && yerden < SINIR * 0.6) gec("kovala");
         }
       } else if (durum === "saldir") {
         if (sure < HAZIRLIK) {
@@ -119,7 +137,11 @@ export function haydutKur(sahne) {
       } else if (durum === "sendele") {
         egim = Math.sin(Math.min(1, sure / SENDELEME) * Math.PI) * 0.35;
         if (sure >= SENDELEME) gec("kovala");
+      } else if (durum === "aman") {
+        egim = -0.35; // öne eğilir
+        if (sure >= AMAN) gec("don");
       }
+      govde.position.y = durum === "aman" ? -0.35 : 0; // diz çökmüş
 
       sagKol.rotation.x = kolX;
       govde.rotation.x = egim;
