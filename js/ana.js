@@ -2,9 +2,11 @@
 import * as THREE from "three";
 import { dunyaKur } from "./dunya.js?v=1";
 import { fpsKur } from "./fps.js?v=1";
-import { karakterKur } from "./kisi/karakter.js?v=1";
+import { karakterKur } from "./kisi/karakter.js?v=2";
 import { hareketKur } from "./hareket.js?v=4";
 import { cubukKur } from "./cubuk.js?v=2";
+import { npcKur } from "./kisi/npc.js?v=1";
+import { konusmaKur } from "./konusma.js?v=1";
 import { bakisKur } from "./bakis.js?v=2";
 
 const cizici = new THREE.WebGLRenderer({ antialias: true });
@@ -33,11 +35,15 @@ const olc = fpsKur(document.getElementById("bilgi"));
 const hareketGuncelle = hareketKur();
 const bakis = bakisKur(cizici.domElement);
 cubukKur(cizici.domElement);
+const npcGuncelle = npcKur(sahne);
+const konusma = konusmaKur();
 const saat = new THREE.Clock();
 
 cizici.setAnimationLoop(() => {
   const dt = Math.min(saat.getDelta(), 0.1); // sekme olursa büyük sıçramayı sınırlar
-  hareketGuncelle(kahraman, bakis.yatayAci(), dt);
+  // Konuşurken kahraman yerinde durur.
+  if (!konusma.acik()) hareketGuncelle(kahraman, bakis.yatayAci(), dt);
+  konusma.yakinlik(npcGuncelle(kahraman, konusma.acik()));
   bakis.guncelle(kahraman, kamera);
   cizici.render(sahne, kamera);
   olc();
