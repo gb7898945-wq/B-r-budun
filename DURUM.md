@@ -58,10 +58,10 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 1.3.1 (onay bekliyor)
+- SIRADAKİ GÖREV: 1.3.3 (onay bekliyor)
 - Dosyalar: index.html, js/ana.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/kisi/karakter.js (bkz. KOD.md)
 - Bilinen hata/eksik: Kamera henüz duvar ve yamaç içine girmiyor kontrolü yapmıyor (GORSEL G3). Dünyada henüz duvar/engel olmadığı için şimdilik sorun yaratmıyor; oba/vadi (2.1-2.2) eklenince bakis.js'e çarpışma kontrolü eklenecek.
-- Son not: 1.3.1 yazıldı: js/cubuk.js (yeni); girdi.js, hareket.js, bakis.js, ana.js, index.html güncellendi; js/test_dugmeleri.js GitHub'dan silinecek. Sol yarı hareket, sağ yarı bakış. Telefonda denenmedi. "çalıştı" denince 1.3.1 tiklenir ve 1.3.3 yapılır.
+- Son not: 1.3.1 onaylandı. 1.3.3 yazıldı (ana.js, cubuk.js, index.html, GORSEL G3), telefonda denenmedi: dik/yan ekran. "çalıştı" denince 1.3.3 tiklenir ve 1.4.1 yapılır (önce KISILER, HIKAYE, MEKANIK M5-M6 okunur).
 
 ## Beklenenler
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
@@ -78,9 +78,9 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - [x] 1.2.3 Fare ile dönen takip kamerası
 
 1.3 Telefon
-- [~] 1.3.1 Sol parmak: hareket çubuğu (onay bekliyor)
+- [x] 1.3.1 Sol parmak: hareket çubuğu
 - [x] 1.3.2 Sağ parmak: bakış
-- [ ] 1.3.3 Ekran boyutuna uyum
+- [~] 1.3.3 Ekran boyutuna uyum (onay bekliyor)
 
 1.4 İlk görev
 - [ ] 1.4.1 Bir NPC ve konuşma kutusu

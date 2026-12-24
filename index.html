@@ -8,7 +8,7 @@
   html, body { margin: 0; height: 100%; overflow: hidden; background: #1c2a3a;
                user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   canvas { display: block; touch-action: none; }
-  #bilgi { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 12px;
+  #bilgi { position: fixed; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left));
            color: #2b2410; font: 18px Georgia, serif; }
 </style>
 <script type="importmap">
@@ -18,6 +18,6 @@
 <body>
 <div id="bilgi">Yükleniyor… (yazı değişmezse js/ana.js eksik olabilir)</div>
 
-<script type="module" src="./js/ana.js?v=8"></script>
+<script type="module" src="./js/ana.js?v=9"></script>
 </body>
 </html>

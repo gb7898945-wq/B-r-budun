@@ -13,6 +13,7 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 
 ## G3. Kamera
 - Omuz arkası. (ö) Mesafe 3,5 m, yükseklik 1,8 m, duvar ve yamaç içine girmez.
+- (ö) Dik ekranda yatay görüş açısı en az 45° tutulur (dikey en fazla 80°).
 
 ## G4. Işık ve gökyüzü
 - Güneşin yeri ve rengi saate göre değişir.
