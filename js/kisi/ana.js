@@ -1,0 +1,60 @@
+// ana.js: sahneyi kurar ve her karede çizer.
+import * as THREE from "three";
+import { dunyaKur } from "./dunya.js?v=1";
+import { fpsKur } from "./fps.js?v=1";
+import { karakterKur } from "./kisi/karakter.js?v=2";
+import { hareketKur } from "./hareket.js?v=4";
+import { cubukKur } from "./cubuk.js?v=2";
+import { npcKur } from "./kisi/npc.js?v=1";
+import { konusmaKur } from "./konusma.js?v=3";
+import { odunKur } from "./odun.js?v=2";
+import { kilicKur } from "./kilic.js?v=2";
+import { haydutKur } from "./kisi/haydut.js?v=1";
+import { bakisKur } from "./bakis.js?v=2";
+
+const cizici = new THREE.WebGLRenderer({ antialias: true });
+document.body.appendChild(cizici.domElement);
+
+const sahne = new THREE.Scene();
+dunyaKur(sahne);
+const kahraman = karakterKur();
+kahraman.rotation.order = "YXZ"; // eğilme, döndüğü yöne doğru olsun
+sahne.add(kahraman);
+
+const kamera = new THREE.PerspectiveCamera(60, 1, 0.1, 1000);
+
+function boyutla() {
+  cizici.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  cizici.setSize(window.innerWidth, window.innerHeight);
+  kamera.aspect = window.innerWidth / window.innerHeight;
+  // Dik tutulan telefonda görüş çok daralmasın: yatay açı en az 45°, dikey en fazla 80°.
+  const gerekli = 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(22.5)) / kamera.aspect));
+  kamera.fov = Math.min(80, Math.max(60, gerekli));
+  kamera.updateProjectionMatrix();
+}
+window.addEventListener("resize", boyutla);
+boyutla();
+
+const olc = fpsKur(document.getElementById("bilgi"));
+const hareketGuncelle = hareketKur();
+const bakis = bakisKur(cizici.domElement);
+cubukKur(cizici.domElement);
+const npcGuncelle = npcKur(sahne);
+const odun = odunKur(sahne);
+const konusma = konusmaKur(odun);
+const haydut = haydutKur(sahne);
+const kilic = kilicKur(sahne, kahraman, haydut);
+const saat = new THREE.Clock();
+
+cizici.setAnimationLoop(() => {
+  const dt = Math.min(saat.getDelta(), 0.1); // sekme olursa büyük sıçramayı sınırlar
+  // Konuşurken, dal alırken ve vururken kahraman yerinde durur.
+  if (!konusma.acik() && !odun.mesgul() && !kilic.mesgul()) hareketGuncelle(kahraman, bakis.yatayAci(), dt);
+  konusma.yakinlik(npcGuncelle(kahraman, konusma.acik()));
+  odun.guncelle(kahraman, konusma.gorevde(), dt);
+  kilic.guncelle(!konusma.acik() && !odun.mesgul(), dt);
+  haydut.guncelle(kahraman, !konusma.acik(), dt);
+  bakis.guncelle(kahraman, kamera);
+  cizici.render(sahne, kamera);
+  olc();
+});
