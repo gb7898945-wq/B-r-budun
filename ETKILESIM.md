@@ -17,7 +17,7 @@ Tümü (ö). Ortak akış: bak → tek düğme → animasyon + ses → dünya de
 
 ## E3. Ağaç ve odun [1.4, 3.3]
 - Balta darbesi → çentik büyür, yonga sıçrar → ağaç devrilir (altında kalan yaralanır) → dallar budanır → kütük bölünür → kucakta, ata veya kağnıya taşınır.
-- Kuru dal yerden toplanır. Kutsal ağaç kesilmez (töre 25). Kesim toprağı zayıflatır (DOGA).
+- Kuru dal yerden toplanır (ilk görevde 5 demet gerekir, alanda 9 demet var). Kutsal ağaç kesilmez (töre 25). Kesim toprağı zayıflatır (DOGA).
 - Yaş odun kurumaya bırakılır.
 
 ## E4. Tezek

@@ -58,10 +58,10 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 1.4.1 (onay bekliyor)
-- Dosyalar: index.html, js/ana.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/kisi/karakter.js, js/kisi/npc.js, veri/sozler.json (bkz. KOD.md)
+- SIRADAKİ GÖREV: 1.4.2 (onay bekliyor)
+- Dosyalar: index.html, js/ana.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kisi/karakter.js, js/kisi/npc.js, veri/sozler.json (bkz. KOD.md)
 - Bilinen hata/eksik: Kamera henüz duvar ve yamaç içine girmiyor kontrolü yapmıyor (GORSEL G3). Dünyada henüz duvar/engel olmadığı için şimdilik sorun yaratmıyor; oba/vadi (2.1-2.2) eklenince bakis.js'e çarpışma kontrolü eklenecek.
-- Son not: 1.3.3 onaylandı. 1.4.1 yazıldı: Ay Katun ve konuşma kutusu (kuru dal görevi kabul/ret; güven ve görev durumu henüz kaydedilmiyor, sayfa yenilenince sıfırlanır). Telefonda denenmedi. "çalıştı" denince 1.4.1 tiklenir ve 1.4.2 yapılır (kuru dal toplama; KURALLAR, KOD, ETKILESIM okunur).
+- Son not: 1.4.1 onaylandı. 1.4.2 yazıldı: js/odun.js (görev alınınca yerden 5 demet kuru dal toplanır; tezek, ses ve kayıt henüz yok). Telefonda denenmedi. "çalıştı" denince 1.4.2 tiklenir ve 1.4.3 yapılır (Ay Katun'a teslim: konusma.js, sozler.json, odun.js).
 
 ## Beklenenler
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
@@ -83,8 +83,8 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - [x] 1.3.3 Ekran boyutuna uyum
 
 1.4 İlk görev
-- [~] 1.4.1 Bir NPC ve konuşma kutusu (onay bekliyor)
-- [ ] 1.4.2 Odun toplama
+- [x] 1.4.1 Bir NPC ve konuşma kutusu
+- [~] 1.4.2 Odun toplama (onay bekliyor)
 - [ ] 1.4.3 Görevi teslim etme
 
 1.5 İlk savaş
