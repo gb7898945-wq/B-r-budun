@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { dunyaKur } from "./dunya.js?v=1";
 import { fpsKur } from "./fps.js?v=1";
 import { karakterKur } from "./kisi/karakter.js?v=1";
-import { hareketKur } from "./hareket.js?v=1";
+import { hareketKur } from "./hareket.js?v=2";
 
 const cizici = new THREE.WebGLRenderer({ antialias: true });
 cizici.setPixelRatio(Math.min(window.devicePixelRatio, 2));

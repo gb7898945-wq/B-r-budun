@@ -1,16 +1,14 @@
-// hareket.js: klavye ile yürüme ve koşma. Karakteri ve kamerayı birlikte taşır.
+// hareket.js: yürüme ve koşma. Karakteri ve kamerayı birlikte taşır.
 // Sayılar MEKANIK.md M1'den: yürüme 1,6 m/sn, koşma 5 m/sn, yumuşak hızlanma.
+// Girdiyi girdi.js'den okur (klavye ya da GEÇİCİ dokunmatik düğmeler fark etmez).
 import * as THREE from "three";
+import { tus } from "./girdi.js?v=1";
 
 const YURUME = 1.6;
 const KOSMA = 5;
 const HIZLANMA = 8; // hız ne kadar çabuk değişir, yumuşaklık için
 
 export function hareketKur() {
-  const tus = Object.create(null);
-  window.addEventListener("keydown", (e) => { tus[e.code] = true; });
-  window.addEventListener("keyup", (e) => { tus[e.code] = false; });
-
   const yon = new THREE.Vector3();
   const hiz = new THREE.Vector3();
   const eskiKonum = new THREE.Vector3();
