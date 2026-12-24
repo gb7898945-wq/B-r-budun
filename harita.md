@@ -1,5 +1,6 @@
 # HARİTA (nerede ne var)
-İlgili: OBA.md, DOGA.md, HIKAYE.md
+İlgili: OBA.md (oba hayatı), DOGA.md (arazi olayları), HIKAYE.md (bölgelerin açılışı), GORSEL.md G2, G5
+Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
 
 ## 1. Oyunun özeti
 - 3D, tek oyunculu, açık dünya: görev, keşif, savaş, inşa, rütbe

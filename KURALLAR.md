@@ -1,4 +1,6 @@
 # KURALLAR
+İlgili: YONTEM.md, KOD.md
+Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
 
 ## Çalışma
 1. Her seferinde tek görev. Telefonda denenip onaylanmadan sıradakine geçilmez.

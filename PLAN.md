@@ -1,4 +1,6 @@
 # PLAN (sonraki aşamalar)
+İlgili: DURUM.md (sıradaki görev), HIKAYE.md, MEKANIK.md, DOGA.md
+Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
 Bir aşamaya gelince alt görevleri daha da bölünür ve DURUM.md'ye taşınır.
 
 ## Aşama 2: Küçük ama tam bir bölüm

@@ -1,4 +1,6 @@
 # OBA HAYATI VE İNANÇ (Göktürk)
+İlgili: harita.md, KISILER.md, GORSEL.md G2, G6, MEKANIK.md M5
+Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
 ## Yaşam
 - Sökülüp taşınan, ahşap iskeletli, kubbeli keçe çadırlar. Su ve ot ardında göç.
 - At, koyun, sığır sürüleri. Zenginlik hayvanla ölçülür.

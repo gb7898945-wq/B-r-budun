@@ -1,4 +1,6 @@
 # KAHRAMAN
+İlgili: MEKANIK.md M1-M4, GORSEL.md G6, HIKAYE.md, DOGA.md (yada taşı)
+Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
 
 ## Oluşturma
 - Erkek veya kadın, 20-25 yaş. Hikâye aynıdır. Kadınlar da savaşçıdır, erkeklerin yaptığı her şeyi yapar ve savaşa katılır.

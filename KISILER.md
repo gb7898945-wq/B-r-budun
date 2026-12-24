@@ -1,4 +1,6 @@
 # KİŞİLER
+İlgili: HIKAYE.md, OBA.md, MEKANIK.md M5, M6
+Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
 - **Ay Katun:** sert, dik; kural ve düzen kadını, töreye bağlı.
 - **Kam Ana:** merhametli, zeki, kurnaz.
 - **Buğra Alp:** sert, disiplinli, zeki, tam bir asker. Obası ve halkı için töreye uyarak her şeyi göze alır.

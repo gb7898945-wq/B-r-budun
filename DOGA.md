@@ -1,4 +1,6 @@
 # DOĞA VE YADA TAŞI
+İlgili: MEKANIK.md M2, M9, GORSEL.md G4, harita.md, HIKAYE.md
+Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
 
 ## Sebep sonuç kuralı
 Doğa olayı rastgele olmaz, koşulları birikince olur. Her bölgede toprak nemi, ağaç örtüsü, eğim, kar yükü, kuruluk, rüzgâr ve sıcaklık tutulur.

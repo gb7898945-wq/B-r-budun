@@ -1,5 +1,7 @@
 # MEKANİK (ne nasıl çalışır)
-İlgili: GORSEL.md, KAHRAMAN.md, DOGA.md. "(ö)" öneridir, denenip ayarlanır.
+İlgili: GORSEL.md, YONTEM.md Y4-Y6, KAHRAMAN.md, DOGA.md, HIKAYE.md
+Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
+"(ö)" öneridir, denenip ayarlanır.
 
 ## M1. Hareket
 - (ö) Yürüme 1,6 m/sn, koşma 5 m/sn, yaralı topallama 1 m/sn.

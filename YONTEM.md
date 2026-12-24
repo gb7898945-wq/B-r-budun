@@ -1,5 +1,7 @@
 # YÖNTEM (görsel ve mekanik nasıl yapılır)
-İlgili: GORSEL.md, MEKANIK.md. Sayılar hedeftir, telefonda FPS ile denenir.
+İlgili: GORSEL.md, MEKANIK.md, KURALLAR.md, KOD.md
+Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
+Sayılar hedeftir, telefonda FPS ile denenir.
 
 ## Y1. Hız
 - Tekrarlanan nesneler (ot, ağaç, taş, koyun) InstancedMesh.

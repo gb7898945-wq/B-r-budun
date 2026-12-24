@@ -1,5 +1,7 @@
 # GÖRSEL (ne nasıl görünür)
-İlgili: MEKANIK.md, OBA.md. "(ö)" öneridir, telefonda denenip değiştirilebilir.
+İlgili: YONTEM.md Y1-Y3, MEKANIK.md, OBA.md, KAHRAMAN.md
+Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
+"(ö)" öneridir, telefonda denenip değiştirilebilir.
 
 ## G1. Genel ve hız
 - Gerçekçi ama sade. Çizgi film görünüşü yok.

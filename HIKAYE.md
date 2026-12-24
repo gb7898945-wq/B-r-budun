@@ -1,5 +1,6 @@
 # HİKÂYE (680'ler, Ötüken)
-İlgili: KISILER.md, MEKANIK.md M6
+İlgili: KISILER.md, KAHRAMAN.md, DOGA.md (yada taşı), MEKANIK.md M6, harita.md
+Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
 
 ## Gerçek (oyuncu başta bilmez)
 Kahraman savaşta obanın kağanını öldürdü ve yada taşını ondan aldı. Hakkı olmadan kullandığı taş büyük bir tipi başlattı; hafızasını o fırtınada yitirdi.

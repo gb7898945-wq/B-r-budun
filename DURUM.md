@@ -44,7 +44,9 @@ Dosyayı parça parça okuyabiliyorsan önce yalnız başlıklara bak, sonra tab
 ## Görevi anlama
 Kodlamadan önce en fazla 5 maddeyle "bitince ne görülecek" yaz. Dosyalarda yazmayan bir görsel ya da mekanik ayrıntı gerekiyorsa en fazla 3 soru sor; cevabı GORSEL.md veya MEKANIK.md'ye ekle.
 
-**Yeni md:** Konu büyürse oluştur, bu tabloya ekle. Aynı bilgiyi iki dosyada tutma.
+Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev gerektiriyorsa iste.
+
+**Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
 - SIRADAKİ GÖREV: 1.1.3
