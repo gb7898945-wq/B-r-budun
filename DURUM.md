@@ -20,7 +20,7 @@ Depodaki mevcut kodun üzerine devam edilir.
 - DURUM.md'de tiki olmayan sıradaki görev bitmemiş sayılır. Depodaki ilgili dosyaları iste, eksik veya yarım mı kontrol et, görevi tamamla.
 
 **Bitirirken (kullanıcı istemeden)**
-5. Değişen her dosyayı tam ver: kodlar ve md'ler. Hangi klasöre yükleneceğini yaz.
+5. Değişen her dosyayı tam ver: kodlar ve md'ler. Kodu sohbete açık yazma, indirilebilir dosya olarak sun. Hangi klasöre yükleneceğini yaz.
 6. DURUM.md'yi güncelle: tik, sıradaki görev, dosyalar, hata, son not.
 7. Yeni dosya açıldıysa KOD.md'ye, yeni karar çıktıysa ilgili md'ye ekle.
 8. Kullanıcı "kapat" derse (hakkı azaldıysa) yarım işi "Son not"a yaz ve güncel DURUM.md'yi ver.
@@ -58,10 +58,10 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 1.5.1 (onay bekliyor)
-- Dosyalar: index.html, js/ana.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/kisi/karakter.js, js/kisi/npc.js, veri/sozler.json (bkz. KOD.md)
+- SIRADAKİ GÖREV: 1.5.2 (onay bekliyor)
+- Dosyalar: index.html, js/ana.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, veri/sozler.json (bkz. KOD.md)
 - Bilinen hata/eksik: Kamera henüz duvar ve yamaç içine girmiyor kontrolü yapmıyor (GORSEL G3). Dünyada henüz duvar/engel olmadığı için şimdilik sorun yaratmıyor; oba/vadi (2.1-2.2) eklenince bakis.js'e çarpışma kontrolü eklenecek.
-- Son not: 1.4.3 onaylandı. 1.5.1 yazıldı: tahta talim kılıcı, "Vur" düğmesi (dokun: üstten, kaydır: yandan), talim kazığı (js/kilic.js, ana.js, index.html). Telefonda denenmedi. "çalıştı" denince 1.5.1 tiklenir ve 1.5.2 yapılır (haydut: takip ve saldırı; SAVAS, MEKANIK M3).
+- Son not: 1.5.1 onaylandı. 1.5.2 yazıldı: haydut fark eder, kovalar, sopayla vurur, uzaklaşınca yerine döner; kılıç değince sendeler (js/kisi/haydut.js, kilic.js, ana.js, index.html). Can yok. Telefonda denenmedi. "çalıştı" denince 1.5.2 tiklenir ve 1.5.3 yapılır (can ve yeniden başlama; MEKANIK M2, M3, M11).
 
 ## Beklenenler
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
@@ -88,6 +88,6 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - [x] 1.4.3 Görevi teslim etme
 
 1.5 İlk savaş
-- [~] 1.5.1 Kılıç vuruşu (onay bekliyor)
-- [ ] 1.5.2 Haydut: takip ve saldırı
+- [x] 1.5.1 Kılıç vuruşu
+- [~] 1.5.2 Haydut: takip ve saldırı (onay bekliyor)
 - [ ] 1.5.3 Can ve yeniden başlama

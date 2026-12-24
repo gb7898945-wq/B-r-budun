@@ -17,6 +17,7 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 - Kılıç ve ok yıpranır; oklar sınırlı, yerden toplanır.
 
 - (ö) Vuruş denetimi: "Vur"a dokunmak üstten, sola ya da sağa kaydırmak o yandan vurur (klavye F, Z, C). Prototipte talim için tahta kılıç ve talim kazığı kullanılır; asıl kılıç hikâyede edinilir.
+- (ö) Prototip haydudu: 10 m'de fark eder, 3,4 m/sn kovalar, sopayı 0,7 sn kaldırıp vurur (geri çekilen kurtulur), 18 m uzaklaşınca vazgeçer. Haydut 2,2 m içindeyken "Vur" kahramanı ona döndürür.
 
 ## M4. At
 - Bkz. KAHRAMAN.md "At".
