@@ -34,6 +34,8 @@ Kodda (three.js) z = -Z yazılır (kuzey -z yönündedir); yoksa doğu ile batı
 
 Arazi: kuzeyde Hangay Dağları yükselir, güneye doğru vadi açılır. Ağaçlar çoğunlukla kuzeye bakan yamaçlardadır.
 
+- (ö, 2.1) Oba çevresi 60 m düz. Güneybatıda (kodda x -190, z 170) çamlı bir tepe. Dere obanın yaklaşık 300 m güneyinde, yürüyerek geçilir.
+
 ## 4. Oba planı
 - 25 çadır, 9'u yıkık, yaklaşık 120 kişi
 - Ortada katunun otağı ve tuğ direği

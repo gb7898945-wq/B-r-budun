@@ -58,10 +58,10 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 1.5.3 (onay bekliyor)
-- Dosyalar: index.html, js/ana.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, veri/sozler.json (bkz. KOD.md)
-- Bilinen hata/eksik: Kamera henüz duvar ve yamaç içine girmiyor kontrolü yapmıyor (GORSEL G3). Dünyada henüz duvar/engel olmadığı için şimdilik sorun yaratmıyor; oba/vadi (2.1-2.2) eklenince bakis.js'e çarpışma kontrolü eklenecek.
-- Son not: 1.5.2 onaylandı. 1.5.3 yazıldı: can çubuğu, düşünce obada yaralı uyanma, dört darbede aman dileyen haydut (js/can.js, haydut.js, kilic.js, ana.js, index.html). Telefonda denenmedi. "çalıştı" denince 1.5.3 tiklenir, Aşama 1 biter ve 2.1'e geçilir (harita, DOGA, GORSEL G5).
+- SIRADAKİ GÖREV: 2.1 (onay bekliyor)
+- Dosyalar: index.html, js/ana.js, js/arazi.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, veri/sozler.json (bkz. KOD.md)
+- Bilinen hata/eksik: Haydut, dallar ve kişiler yerin yüksekliğini okumuyor; hepsi düz oba alanında olduğu için sorun yok. Dışarı taşınırlarsa yukseklik() kullanılacak. Kamera duvar kontrolü oba yapılarıyla (2.2) eklenecek.
+- Son not: 1.5.3 onaylandı, Aşama 1 bitti. 2.1 yazıldı: js/arazi.js (yükseklik, dere, patika, çam, 100 m parçalar), dunya.js, ana.js, bakis.js, index.html. Telefonda denenmedi. "çalıştı" denince 2.1 tiklenir ve 2.2'ye geçilir (harita, OBA, GORSEL G2).
 
 ## Beklenenler
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
@@ -90,4 +90,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 1.5 İlk savaş
 - [x] 1.5.1 Kılıç vuruşu
 - [x] 1.5.2 Haydut: takip ve saldırı
-- [~] 1.5.3 Can ve yeniden başlama (onay bekliyor)
+- [x] 1.5.3 Can ve yeniden başlama
+
+## Aşama 2: Küçük ama tam bir bölüm
+- [~] 2.1 Vadi: yükseklikler, dere, orman, patika (onay bekliyor)
