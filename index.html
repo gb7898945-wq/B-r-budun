@@ -9,6 +9,22 @@
   canvas { display: block; touch-action: none; }
   #bilgi { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 12px;
            color: #2b2410; font: 18px Georgia, serif; }
+
+  /* GEÇİCİ: yalnız 1.2.2'yi telefonda, klavyesiz test etmek için. 1.3.1'de kalıcı
+     arayüz gelince bu stil bloğu, aşağıdaki düğmeler, js/test_dugmeleri.js ve
+     KOD.md'deki satırı birlikte silinir. */
+  #gecici-dugmeler { position: fixed; left: 12px; bottom: max(12px, env(safe-area-inset-bottom));
+                      display: grid; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(2, 56px);
+                      gap: 6px; z-index: 5; }
+  #gecici-dugmeler button { font-size: 22px; border-radius: 10px; border: none;
+                             background: rgba(255,255,255,0.35); touch-action: none; }
+  #gd-yukari { grid-column: 2; grid-row: 1; }
+  #gd-sol { grid-column: 1; grid-row: 2; }
+  #gd-asagi { grid-column: 2; grid-row: 2; }
+  #gd-sag { grid-column: 3; grid-row: 2; }
+  #gd-kos { position: fixed; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
+            width: 72px; height: 72px; border-radius: 50%; border: none;
+            background: rgba(255,210,120,0.45); font-size: 15px; touch-action: none; z-index: 5; }
 </style>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
@@ -16,6 +32,17 @@
 </head>
 <body>
 <div id="bilgi">Yükleniyor… (yazı değişmezse js/ana.js eksik olabilir)</div>
-<script type="module" src="./js/ana.js?v=5"></script>
+
+<!-- GEÇİCİ test düğmeleri: bkz. yukarıdaki stil notu -->
+<div id="gecici-dugmeler">
+  <button id="gd-yukari">▲</button>
+  <button id="gd-sol">◀</button>
+  <button id="gd-asagi">▼</button>
+  <button id="gd-sag">▶</button>
+</div>
+<button id="gd-kos">Koş</button>
+
+<script type="module" src="./js/ana.js?v=6"></script>
+<script type="module" src="./js/test_dugmeleri.js?v=1"></script>
 </body>
 </html>
