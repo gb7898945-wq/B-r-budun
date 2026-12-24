@@ -11,7 +11,7 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 | js/arazi.js | Arazi yüksekliği, dere, patika, çam ağaçları, parça yükleme | three |
 | js/oba.js | Oba yapıları, ateş, yapılarla çarpışma | three |
 | js/fps.js | FPS göstergesi | yok |
-| js/kisi/karakter.js | Basit şekilli kahraman | three |
+| js/kisi/karakter.js | Ayrıntılı insan modeli, yürüme ve koşma | three, BufferGeometryUtils |
 | js/girdi.js | Klavye ve hareket çubuğunun ortak girdi durumu | yok |
 | js/hareket.js | Yürüme/koşma, yön kameraya göre | three, js/girdi.js |
 | js/bakis.js | Takip kamerası; ekranı sürükleyince döner | yok |
