@@ -51,8 +51,8 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 ## Şu an
 - SIRADAKİ GÖREV: 1.1.3
 - Dosyalar: index.html, js/ana.js, js/dunya.js, js/fps.js (bkz. KOD.md)
-- Bilinen hata: yok
-- Son not: 1.1.2 onaylandı; 1.1.3 teslim edildi, deneme bekliyor
+- Bilinen hata: js/dunya.js depodan silinmiş, oyun açılmıyor; dosya yeniden verildi, yüklenecek
+- Son not: 1.1.2 onaylandı; 1.1.3 teslim edildi. js/dunya.js yüklendikten sonra telefonda denenecek
 
 ## Aşama 1: Prototip
 1.1 Temel sahne
