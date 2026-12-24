@@ -33,7 +33,16 @@
       },
       "kabul": { "metin": "İyi. Akşam ayazı inmeden dön." },
       "ret": { "metin": "Töre, el vermeyeni unutmaz. Aklın başına gelince yine gel." },
-      "gorevde": { "metin": "Ocak hâlâ kuru dal bekliyor, Adsız." }
+      "gorevde": { "metin": "Ocak hâlâ kuru dal bekliyor, Adsız." },
+      "teslim": {
+        "metin": "Kucağın dolu dönmüşsün. Ocak için mi?",
+        "secenekler": [
+          { "metin": "Buyur, ocağın dalı.", "guven": 5, "durum": "bitti", "teslim": true, "git": "tesekkur" },
+          { "metin": "Birazdan veririm." }
+        ]
+      },
+      "tesekkur": { "metin": "Sözünü tuttun, Adsız. Bu gece ocak senin dalınla yanacak." },
+      "bitti": { "metin": "Ocak yanıyor. Isın, gücünü topla." }
     }
   }
 }
