@@ -37,6 +37,7 @@
 | KAHRAMAN.md | Karakter, yaralar, at, beceri | 1.2, 1.5, karakter ve at işleri |
 | DOGA.md | Hava, doğa olayları, yada taşı | Hava, arazi, taş işleri |
 | OBA.md | Oba hayatı ve inanç | 2.2, 2.3, törenler |
+| HIKAYE.md | Sır, bölümler, sonlar | Görev, konuşma, sinema işleri |
 | PLAN.md | Sonraki aşamalar | Aşama bitince |
 
 **Yeni md:** Bir konu büyürse (ör. KISILER.md, GOREVLER.md, SESLER.md, HATALAR.md) kullanıcıya nedenini söyle, dosyayı oluştur ve bu rehbere ekle. Aynı bilgiyi iki dosyada tutma.

@@ -11,6 +11,7 @@ Doğa olayı rastgele olmaz, koşulları birikince olur. Her bölgede toprak nem
 Ağaç kesmek toprağı zayıflatır. Telefonda akıcılık için hesap bölge bazında ve seyrek yapılır.
 
 ## Yada taşı
+- Kutsaldır; yalnız hükümdarlarda ve büyük kamlarda bulunur. Hikâyesi HIKAYE.md içinde.
 - Tüm hava olaylarını etkiler. Sonuçları yine yukarıdaki kurallarla doğar (yağmur yağdırmak heyelana yol açabilir).
 - Bedeli (öneri): kullanınca can ve güç azalır, kahraman hastalanır; sık kullanınca hava kontrolden çıkar.
-- Görülürse (öneri): Kam Ana taşı tanır ve susar; Buğra Alp şüphelenir; oba öğrenirse bir kısmı yardım bekler, bir kısmı uğursuzluk sayar, güven düşebilir.
+- Görülürse (öneri): Kam Ana havadan şüphelenir; Buğra Alp şüphelenir; oba öğrenirse bir kısmı yardım bekler, bir kısmı uğursuzluk sayar, güven düşebilir.
