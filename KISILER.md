@@ -5,6 +5,13 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 - **Kam Ana:** merhametli, zeki, kurnaz.
 - **Buğra Alp:** sert, disiplinli, zeki, tam bir asker. Obası ve halkı için töreye uyarak her şeyi göze alır.
 
+## İlişkiler ve sırlar
+- **Bars** (ad öneridir): kağanın oğlu, 8 yaşında.
+- **Ay Katun:** gerçeği öğrenirse töreye uyar.
+- **Buğra Alp:** kahramanı savaştan yarım yamalak hatırlar, gizlice araştırır. Bu yüzden onu en baştan istemeyen kişidir.
+- **Kam Ana:** kahramanın obadaki ilk dostu. Bildiği ama söylemediği bir sırrı vardır (öneri: rüyasında kağanın öldüğünü görmüştür).
+- **Çinli elçi:** güler yüzlü ve sinsi; obaya gelip gider, kan davasını körükler.
+
 ## Diğerleri
 - **Temir Usta:** demirci; demir ve kömür ister.
 - **Selen:** avcı; açlık için av peşinde.
@@ -12,5 +19,6 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 
 ## Bağlar
 - Arkadaşlık güvenle gelişir.
+- Evlenilebilecekler: obadaki yetişkin kişiler, Ay Katun da dahil.
 - Evlilik yalnız güveni kazanılmış yetişkin bir kişiyle olur ve oyuncunun o kişiye evlilik yönünde bilerek gösterdiği davranışlarla ilerler; yalnız güven puanı yetmez.
 - Çocuklar ve yaşlılar da açlık veya baskında ölebilir (öneri: çocuk ölümü gösterilmez, haberi ve yası işlenir).
