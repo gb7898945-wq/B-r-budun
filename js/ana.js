@@ -4,11 +4,10 @@ import { dunyaKur } from "./dunya.js?v=1";
 import { fpsKur } from "./fps.js?v=1";
 import { karakterKur } from "./kisi/karakter.js?v=1";
 import { hareketKur } from "./hareket.js?v=4";
-import { cubukKur } from "./cubuk.js?v=1";
+import { cubukKur } from "./cubuk.js?v=2";
 import { bakisKur } from "./bakis.js?v=2";
 
 const cizici = new THREE.WebGLRenderer({ antialias: true });
-cizici.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 document.body.appendChild(cizici.domElement);
 
 const sahne = new THREE.Scene();
@@ -19,8 +18,12 @@ sahne.add(kahraman);
 const kamera = new THREE.PerspectiveCamera(60, 1, 0.1, 1000);
 
 function boyutla() {
+  cizici.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   cizici.setSize(window.innerWidth, window.innerHeight);
   kamera.aspect = window.innerWidth / window.innerHeight;
+  // Dik tutulan telefonda görüş çok daralmasın: yatay açı en az 45°, dikey en fazla 80°.
+  const gerekli = 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(22.5)) / kamera.aspect));
+  kamera.fov = Math.min(80, Math.max(60, gerekli));
   kamera.updateProjectionMatrix();
 }
 window.addEventListener("resize", boyutla);
