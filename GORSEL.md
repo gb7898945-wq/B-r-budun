@@ -27,5 +27,10 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 - Kan belirgin.
 
 ## G7. Arayüz ve ses
-- Can çubuğu ve harita; ayarlardan kapatılabilir.
+- Yalnız ince can çubuğu, küçük harita ve yön göstergesi; ayarlardan kapatılabilir.
+- Yönler harita.md "Yön ve renk" bölümüne göre renklerle gösterilir.
 - Kaydedilmiş insan sesi (ses/) ve yazı; kaydı yoksa yalnız yazı. Kopuz, davul, doğa sesleri.
+
+## G8. Oba görünümü
+- Baykuş ongunu: tuğ direği, sancak, otağ kapısı, hayvan damgaları.
+- Boz ve ak keçe çadırlar. Otağda gök mavisi ve Türk kırmızısı süs. Yıkık çadırlarda is ve yırtık.

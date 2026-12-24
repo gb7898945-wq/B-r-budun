@@ -43,5 +43,7 @@ Arazi: kuzeyde Hangay Dağları yükselir, güneye doğru vadi açılır. Ağaç
 - Gözcüler: obanın dört yönünde, yaklaşık 600 m uzakta, yüksekçe dört nokta; göçte obayla birlikte taşınır
 
 ## 5. Yön ve renk
-Kuzey kara, güney kızıl, doğu gök, batı ak, merkez sarı. Pusulada K/D/G/B harfi yerine renk adları kullanılır. Ara yönler: Kara Gök, Kızıl Gök, Kızıl Ak, Kara Ak.
-
+- Kuzey kara, güney kızıl, doğu gök, batı ak, merkez sarı.
+- Haritada ve yön göstergesinde K/D/G/B harfi ya da kuzey, güney adları kullanılmaz; renk ve renk adı kullanılır.
+- Ara yönlerde ayrı ad yazılmaz: bir renk ötekine yumuşak geçişle karışır. Ana yönde renk net, arada silik geçişli.
+- Orhun Yazıtları'ndaki yön sözleri (bilgi): ilgerü doğu, birgerü güney, kurıgaru batı, yırgaru kuzey.
