@@ -26,6 +26,7 @@ Depodaki mevcut kodun üzerine devam edilir.
 | Görev | İste |
 |---|---|
 | Her kod görevi | KURALLAR.md, KOD.md, ilgili kod dosyası |
+| Görsel, hız, model, etkileşim | YONTEM ilgili başlık |
 | 1.1 | GORSEL G1, G4, G5 |
 | 1.2 | GORSEL G2, G3; MEKANIK M1 |
 | 1.3 | GORSEL G7 |
