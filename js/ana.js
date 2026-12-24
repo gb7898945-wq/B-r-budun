@@ -8,7 +8,8 @@ import { cubukKur } from "./cubuk.js?v=2";
 import { npcKur } from "./kisi/npc.js?v=1";
 import { konusmaKur } from "./konusma.js?v=3";
 import { odunKur } from "./odun.js?v=2";
-import { kilicKur } from "./kilic.js?v=1";
+import { kilicKur } from "./kilic.js?v=2";
+import { haydutKur } from "./kisi/haydut.js?v=2";
 import { bakisKur } from "./bakis.js?v=2";
 
 const cizici = new THREE.WebGLRenderer({ antialias: true });
@@ -41,7 +42,8 @@ cubukKur(cizici.domElement);
 const npcGuncelle = npcKur(sahne);
 const odun = odunKur(sahne);
 const konusma = konusmaKur(odun);
-const kilic = kilicKur(sahne, kahraman);
+const haydut = haydutKur(sahne);
+const kilic = kilicKur(sahne, kahraman, haydut);
 const saat = new THREE.Clock();
 
 cizici.setAnimationLoop(() => {
@@ -51,6 +53,7 @@ cizici.setAnimationLoop(() => {
   konusma.yakinlik(npcGuncelle(kahraman, konusma.acik()));
   odun.guncelle(kahraman, konusma.gorevde(), dt);
   kilic.guncelle(!konusma.acik() && !odun.mesgul(), dt);
+  haydut.guncelle(kahraman, !konusma.acik(), dt);
   bakis.guncelle(kahraman, kamera);
   cizici.render(sahne, kamera);
   olc();
