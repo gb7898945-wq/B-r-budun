@@ -13,7 +13,8 @@ Depodaki mevcut kodun üzerine devam edilir.
 
 **Çalışırken**
 3. Yalnız sıradaki görevi yap. Kısa, Türkçe, adım adım anlat.
-4. Kullanıcı "çalıştı" demeden tik koyma.
+4. Kullanıcı "çalıştı" demeden tik koyma. Kodu verilmiş, onay bekleyen görev `[~]` ve "onay bekliyor" ile gösterilir.
+- Kullanıcı "çalıştı" deyince yalnız tik için DURUM.md verme: aynı cevapta sıradaki görevi yap. O görevle verilen DURUM.md'de onaylanan `[x]`, yeni yapılan `[~]` olur.
 
 **Sohbet yarıda kesildiyse**
 - DURUM.md'de tiki olmayan sıradaki görev bitmemiş sayılır. Depodaki ilgili dosyaları iste, eksik veya yarım mı kontrol et, görevi tamamla.
@@ -57,10 +58,10 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 1.2.3
-- Dosyalar: index.html, js/ana.js, js/girdi.js, js/hareket.js, js/bakis.js, js/test_dugmeleri.js, js/kisi/karakter.js (bkz. KOD.md)
+- SIRADAKİ GÖREV: 1.3.1 (onay bekliyor)
+- Dosyalar: index.html, js/ana.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/kisi/karakter.js (bkz. KOD.md)
 - Bilinen hata/eksik: Kamera henüz duvar ve yamaç içine girmiyor kontrolü yapmıyor (GORSEL G3). Dünyada henüz duvar/engel olmadığı için şimdilik sorun yaratmıyor; oba/vadi (2.1-2.2) eklenince bakis.js'e çarpışma kontrolü eklenecek.
-- Son not: Kullanıcı onayladı, 1.2.3 (fare ile dönen kamera) ve 1.3.2 (sağ parmak: bakış) birlikte, Pointer Events (hem fare hem parmak) ile çözüldü: yeni js/bakis.js dosyası omuz arkası kamerayı (G3: mesafe 3,5 m, yükseklik 1,8 m) ekranı sürükleyince döndürüyor. js/hareket.js sadeleşti (artık kamerayla ilgilenmiyor), js/ana.js ve index.html (ana.js v6->v7) güncellendi. Telefonda ekranı (hareket düğmeleri dışındaki boşluğu) parmakla sürükleyip kameranın döndüğünü deneyecek; "çalıştı" denince hem 1.2.3 hem 1.3.2 tiklenir.
+- Son not: 1.3.1 yazıldı: js/cubuk.js (yeni); girdi.js, hareket.js, bakis.js, ana.js, index.html güncellendi; js/test_dugmeleri.js GitHub'dan silinecek. Sol yarı hareket, sağ yarı bakış. Telefonda denenmedi. "çalıştı" denince 1.3.1 tiklenir ve 1.3.3 yapılır.
 
 ## Beklenenler
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
@@ -74,11 +75,11 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 1.2 Karakter
 - [x] 1.2.1 Basit şekilden karakter
 - [x] 1.2.2 Klavye ile yürüme ve koşma
-- [ ] 1.2.3 Fare ile dönen takip kamerası
+- [x] 1.2.3 Fare ile dönen takip kamerası
 
 1.3 Telefon
-- [ ] 1.3.1 Sol parmak: hareket çubuğu
-- [ ] 1.3.2 Sağ parmak: bakış
+- [~] 1.3.1 Sol parmak: hareket çubuğu (onay bekliyor)
+- [x] 1.3.2 Sağ parmak: bakış
 - [ ] 1.3.3 Ekran boyutuna uyum
 
 1.4 İlk görev

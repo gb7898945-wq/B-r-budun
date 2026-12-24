@@ -6,6 +6,7 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 ## M1. Hareket
 - (ö) Yürüme 1,6 m/sn, koşma 5 m/sn, yaralı topallama 1 m/sn.
 - (ö) Ani dönüş ve ani duruş yok, yumuşak hızlanma. Dik yamaç yavaşlatır.
+- (ö) Telefonda hareket çubuğu sona kadar itilince koşulur.
 
 ## M2. Beden
 - Açlık, susuzluk, üşüme, yorgunluk, uyku. Topallama, kanama, tedavi.

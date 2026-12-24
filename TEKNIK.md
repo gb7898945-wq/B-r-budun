@@ -39,7 +39,7 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 Blender, MakeHuman, gltf-transform gibi araçlar plana alınmaz. Model küçültme gerekirse kodla ya da küçük hazır dosyayla çözülür.
 
 ## T3b. Claude ücretsiz planıyla çalışma
-- Mesaj hakkı sınırlıdır: her sohbette tek görev.
+- Mesaj hakkı sınırlıdır: her seferinde tek görev; onay gelince aynı sohbette sıradakine geçilir (DURUM.md kural 4).
 - Yalnız gereken dosyalar gönderilir; bütün depo zip'i gerekmedikçe yüklenmez.
 - Kod dosyaları küçük tutulur (ö: 200 satır altı), yalnız değişen dosya verilir.
 - Hak azalınca "kapat" yazılır (DURUM.md kural 8).
