@@ -1,0 +1,29 @@
+# GÖRSEL (ne nasıl görünür)
+İlgili: MEKANIK.md, OBA.md. "(ö)" öneridir, telefonda denenip değiştirilebilir.
+
+## G1. Genel ve hız
+- Gerçekçi ama sade. Çizgi film görünüşü yok.
+- (ö) Hedef telefonda en az 30 FPS; en uzun kare 50 ms altı.
+- (ö) Ekranda en fazla 50 asker; uzaktakiler basit modelle çizilir.
+
+## G2. Ölçüler (1 birim = 1 metre)
+- (ö) İnsan 1,60-1,80. At omuz yüksekliği 1,35. Çadır çapı 5, yüksekliği 3; otağ çapı 8.
+
+## G3. Kamera
+- Omuz arkası. (ö) Mesafe 3,5 m, yükseklik 1,8 m, duvar ve yamaç içine girmez.
+
+## G4. Işık ve gökyüzü
+- Güneşin yeri ve rengi saate göre değişir.
+- Gece ay döngüsüne bağlı: aylı gecede görülür, aysız gecede zifiri, meşale gerekir.
+
+## G5. Arazi ve bitki
+- Zemin tek renk olmaz: kuru ot, toprak, taş geçişleri. Ağaç çoğunlukla kuzeye bakan yamaçta.
+- Aynı nesne yan yana aynı boy ve yönde tekrarlanmaz.
+
+## G6. İnsan, giysi, eşya
+- Döneme uygun keçe, kürk, deri, demir. Yara, kir ve yıpranma görünür.
+- Kan belirgin.
+
+## G7. Arayüz ve ses
+- Can çubuğu ve harita; ayarlardan kapatılabilir.
+- Kaydedilmiş insan sesi (ses/) ve yazı; kaydı yoksa yalnız yazı. Kopuz, davul, doğa sesleri.

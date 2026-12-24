@@ -1,0 +1,36 @@
+# MEKANİK (ne nasıl çalışır)
+İlgili: GORSEL.md, KAHRAMAN.md, DOGA.md. "(ö)" öneridir, denenip ayarlanır.
+
+## M1. Hareket
+- (ö) Yürüme 1,6 m/sn, koşma 5 m/sn, yaralı topallama 1 m/sn.
+- (ö) Ani dönüş ve ani duruş yok, yumuşak hızlanma. Dik yamaç yavaşlatır.
+
+## M2. Beden
+- Açlık, susuzluk, üşüme, yorgunluk, uyku. Topallama, kanama, tedavi.
+- Ağırlık sınırı ve at heybesi. Ölünce yaralı olarak obada uyanılır.
+
+## M3. Savaş
+- Yönlü vuruş, savuşturma, kaçınma. Her darbe tehlikeli.
+- Kılıç ve ok yıpranır; oklar sınırlı, yerden toplanır.
+
+## M4. At
+- Bkz. KAHRAMAN.md "At".
+
+## M5. İnsan ve hayvan davranışı
+- Kişiler uyur, yer, çalışır; yapılanları hatırlar.
+- Hayvanlar: av izi, rüzgârla taşınan koku, sürü davranışı.
+- Kaynaklar tükenir, mevsimle geri gelir.
+
+## M6. Güven ve rütbe
+- Güven 0-100: 25 silah verilir, 50 otağa giriş, 75 birlik emaneti.
+- Er (emir alır), Onbaşı 10, Yüzbaşı 100, Binbaşı 1000, Tümen başı 10.000. Kalabalıklar temsili.
+
+## M7. İnşa
+- Malzeme taşınır, aşama aşama kurulur. Önce obayı onar (çadır, ağıl, ocak), sonra demirhane, kule, çit, karakollar.
+
+## M8. Alışveriş
+- Temel yol takas (koyun, at, kürk, keçe, demir). Değerli ödeme ipek. Sikke (Kaiyuan Tongbao, Soğd, gümüş) çoğunlukla tüccarlarla.
+
+## M9. Zaman ve kayıt
+- 1 gün 30 dakika, mevsim 10 gün, yıl 40 gün. Uyuyunca zaman ilerler. Zorluk seçeneği yok.
+- Otomatik tek kayıt: visibilitychange ve pagehide, önemli olaylar, uyku, 30 saniyede bir. Eski kayda dönülmez.

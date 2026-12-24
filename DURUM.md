@@ -2,7 +2,7 @@
 
 ## Oyun
 3D, tek oyunculu, açık dünya Göktürk oyunu. Hafızasını kaybetmiş bir er, fırtınada Asena'nın yol göstermesiyle bir obaya sığınır. three.js, bilgisayar ve telefon tarayıcısı. Depo: https://github.com/gb7898945-wq/B-r-budun
-İlk sohbette KURALLAR.md'yi de iste. harita.md ve PLAN.md yalnızca gerekirse istenir. Depodaki mevcut kodun üzerine devam edilir.
+Depodaki mevcut kodun üzerine devam edilir.
 
 ## Sohbet düzeni (yapay zekâ bunu kendiliğinden uygular)
 **Başlarken**
@@ -22,26 +22,28 @@
 7. Yeni dosya açıldıysa KOD.md'ye, yeni karar çıktıysa ilgili md'ye ekle.
 8. Kullanıcı "kapat" derse (hakkı azaldıysa) yarım işi "Son not"a yaz ve güncel DURUM.md'yi ver.
 
-## Dosya rehberi
-| Dosya | İçinde ne var | Ne zaman istenir |
-|---|---|---|
-| KURALLAR.md | Çalışma ve teknik kurallar | İlk kod yazımında |
-| KOD.md | Kod dosyaları ve görevleri | Koda dokunmadan önce |
-| harita.md 1 | Oyun özeti | Hikâyeye dokunan işlerde |
-| harita.md 2-4 | Dünya, vadi, oba | 2.1, 2.2 |
-| harita.md 5-6 | Kişiler, görevler, güven | 1.4, 2.3, 2.4 |
-| harita.md 7-8 | Savaş, rütbe, inşa | 1.5, Aşama 3 |
-| harita.md 9 | Açılış sineması | 2.6 |
-| harita.md 10 | Yön ve renkler | Pusula, mini harita |
-| GERCEKCILIK.md | Gerçekçilik kuralları, ilgili bölüm | Görüntü, karakter, hava, savaş, kişi, hayvan işlerinde |
-| KAHRAMAN.md | Karakter, yaralar, at, beceri | 1.2, 1.5, karakter ve at işleri |
-| DOGA.md | Hava, doğa olayları, yada taşı | Hava, arazi, taş işleri |
-| OBA.md | Oba hayatı ve inanç | 2.2, 2.3, törenler |
-| HIKAYE.md | Sır, bölümler, sonlar | Görev, konuşma, sinema işleri |
-| KISILER.md | Kişilikler, bağlar | Konuşma, görev, kişi işleri |
-| PLAN.md | Sonraki aşamalar | Aşama bitince |
+## Hangi görevde hangi dosya (yalnız bunları iste)
+| Görev | İste |
+|---|---|
+| Her kod görevi | KURALLAR.md, KOD.md, ilgili kod dosyası |
+| 1.1 | GORSEL G1, G4, G5 |
+| 1.2 | GORSEL G2, G3; MEKANIK M1 |
+| 1.3 | GORSEL G7 |
+| 1.4 | KISILER, HIKAYE; MEKANIK M5, M6 |
+| 1.5 | MEKANIK M2, M3; KAHRAMAN |
+| 2.1 | harita, DOGA, GORSEL G5 |
+| 2.2 | harita, OBA, GORSEL G2 |
+| 2.3-2.4 | KISILER, HIKAYE; MEKANIK M5, M6 |
+| 2.5 | MEKANIK M9 |
+| 2.6 | HIKAYE, GORSEL G4 |
+| Aşama 3-4 | PLAN, sonra oradaki konuya uyan dosya |
 
-**Yeni md:** Bir konu büyürse (ör. KISILER.md, GOREVLER.md, SESLER.md, HATALAR.md) kullanıcıya nedenini söyle, dosyayı oluştur ve bu rehbere ekle. Aynı bilgiyi iki dosyada tutma.
+Yüklenen dosyanın tamamı token harcar; gereksiz dosya isteme.
+
+## Görevi anlama
+Kodlamadan önce en fazla 5 maddeyle "bitince ne görülecek" yaz. Dosyalarda yazmayan bir görsel ya da mekanik ayrıntı gerekiyorsa en fazla 3 soru sor; cevabı GORSEL.md veya MEKANIK.md'ye ekle.
+
+**Yeni md:** Konu büyürse oluştur, bu tabloya ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
 - SIRADAKİ GÖREV: 1.1.3

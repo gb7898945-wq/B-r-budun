@@ -1,4 +1,5 @@
-# HARİTA TASARIMI (Taslak 1)
+# HARİTA (nerede ne var)
+İlgili: OBA.md, DOGA.md, HIKAYE.md
 
 ## 1. Oyunun özeti
 - 3D, tek oyunculu, açık dünya: görev, keşif, savaş, inşa, rütbe
@@ -36,44 +37,6 @@ Arazi: kuzeyde Hangay Dağları yükselir, güneye doğru vadi açılır. Ağaç
 - Doğuda demirci, batıda boş ağıllar, kuzeyde kamın çadırı
 - Kapılar doğuya bakar
 
-## 5. Kişiler (isimler öneridir)
-| Kişi | Rolü | Derdi / görevi |
-|---|---|---|
-| Ay Katun | Obayı yönetir | Kağandan haber bekliyor |
-| Buğra Alp | Kağanın sağ kolu | Kahramandan şüpheleniyor |
-| Kam Ana | Bilge | Rüyalar, Asena |
-| Temir Usta | Demirci | Demir ve kömür lazım |
-| Selen | Avcı | Açlık için av |
-| Tonga | Çocuk | Kayıp tayını arıyor |
-
-## 6. Görev akışı
-- **Bölüm 1, güven:** odun getir, çadır onar, avlan, tayı bul, sürüyü topla
-- **Bölüm 2, haydutlar:** nöbet tut, iz sür, geçidi temizle. Onbaşı olursun
-- **Bölüm 3, rakip obalar:** elçilik, ittifak veya savaş. Yüzbaşı olursun
-- **Bölüm 4, Çinliler:** büyük savaş, sırrın ortaya çıkışı
-
-**Güven puanı (0–100):** 25 silah verilir, 50 otağa girebilirsin, 75 birlik emanet edilir. Sır açığa çıkınca oyuncu bir seçim yapar: itiraf, inkâr veya kefaret.
-
-## 7. Savaş ve rütbe
-- Kılıç, yay, mızrak, atlı savaş, birlik yönetimi
-- Er (emir alır), Onbaşı (10), Yüzbaşı (100), Binbaşı (1000), Tümen başı (10.000)
-- Kalabalık ordular temsili gösterilir (ekranda en fazla 50 asker)
-
-## 8. İnşa
-- Önce obayı onar: çadır, ağıl, ocak
-- Sonra geliştir: demirhane, gözetleme kulesi, çit
-- İleride dış karakollar
-
-## 9. Açılış sineması
-1. Kara ekran, rüzgâr ve kılıç sesleri, kanlı bir yüz
-2. Kahraman tipide uyanır, hiçbir şey hatırlamaz
-3. Asena belirir ve yol gösterir
-4. Obanın ateşleri görünür, Asena kaybolur
-5. Katun onu misafir eder, ama önce ateşten atlamasını ister
-6. Atlarken bir hatıra parlar: yere düşen tuğ
-
-## 10. Yön ve renk
+## 5. Yön ve renk
 Kuzey kara, güney kızıl, doğu gök, batı ak, merkez sarı. Pusulada K/D/G/B harfi yerine renk adları kullanılır. Ara yönler: Kara Gök, Kızıl Gök, Kızıl Ak, Kara Ak.
 
-## 11. Teknik
-Kurallar KURALLAR.md, sonraki aşamalar PLAN.md, sıradaki iş DURUM.md içinde.

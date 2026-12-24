@@ -1,4 +1,5 @@
 # HİKÂYE (680'ler, Ötüken)
+İlgili: KISILER.md, MEKANIK.md M6
 
 ## Gerçek (oyuncu başta bilmez)
 Kahraman savaşta obanın kağanını öldürdü ve yada taşını ondan aldı. Hakkı olmadan kullandığı taş büyük bir tipi başlattı; hafızasını o fırtınada yitirdi.
@@ -9,6 +10,20 @@ Kahraman savaşta obanın kağanını öldürdü ve yada taşını ondan aldı. 
 2. **Haydutlar:** ilk at, Onbaşı. Taşa dokununca fırtına çıkar, ilk hatıra.
 3. **Rakip obalar:** Yüzbaşı. Kam Ana havadaki tuhaflığı fark eder; güven yüksekse taşı kullanmayı öğretir, bedel azalır. Buğra Alp'in şüphesi büyür.
 4. **Çinliler:** büyük savaş. Taş görülür: "Bu kağanımızın taşı!" Sır ortaya çıkar.
+
+## Açılış sineması
+1. Kara ekran, rüzgâr ve kılıç sesleri, kanlı bir yüz
+2. Kahraman tipide uyanır, hiçbir şey hatırlamaz
+3. Asena belirir ve yol gösterir
+4. Obanın ateşleri görünür, Asena kaybolur
+5. Katun misafir eder, ama önce ateşten atlatır
+6. Atlarken hatıra: yere düşen tuğ
+
+## Bölüm görevleri
+1. Odun getir, çadır onar, avlan, tayı bul, sürüyü topla
+2. Nöbet tut, iz sür, geçidi temizle
+3. Elçilik, ittifak veya savaş
+4. Büyük savaş
 
 ## Yargı
 Güven puanı yüksekse oba kefaret şansı verir, düşükse kovar; kahraman dışarıda ün kazanıp dönebilir.
