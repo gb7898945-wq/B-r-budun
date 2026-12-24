@@ -10,10 +10,11 @@ function parca(ust, geo, malzeme, x, y, z) {
   return p;
 }
 
-export function karakterKur() {
+// renk verilirse kaftan ve kuşak rengi değişir (obadaki kişiler için).
+export function karakterKur(renk = {}) {
   const kisi = new THREE.Group();
-  const ten = mat(0xb9845c), kece = mat(0x6e6250), deri = mat(0x4a3322),
-        sac = mat(0x1e1712), kusak = mat(0x7a2a22);
+  const ten = mat(0xb9845c), kece = mat(renk.kaftan ?? 0x6e6250), deri = mat(0x4a3322),
+        sac = mat(0x1e1712), kusak = mat(renk.kusak ?? 0x7a2a22);
 
   // Bacaklar ve kollar, yürüyüşte dönebilsin diye kalçadan ve omuzdan asılır.
   const uzuv = (x, y, boy, kalinlik, malzeme, ucMalzeme) => {
