@@ -17,6 +17,7 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 
 ## 3. İlk harita: Ötüken vadisi
 Koordinat: merkez (0,0) obadır. +X doğu, +Z kuzey, birim metre.
+Kodda (three.js) z = -Z yazılır (kuzey -z yönündedir); yoksa doğu ile batı ters düşer.
 
 | Bölge | Konum (X, Z) | İçerik | Açılma |
 |---|---|---|---|

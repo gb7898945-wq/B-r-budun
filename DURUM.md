@@ -56,10 +56,10 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 1.1.3
-- Dosyalar: index.html, js/ana.js, js/dunya.js, js/fps.js (bkz. KOD.md)
+- SIRADAKİ GÖREV: 1.2.1
+- Dosyalar: index.html, js/ana.js, js/dunya.js, js/fps.js, js/kisi/karakter.js (bkz. KOD.md)
 - Bilinen hata: yok
-- Son not: HIKAYE, KISILER, KAHRAMAN, OBA, harita, DOGA, MEKANIK, GORSEL soruları bitti. Teknik md'ler (TEKNIK, GORUNTU, ETKILESIM, SAVAS, SES) yazıldı; içlerindeki (ö) maddeleri kullanıcı onayı bekliyor. Kullanıcı isteyene kadar kodlamaya geçilmez.
+- Son not: 1.2.1 kodu verildi, telefonda denenecek; "çalıştı" denince tik konur. Harf tablosu bekleniyor.
 
 ## Beklenenler
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
@@ -68,7 +68,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 1.1 Temel sahne
 - [x] 1.1.1 index.html ve klasörler, GitHub Pages'te açılıyor
 - [x] 1.1.2 Düz zemin, ışık, gökyüzü rengi
-- [ ] 1.1.3 FPS göstergesi
+- [x] 1.1.3 FPS göstergesi
 
 1.2 Karakter
 - [ ] 1.2.1 Basit şekilden karakter
