@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { karakterKur } from "./karakter.js?v=2";
 
-const YER_X = 16, YER_Z = -18;  // nöbet yeri
+const YER_X = -8, YER_Z = -21;  // nöbet yeri
 const GORME = 10;     // m, bu yakınlıkta fark eder
 const BIRAKMA = 18;   // m, kahraman bundan uzaklaşırsa vazgeçer
 const SINIR = 25;     // m, yerinden en çok bu kadar uzaklaşır
