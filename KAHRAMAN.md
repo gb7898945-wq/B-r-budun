@@ -19,3 +19,18 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 ## Savaş ve beceri
 - Yönlü vuruş, savuşturma, kaçınma.
 - Beceriler kullandıkça gelişir.
+
+## Ad
+- Erkek: Tegin. Kadın: Tan Tala. Hatırlayana kadar "Adsız".
+
+## İyileşme
+- Kam Ana tedavi eder. (öneri) Kol 3 oyun günü, bacak 7 oyun günü; ot toplamak ve dinlenmek hızlandırır.
+- İyileşince iz kalır: hafif topallık, yara izi. Başta silahı yoktur.
+
+## Gelişim
+- Her beceri yalnız yapılan işle ve kullanılan eşyayla gelişir: talim, savaş, av, zanaat.
+- Kılıç, yay, mızrak, binicilik, iz sürme, avcılık, zanaat, konuşma, ikna.
+
+## Konuşma ve at
+- Kahraman sesli konuşur. Seçenekler vardır (dürüst, sert, kurnaz) ve güveni etkiler.
+- At üstünden düşülebilir, at yaralanabilir.
