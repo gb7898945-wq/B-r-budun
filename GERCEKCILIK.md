@@ -43,3 +43,10 @@ Burada yazmayan bir ayrıntı gerekirse tahmin etme, kullanıcıya sor.
 
 ## 9. Ses
 - Kaydedilmiş gerçek insan sesleri, ses/ klasöründe. Kaydı olmayan satır yalnız yazıyla görünür.
+
+## 10. Takvim, zorluk, kayıt, müzik
+- 1 gün = 30 dakika. 1 yıl = 365 gün = 182,5 saat. Mevsim yaklaşık 91 gün = 45,6 saat.
+- Uyuyunca zaman ilerler.
+- Zorluk seçeneği yok.
+- Kayıt (öneri): otomatik, tek kayıt; uyurken, önemli olaylarda ve birkaç dakikada bir. Eski kayda dönülmez.
+- Müzik: kopuz ve davul, ayrıca doğa sesleri.
