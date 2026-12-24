@@ -26,4 +26,4 @@
 - ses/ sesler
 - resim/ görseller
 - model/ 3B modeller
-Klasör ilk dosyası gelince açılır. Sıfırdan yazılır, eski kod kullanılmaz.
+Klasör ilk dosyası gelince açılır. Depodaki mevcut kodun üzerine devam edilir.
