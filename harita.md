@@ -21,6 +21,8 @@ Koordinat: merkez (0,0) obadır. +X doğu, +Z kuzey, birim metre.
 | Bölge | Konum (X, Z) | İçerik | Açılma |
 |---|---|---|---|
 | Kağanın obası | 0, 0 | Merkez, görevler, inşa | Başlangıç |
+| Yaylak (yaz obası) | 1800, 3200 | Hangay yamacı, yaz otlağı; kışlak (0, 0) obasıdır | İlkbahar göçü |
+| Toy alanı | 200, -450 | Dere kıyısında düzlük: yarış, güreş, toy, yaz başı Tengri töreni | Başlangıç |
 | Dere | 0, -300 | Su, balık, donmuş geçit | Başlangıç |
 | Çam ormanı (kuzeye bakan yamaç) | -1500, 800 | Odun, geyik, kurt | Başlangıç |
 | Bozkır vadisi | 500, -1800 | Kaçan atlar ve koyunlar | 1. bölüm |
@@ -37,6 +39,8 @@ Arazi: kuzeyde Hangay Dağları yükselir, güneye doğru vadi açılır. Ağaç
 - Güneyde giriş ve karşılama ateşi
 - Doğuda demirci, batıda boş ağıllar, kuzeyde kamın çadırı
 - Kapılar doğuya bakar
+
+- Gözcüler: obanın dört yönünde, yaklaşık 600 m uzakta, yüksekçe dört nokta; göçte obayla birlikte taşınır
 
 ## 5. Yön ve renk
 Kuzey kara, güney kızıl, doğu gök, batı ak, merkez sarı. Pusulada K/D/G/B harfi yerine renk adları kullanılır. Ara yönler: Kara Gök, Kızıl Gök, Kızıl Ak, Kara Ak.
