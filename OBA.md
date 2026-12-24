@@ -4,7 +4,8 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 ## Oba
 - Adı: Bayadır boyundan Ağca Koyunlu obası. Ongunu: baykuş.
 - Düzen: sabah sağım ve otlatma; öğle keçe, demir, deri işleri; akşam ateş başında toplanma.
-- Yaylak-kışlak göçü hikâyeye bağlı değil, gerçek yıl döngüsüne göre olur (ilkbaharda yaylağa, güzün kışlağa).
+- Yaylak-kışlak göçü hikâyeye bağlı değil, gerçekteki yıl döngüsü gibi olur (ilkbaharda yaylağa, güzün kışlağa). Cihaz tarihine değil, oyun içi yıla göre işler.
+- Kahraman kendi çadırını, obanın güvenini kazandığı ilk büyük görevden sonra alır.
 - Toy, güreş, at ve ok yarışı: mini oyun.
 
 ## Büyüme

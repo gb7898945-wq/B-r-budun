@@ -52,11 +52,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - SIRADAKİ GÖREV: 1.1.3
 - Dosyalar: index.html, js/ana.js, js/dunya.js, js/fps.js (bkz. KOD.md)
 - Bilinen hata: yok
-- Son not: HIKAYE, KISILER, KAHRAMAN soruları bitti. OBA'nın 1-7. cevapları OBA.md'ye yazıldı, aşağıda 2 soru kaldı. SIRADA harita, DOGA, MEKANIK, GORSEL. Kullanıcı kodlamaya dönelim derse 1.1.3 (FPS) denemesiyle devam et.
-
-## Bekleyen sorular (OBA.md; cevaplanınca OBA.md'ye yaz, buradan sil)
-1. Göç, telefon/bilgisayar tarihine göre mi, oyun içi takvime göre mi?
-2. Kahramanın kendi çadırı ne zaman?
+- Son not: HIKAYE, KISILER, KAHRAMAN, OBA soruları bitti. SIRADA harita (harita.md istenecek), sonra DOGA, MEKANIK, GORSEL. Kullanıcı kodlamaya dönelim derse 1.1.3 (FPS) denemesiyle devam et.
 
 ## Aşama 1: Prototip
 1.1 Temel sahne
