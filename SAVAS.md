@@ -34,3 +34,6 @@ Sayılar (ö). [1.5, 3.1]
 
 ## S6. Dokunmatik denetim
 - Sağ yanda vur, savun, ok düğmeleri; kaydırma yönü vuruş yönü olur.
+
+## S7. Birlik
+- Savaşa götürülen kişi sayısı rütbeye göre; ekranda en çok 50 asker.

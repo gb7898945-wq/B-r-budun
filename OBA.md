@@ -74,3 +74,6 @@ Kaynaklı: Çin kayıtlarını aktaran Türkçe kaynaklardan. Kurgu: oyun için 
 
 ## Kurtlar
 - Kurtlar sürüye saldırır. Asena sıradan kurtlardan ayrıdır.
+
+## Rakip obayla barış
+- Elçi, hediye ya da evlilik bağı; olmazsa savaş.

@@ -53,3 +53,6 @@ Tümü (ö). Ortak akış: bak → tek düğme → animasyon + ses → dünya de
 - Kahramanın üstündekiler için kendi heybe ekranı.
 - At heybesi yalnız atın yanına gidip düğmeye basınca görünür.
 - Ağırlık sınırı var.
+
+## E10. Av
+- Avlanan: geyik, dağ keçisi, tavşan, kuş. Yaban atı avlanmaz, yakalanır (MEKANIK M10).

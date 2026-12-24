@@ -47,3 +47,6 @@ Arazi: kuzeyde Hangay Dağları yükselir, güneye doğru vadi açılır. Ağaç
 - Haritada ve yön göstergesinde K/D/G/B harfi ya da kuzey, güney adları kullanılmaz; renk ve renk adı kullanılır.
 - Ara yönlerde ayrı ad yazılmaz: bir renk ötekine yumuşak geçişle karışır. Ana yönde renk net, arada silik geçişli.
 - Orhun Yazıtları'ndaki yön sözleri (bilgi): ilgerü doğu, birgerü güney, kurıgaru batı, yırgaru kuzey.
+
+## 6. Rakip obalar
+- İlk vadide bir rakip oba; sonraki bölgelerde artar.

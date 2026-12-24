@@ -32,3 +32,6 @@ Tümü (ö). [3.10, 4.2]
 
 ## A5. Dil
 - Sade günümüz Türkçesi, arada eski söz.
+
+## A6. Müzik zamanı
+- Törende, baskında, ateş başında; diğer zaman doğa sesi.

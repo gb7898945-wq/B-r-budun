@@ -29,3 +29,6 @@ Bir aşamaya gelince alt görevleri daha da bölünür ve DURUM.md'ye taşınır
 - 4.2 Modeller, sesler, müzik
 - 4.3 Telefonda hız
 - 4.4 Yayın
+
+## Öncelik
+- İlk oynanabilir sürümde en önemlisi yürüme hissi ve atmosfer.

@@ -22,3 +22,8 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 - Evlenilebilecekler: obadaki yetişkin kişiler, Ay Katun da dahil.
 - Evlilik yalnız güveni kazanılmış yetişkin bir kişiyle olur ve oyuncunun o kişiye evlilik yönünde bilerek gösterdiği davranışlarla ilerler; yalnız güven puanı yetmez.
 - Çocuklar ve yaşlılar da açlık veya baskında ölebilir (öneri: çocuk ölümü gösterilmez, haberi ve yası işlenir).
+
+## Evlilik ve çocuk
+- İlerleyiş: sohbet, hediye, birlikte iş; sonunda töreye uygun istek ve toy (Bağlar bölümündeki koşullarla).
+- Evlenince ortak çadır; eş işlere ve savaşa katılır.
+- Çocuk olur, zamanla büyür.

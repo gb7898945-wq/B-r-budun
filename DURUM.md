@@ -61,18 +61,8 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - Bilinen hata: yok
 - Son not: HIKAYE, KISILER, KAHRAMAN, OBA, harita, DOGA, MEKANIK, GORSEL soruları bitti. Teknik md'ler (TEKNIK, GORUNTU, ETKILESIM, SAVAS, SES) yazıldı; içlerindeki (ö) maddeleri kullanıcı onayı bekliyor. Kullanıcı isteyene kadar kodlamaya geçilmez.
 
-## Bekleyen sorular (cevaplanınca ilgili md'ye yaz, buradan sil; parantez içi öneri)
-18. İlk oynanabilir sürümde en önemli şey (yürüme ve atmosfer) -> PLAN
-19. Evlilik nasıl ilerler (sohbet, hediye, birlikte iş; sonunda töreye uygun istek ve toy) -> KISILER
-20. Evlenince ne değişir (ortak çadır; eş işlere ve savaşa katılır) -> KISILER
-21. Çocuk sahibi olunur mu (evet; çocuk zamanla büyür) -> KISILER
-22. Kaç rakip oba (ilk vadide bir; sonra artar) -> harita
-23. Rakip obayla barış (elçi, hediye, evlilik ya da savaş) -> OBA
-24. Tüccar kervanı (mevsimde bir gelir; takas) -> MEKANIK M8
-25. Yan görevler (kişilerin günlük ihtiyacından doğar) -> HIKAYE
-26. Obaya kaç kişi savaşa götürülür (rütbeye göre; ekranda en çok 50) -> SAVAS
-27. Av hayvanları (geyik, dağ keçisi, tavşan, kuş, yaban atı) -> ETKILESIM
-28. Müzik ne zaman çalar (yalnız törende, baskında, ateş başında) -> SES
+## Beklenenler
+- Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
 
 ## Aşama 1: Prototip
 1.1 Temel sahne

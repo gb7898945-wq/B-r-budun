@@ -46,3 +46,6 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 - Açlık ve soğuk orta sertlikte.
 - Savaşta düşünce zaman geçer, bazı eşya kaybolur (idam hariç, M10).
 - Çocuklar büyür, yaşlılar ölebilir.
+
+## M12. Kervan
+- Tüccar kervanı mevsimde bir gelir; takas yapar, haber getirir (M8).

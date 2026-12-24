@@ -51,3 +51,6 @@ Her sonu Asena'nın görünüşü kapatır.
 ## Anlatım
 - Oyunu kişiler oyun içinde göstererek öğretir; yazılı ders yok.
 - Hatıralar kısa, soluk renkli sahneler.
+
+## Yan görevler
+- Kişilerin günlük ihtiyaçlarından doğar.
