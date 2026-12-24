@@ -5,44 +5,138 @@
       "ilk": {
         "metin": "Tipiden sağ çıktın, Adsız. Bu obada ekmek yiyen, ocağa da el verir.",
         "secenekler": [
-          { "metin": "Kim olduğumu bilmiyorum. Elimden geleni yaparım.", "guven": 2, "git": "durust" },
-          { "metin": "Yaralıyım. Buyruk dinleyecek hâlim yok.", "guven": -3, "git": "sert" },
-          { "metin": "Böyle bir katunun ocağı sönmesin. Ne istersin?", "guven": 0, "git": "kurnaz" }
+          {
+            "metin": "Kim olduğumu bilmiyorum. Elimden geleni yaparım.",
+            "guven": 2,
+            "git": "durust"
+          },
+          {
+            "metin": "Yaralıyım. Buyruk dinleyecek hâlim yok.",
+            "guven": -3,
+            "git": "sert"
+          },
+          {
+            "metin": "Böyle bir katunun ocağı sönmesin. Ne istersin?",
+            "guven": 0,
+            "git": "kurnaz"
+          }
         ]
       },
       "durust": {
         "metin": "Doğru söz yeğdir. Ocağa kuru dal gerek. Getirir misin?",
         "secenekler": [
-          { "metin": "Getiririm.", "durum": "gorevde", "git": "kabul" },
-          { "metin": "Şimdi olmaz.", "guven": -3, "git": "ret" }
+          {
+            "metin": "Getiririm.",
+            "durum": "gorevde",
+            "git": "kabul"
+          },
+          {
+            "metin": "Şimdi olmaz.",
+            "guven": -3,
+            "git": "ret"
+          }
         ]
       },
       "sert": {
         "metin": "Yaran var, dilin de sivri. Yine de ocak beklemez. Kuru dal getirecek misin?",
         "secenekler": [
-          { "metin": "Getiririm.", "durum": "gorevde", "git": "kabul" },
-          { "metin": "Hayır.", "guven": -3, "git": "ret" }
+          {
+            "metin": "Getiririm.",
+            "durum": "gorevde",
+            "git": "kabul"
+          },
+          {
+            "metin": "Hayır.",
+            "guven": -3,
+            "git": "ret"
+          }
         ]
       },
       "kurnaz": {
         "metin": "Tatlı sözle ocak yanmaz. Kuru dal getir, sonra konuşuruz.",
         "secenekler": [
-          { "metin": "Getiririm.", "durum": "gorevde", "git": "kabul" },
-          { "metin": "Şimdi olmaz.", "guven": -3, "git": "ret" }
+          {
+            "metin": "Getiririm.",
+            "durum": "gorevde",
+            "git": "kabul"
+          },
+          {
+            "metin": "Şimdi olmaz.",
+            "guven": -3,
+            "git": "ret"
+          }
         ]
       },
-      "kabul": { "metin": "İyi. Akşam ayazı inmeden dön." },
-      "ret": { "metin": "Töre, el vermeyeni unutmaz. Aklın başına gelince yine gel." },
-      "gorevde": { "metin": "Ocak hâlâ kuru dal bekliyor, Adsız." },
+      "kabul": {
+        "metin": "İyi. Akşam ayazı inmeden dön."
+      },
+      "ret": {
+        "metin": "Töre, el vermeyeni unutmaz. Aklın başına gelince yine gel."
+      },
+      "gorevde": {
+        "metin": "Ocak hâlâ kuru dal bekliyor, Adsız."
+      },
       "teslim": {
         "metin": "Kucağın dolu dönmüşsün. Ocak için mi?",
         "secenekler": [
-          { "metin": "Buyur, ocağın dalı.", "guven": 5, "durum": "bitti", "teslim": true, "git": "tesekkur" },
-          { "metin": "Birazdan veririm." }
+          {
+            "metin": "Buyur, ocağın dalı.",
+            "guven": 5,
+            "durum": "bitti",
+            "teslim": true,
+            "git": "tesekkur"
+          },
+          {
+            "metin": "Birazdan veririm."
+          }
         ]
       },
-      "tesekkur": { "metin": "Sözünü tuttun, Adsız. Bu gece ocak senin dalınla yanacak." },
-      "bitti": { "metin": "Ocak yanıyor. Isın, gücünü topla." }
+      "tesekkur": {
+        "metin": "Sözünü tuttun, Adsız. Bu gece ocak senin dalınla yanacak."
+      },
+      "bitti": {
+        "metin": "Ocak yanıyor. Isın, gücünü topla."
+      }
+    }
+  },
+  "kam_ana": {
+    "ad": "Kam Ana",
+    "dugumler": {
+      "ilk": {
+        "metin": "Üşümüşsün, yavrum. Ateşin yanından çok uzaklaşma."
+      }
+    }
+  },
+  "bugra_alp": {
+    "ad": "Buğra Alp",
+    "dugumler": {
+      "ilk": {
+        "metin": "Seni bir yerden gözüm ısırıyor, Adsız. Gözüm üstünde."
+      }
+    }
+  },
+  "temir": {
+    "ad": "Temir Usta",
+    "dugumler": {
+      "ilk": {
+        "metin": "Demir sıcakken söz dinlemez. Sonra gel."
+      }
+    }
+  },
+  "selen": {
+    "ad": "Selen",
+    "dugumler": {
+      "ilk": {
+        "metin": "Av azaldı. Yayım hazır ama geyik ortada yok."
+      }
+    }
+  },
+  "tonga": {
+    "ad": "Tonga",
+    "dugumler": {
+      "ilk": {
+        "metin": "Tayım kayboldu... Sen gördün mü?"
+      }
     }
   }
 }
