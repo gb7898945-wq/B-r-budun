@@ -56,10 +56,10 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 1.2.1
-- Dosyalar: index.html, js/ana.js, js/dunya.js, js/fps.js, js/kisi/karakter.js (bkz. KOD.md)
+- SIRADAKİ GÖREV: 1.2.2
+- Dosyalar: index.html, js/ana.js, js/hareket.js, js/kisi/karakter.js (bkz. KOD.md)
 - Bilinen hata: yok
-- Son not: 1.2.1 kodu verildi, telefonda denenecek; "çalıştı" denince tik konur. Harf tablosu bekleniyor.
+- Son not: 1.2.1 (basit şekilden karakter) telefonda denendi, çalıştı, tiklendi. 1.2.2 (klavye ile yürüme/koşma) kodu verildi: yeni js/hareket.js dosyası ve güncellenen js/ana.js, index.html (ana.js sürümü v4 -> v5). Yürüme 1,6 m/sn, koşma 5 m/sn (Shift), WASD veya ok tuşları. Denendi "çalıştı" denince tik konur.
 
 ## Beklenenler
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
@@ -71,7 +71,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - [x] 1.1.3 FPS göstergesi
 
 1.2 Karakter
-- [ ] 1.2.1 Basit şekilden karakter
+- [x] 1.2.1 Basit şekilden karakter
 - [ ] 1.2.2 Klavye ile yürüme ve koşma
 - [ ] 1.2.3 Fare ile dönen takip kamerası
 
