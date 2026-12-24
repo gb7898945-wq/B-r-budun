@@ -1,5 +1,7 @@
 // bakis.js: omuz arkası takip kamerası (GORSEL G3). Ekranı parmakla ya da fareyle
 // sürükleyince kamera karakterin çevresinde döner.
+import { yukseklik } from "./arazi.js?v=1";
+
 const MESAFE = 3.5;          // m
 const BAKILAN = 1.3;         // kameranın baktığı yükseklik (omuz), m
 const EN_ALT = -0.2;         // dikey açı sınırları (radyan)
@@ -45,6 +47,8 @@ export function bakisKur(tuval) {
         p.y + BAKILAN + MESAFE * Math.sin(dikey),
         p.z + Math.cos(yatay) * uzaklik
       );
+      // Kamera yamacın içine girmez.
+      kamera.position.y = Math.max(kamera.position.y, yukseklik(kamera.position.x, kamera.position.z) + 0.4);
       kamera.lookAt(p.x, p.y + BAKILAN, p.z);
     },
   };

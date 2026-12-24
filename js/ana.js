@@ -1,6 +1,7 @@
 // ana.js: sahneyi kurar ve her karede çizer.
 import * as THREE from "three";
-import { dunyaKur } from "./dunya.js?v=1";
+import { dunyaKur } from "./dunya.js?v=2";
+import { araziKur, yereOturt } from "./arazi.js?v=1";
 import { fpsKur } from "./fps.js?v=1";
 import { karakterKur } from "./kisi/karakter.js?v=2";
 import { hareketKur } from "./hareket.js?v=4";
@@ -11,13 +12,14 @@ import { odunKur } from "./odun.js?v=2";
 import { kilicKur } from "./kilic.js?v=3";
 import { canKur } from "./can.js?v=1";
 import { haydutKur } from "./kisi/haydut.js?v=3";
-import { bakisKur } from "./bakis.js?v=2";
+import { bakisKur } from "./bakis.js?v=3";
 
 const cizici = new THREE.WebGLRenderer({ antialias: true });
 document.body.appendChild(cizici.domElement);
 
 const sahne = new THREE.Scene();
 dunyaKur(sahne);
+const araziGuncelle = araziKur(sahne);
 const kahraman = karakterKur();
 kahraman.rotation.order = "YXZ"; // eğilme, döndüğü yöne doğru olsun
 sahne.add(kahraman);
@@ -57,6 +59,8 @@ cizici.setAnimationLoop(() => {
   kilic.guncelle(!konusma.acik() && !odun.mesgul() && !can.yerde(), dt);
   haydut.guncelle(kahraman, !konusma.acik(), dt);
   can.guncelle(dt); // odundan sonra: düşme eğilmesi ezilmesin
+  yereOturt(kahraman.position); // hareket ve itmelerden sonra
+  araziGuncelle(kahraman.position);
   bakis.guncelle(kahraman, kamera);
   cizici.render(sahne, kamera);
   olc();
