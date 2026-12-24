@@ -4,15 +4,15 @@ import { obaKur, obaCarpisma } from "./oba.js?v=1";
 import { dunyaKur } from "./dunya.js?v=2";
 import { araziKur, yereOturt } from "./arazi.js?v=1";
 import { fpsKur } from "./fps.js?v=1";
-import { karakterKur } from "./kisi/karakter.js?v=2";
+import { karakterKur, canlandir } from "./kisi/karakter.js?v=3";
 import { hareketKur } from "./hareket.js?v=4";
 import { cubukKur } from "./cubuk.js?v=2";
-import { npcKur } from "./kisi/npc.js?v=2";
+import { npcKur } from "./kisi/npc.js?v=3";
 import { konusmaKur } from "./konusma.js?v=4";
 import { odunKur } from "./odun.js?v=2";
-import { kilicKur } from "./kilic.js?v=3";
+import { kilicKur } from "./kilic.js?v=4";
 import { canKur } from "./can.js?v=1";
-import { haydutKur } from "./kisi/haydut.js?v=4";
+import { haydutKur } from "./kisi/haydut.js?v=5";
 import { bakisKur } from "./bakis.js?v=4";
 
 const cizici = new THREE.WebGLRenderer({ antialias: true });
@@ -51,6 +51,7 @@ const can = canKur(kahraman);
 const haydut = haydutKur(sahne, can);
 const kilic = kilicKur(sahne, kahraman, haydut);
 const saat = new THREE.Clock();
+const onceki = new THREE.Vector3().copy(kahraman.position); // adım hızını ölçmek için
 
 cizici.setAnimationLoop(() => {
   const dt = Math.min(saat.getDelta(), 0.1); // sekme olursa büyük sıçramayı sınırlar
@@ -65,6 +66,10 @@ cizici.setAnimationLoop(() => {
   obaCarpisma(kahraman.position);
   yereOturt(kahraman.position); // hareket ve itmelerden sonra
   araziGuncelle(kahraman.position);
+  const yol = Math.hypot(kahraman.position.x - onceki.x, kahraman.position.z - onceki.z);
+  onceki.copy(kahraman.position);
+  // Obada uyanırken yer değiştirme adım sayılmaz.
+  canlandir(kahraman, can.yerde() || dt === 0 ? 0 : yol / dt, dt, !kilic.mesgul());
   bakis.guncelle(kahraman, kamera);
   cizici.render(sahne, kamera);
   olc();

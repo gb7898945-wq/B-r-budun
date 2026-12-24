@@ -28,13 +28,14 @@ function parca(ust, geo, renk, x, y, z) {
 export function kilicKur(sahne, kisi, haydut) {
   const kol = kisi.userData.sagKol;
   kol.rotation.order = "YXZ";
+  const dirsek = kisi.userData.sagDirsek;
 
   const kilic = new THREE.Group();
-  kilic.position.set(0, -0.61, 0); // el
+  kilic.position.set(0, -0.3, 0); // el
   kilic.rotation.x = -0.6;
   parca(kilic, new THREE.BoxGeometry(0.03, 0.06, 0.75), 0x9a7446, 0, 0, -0.44);
   parca(kilic, new THREE.BoxGeometry(0.04, 0.16, 0.035), 0x4a3322, 0, 0, -0.07);
-  kol.add(kilic);
+  dirsek.add(kilic);
 
   const kazik = new THREE.Group();
   kazik.position.set(-2.5, 0, -2.5);
