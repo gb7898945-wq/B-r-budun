@@ -2,8 +2,9 @@
 // Dört darbe yerse aman diler, yerine döner ve bir süre saldırmaz. Ölüm gösterilmez.
 import * as THREE from "three";
 import { karakterKur } from "./karakter.js?v=2";
+import { yukseklik } from "../arazi.js?v=1";
 
-const YER_X = -8, YER_Z = -21;  // nöbet yeri
+const YER_X = -48, YER_Z = -34; // nöbet yeri: obanın kuzeybatı kıyısı
 const GORME = 10;     // m, bu yakınlıkta fark eder
 const BIRAKMA = 18;   // m, kahraman bundan uzaklaşırsa vazgeçer
 const SINIR = 25;     // m, yerinden en çok bu kadar uzaklaşır
@@ -141,7 +142,7 @@ export function haydutKur(sahne, can) {
         egim = -0.35; // öne eğilir
         if (sure >= AMAN) gec("don");
       }
-      govde.position.y = durum === "aman" ? -0.35 : 0; // diz çökmüş
+      govde.position.y = yukseklik(govde.position.x, govde.position.z) - (durum === "aman" ? 0.35 : 0); // diz çökmüş
 
       sagKol.rotation.x = kolX;
       govde.rotation.x = egim;
