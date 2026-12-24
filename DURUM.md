@@ -43,6 +43,7 @@ Depodaki mevcut kodun üzerine devam edilir.
 | Kazma, odun, ateş, çadır, üretim | ETKILESIM |
 | Savaş | SAVAS |
 | Ses ve konuşma | SES |
+| Hazır kütüphane seçimi | DEPOLAR |
 | Aşama 3-4 | PLAN, sonra oradaki konuya uyan dosya |
 
 Dosyayı parça parça okuyabiliyorsan önce yalnız başlıklara bak, sonra tablodaki bölümü (ör. G3, M1) oku. Okuyamıyorsan yalnız gereken dosyayı iste.
@@ -59,6 +60,26 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - Dosyalar: index.html, js/ana.js, js/dunya.js, js/fps.js (bkz. KOD.md)
 - Bilinen hata: yok
 - Son not: HIKAYE, KISILER, KAHRAMAN, OBA, harita, DOGA, MEKANIK, GORSEL soruları bitti. Teknik md'ler (TEKNIK, GORUNTU, ETKILESIM, SAVAS, SES) yazıldı; içlerindeki (ö) maddeleri kullanıcı onayı bekliyor. Kullanıcı isteyene kadar kodlamaya geçilmez.
+
+## Bekleyen sorular (cevaplanınca ilgili md'ye yaz, buradan sil; parantez içi öneri)
+1. Kamera (omuz arkası; ok atarken yakınlaşır) -> GORSEL
+2. Dokunmatik savaş (sağda vur, savun, ok; kaydırma yönü vuruş yönü) -> SAVAS
+3. Hayatta kalma sertliği (orta) -> MEKANIK M2
+4. Yaralanıp düşünce kayıp (zaman geçer, bazı eşya kaybolur) -> MEKANIK M2
+5. Yaşlanma (çocuklar büyür, yaşlılar ölebilir) -> MEKANIK M9
+6. Envanter (heybe ekranı, ağırlık) -> ETKILESIM
+7. Öğretme (kişiler oyun içinde gösterir) -> HIKAYE
+8. Konuşma dili (sade Türkçe, az eski söz) -> SES
+9. Göktürk yazısı (taş, sancak, menü süsü) -> GORSEL
+10. Kış (yem biriktirilmezse sürü kırılır) -> DOGA
+11. Kurt sürüye saldırır mı (evet; Asena'nın sürüsüne dokunmak uğursuz) -> OBA
+12. At (adını oyuncu verir, ölebilir) -> KAHRAMAN
+13. Hatıralar (kısa, soluk renkli sahne) -> HIKAYE
+14. Kağanın oğlunun adı Bars; Kam Ana'nın rüyası -> KISILER
+15. Kol 3, bacak 7 günde iyileşir -> KAHRAMAN
+16. İnternetsiz oynama (evet) -> TEKNIK
+17. Grafik ayarı (düşük, orta, otomatik) -> TEKNIK
+18. İlk oynanabilir bölümde en önemli şey (yürüme ve atmosfer) -> PLAN
 
 ## Aşama 1: Prototip
 1.1 Temel sahne
