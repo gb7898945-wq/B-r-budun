@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gerçek insan denemesi</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #9fb4c8; font: 16px Georgia, serif; }
+  canvas { display: block; touch-action: none; }
+  #bilgi { position: fixed; left: 12px; right: 12px; top: max(12px, env(safe-area-inset-top)); color: #2b2410; }
+  #dugmeler { position: fixed; left: 0; right: 0; bottom: calc(20px + env(safe-area-inset-bottom));
+              display: flex; gap: 8px; justify-content: center; }
+  button { padding: 13px 18px; border: 0; border-radius: 10px; background: #ffdc96; color: #2b2410;
+           font: bold 16px Georgia, serif; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="bilgi">Yükleniyor… (yazı değişmezse model/ dosyaları eksik olabilir)</div>
+<div id="dugmeler">
+  <button data-h="dur">Dur</button><button data-h="yuru">Yürü</button><button data-h="kos">Koş</button><button id="yakin">Yüz</button>
+</div>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const bilgi = document.getElementById("bilgi");
+const cizici = new THREE.WebGLRenderer({ antialias: true });
+cizici.setPixelRatio(Math.min(devicePixelRatio, 2));
+cizici.toneMapping = THREE.ACESFilmicToneMapping;
+cizici.shadowMap.enabled = true;
+document.body.appendChild(cizici.domElement);
+const sahne = new THREE.Scene();
+sahne.background = new THREE.Color(0x9fb4c8);
+sahne.add(new THREE.HemisphereLight(0xdfe8f5, 0x6a5a42, 1.6));
+const gunes = new THREE.DirectionalLight(0xffe4bd, 2.6);
+gunes.position.set(2, 4, 3);
+gunes.castShadow = true;
+gunes.shadow.mapSize.set(1024, 1024);
+gunes.shadow.bias = -0.002;
+sahne.add(gunes);
+const zemin = new THREE.Mesh(new THREE.CircleGeometry(4, 40), new THREE.MeshStandardMaterial({ color: 0x8a8550, roughness: 1 }));
+zemin.rotation.x = -Math.PI / 2;
+zemin.receiveShadow = true;
+sahne.add(zemin);
+const kamera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+const kisi = new THREE.Group();
+sahne.add(kisi);
+
+const doku = new THREE.TextureLoader();
+const resim = (ad, renkli) => {
+  const t = doku.load("./model/" + ad);
+  t.flipY = false;
+  if (renkli) t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+};
+const kumas = (ad) => new THREE.MeshStandardMaterial({
+  map: resim(`er_${ad}_color.jpg`, true), normalMap: resim(`er_${ad}_normal.jpg`), roughness: 0.85 });
+const malzeme = { m002_body: kumas("body"), m002_head: kumas("head"),
+  m002_opacity: new THREE.MeshStandardMaterial({ map: resim("er_sac.png", true), alphaTest: 0.4, side: THREE.DoubleSide }) };
+
+const yukle = (ad) => new GLTFLoader().loadAsync(`./model/${ad}.glb`);
+let karistirici, simdiki = "dur", yakin = false;
+const hareket = {};
+
+// Etek bacaklarla birlikte esner: aşağıdaki köşeler aynı yandaki uyluğa bağlanır.
+function etek(model) {
+  const kemik = ["Pelvis", "L_Thigh", "R_Thigh"].map((ad) => model.getObjectByName("Bip01_" + ad));
+  const bel = kemik[0].getWorldPosition(new THREE.Vector3());
+  const solX = kemik[1].getWorldPosition(new THREE.Vector3()).x;
+  const geo = new THREE.CylinderGeometry(0.19, 0.3, 0.52, 32, 8, true);
+  geo.scale(1, 1, 0.82).translate(bel.x, bel.y - 0.12, bel.z);
+  const p = geo.attributes.position, no = [], agirlik = [];
+  for (let i = 0; i < p.count; i++) {
+    const asagi = THREE.MathUtils.clamp((bel.y + 0.1 - p.getY(i)) / 0.3, 0, 1);
+    const yan = THREE.MathUtils.clamp(0.5 + (p.getX(i) - bel.x) / 0.16 * Math.sign(solX - bel.x), 0, 1); // 1 = sol bacak
+    no.push(0, 1, 2, 0);
+    agirlik.push(1 - asagi, asagi * yan, asagi * (1 - yan), 0);
+  }
+  geo.setAttribute("skinIndex", new THREE.Uint16BufferAttribute(no, 4));
+  geo.setAttribute("skinWeight", new THREE.Float32BufferAttribute(agirlik, 4));
+  const ag = new THREE.SkinnedMesh(geo, new THREE.MeshStandardMaterial({ color: 0x70604a, roughness: 1, side: THREE.DoubleSide }));
+  ag.castShadow = true;
+  ag.frustumCulled = false;
+  kisi.add(ag);
+  ag.updateMatrixWorld(true);
+  ag.bind(new THREE.Skeleton(kemik));
+}
+
+// Kaftan eteği, kuşak ve börk kemiklere takılır.
+function giydir(model) {
+  model.updateMatrixWorld(true);
+  const tak = (kemik, geo, renk, dy) => {
+    const b = model.getObjectByName("Bip01_" + kemik);
+    const p = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: renk, roughness: 1, side: THREE.DoubleSide }));
+    b.getWorldPosition(p.position);
+    p.position.y += dy;
+    p.castShadow = true;
+    model.add(p);
+    model.updateMatrixWorld(true);
+    b.attach(p);
+    return p;
+  };
+  etek(model);
+  tak("Pelvis", new THREE.CylinderGeometry(0.2, 0.204, 0.085, 24, 1, true), 0x7a2a22, 0.14).scale.z *= 0.8;
+  tak("Head", new THREE.LatheGeometry([[0.112, 0], [0.104, 0.05], [0.066, 0.1], [0, 0.14]].map(([r, y]) => new THREE.Vector2(r, y)), 24), 0x3a2618, 0.185);
+  tak("Head", new THREE.TorusGeometry(0.108, 0.02, 8, 28), 0x8b7355, 0.19).rotateX(Math.PI / 2);
+}
+
+try {
+  const [govde, ...klipler] = await Promise.all(["er", "dur", "yuru", "kos"].map(yukle));
+  const model = govde.scene;
+  kisi.rotation.y = 0; // giysi duruş pozunda bağlanır
+  model.traverse((m) => {
+    if (!m.isMesh) return;
+    m.material = malzeme[m.material.name] ?? m.material;
+    m.castShadow = true;
+    m.frustumCulled = false;
+  });
+  // Boy kemiklerden ölçülür (kafa kemiği yerden 1,55 m olur): iskeletli ağın kutusu yanıltır.
+  model.updateMatrixWorld(true);
+  const y = (ad) => model.getObjectByName("Bip01_" + ad).getWorldPosition(new THREE.Vector3()).y;
+  const olcek = 1.47 / (y("Head") - y("L_Foot"));
+  model.scale.multiplyScalar(olcek);
+  model.position.y = 0.08 - y("L_Foot") * olcek;
+  kisi.add(model);
+  giydir(model);
+  karistirici = new THREE.AnimationMixer(model);
+  ["dur", "yuru", "kos"].forEach((ad, i) => {
+    const klip = klipler[i].animations[0];
+    for (const iz of klip.tracks) { // yerinde yürüsün: kök kemiğin ileri kayması sabitlenir
+      if (iz.name !== "Bip01.position" && iz.name !== "Bip01_Pelvis.position") continue;
+      const v = iz.values;
+      for (let k = 3; k < v.length; k += 3) { v[k] = v[0]; if (iz.name === "Bip01.position") v[k + 2] = v[2]; }
+    }
+    hareket[ad] = karistirici.clipAction(klip);
+  });
+  hareket[simdiki].play();
+} catch (hata) {
+  bilgi.textContent = "Model yüklenemedi: " + hata.message;
+}
+
+for (const d of document.querySelectorAll("[data-h]")) d.onclick = () => {
+  const ad = d.dataset.h;
+  if (karistirici && ad !== simdiki) {
+    hareket[ad].reset().play();
+    hareket[simdiki].crossFadeTo(hareket[ad], 0.3, false);
+  }
+  simdiki = ad;
+};
+document.getElementById("yakin").onclick = () => { yakin = !yakin; boyutla(); };
+
+let aci = 0, sonX = null;
+const tuval = cizici.domElement;
+tuval.onpointerdown = (e) => { sonX = e.clientX; tuval.setPointerCapture(e.pointerId); };
+tuval.onpointermove = (e) => { if (sonX !== null) { aci += (e.clientX - sonX) * 0.01; sonX = e.clientX; } };
+tuval.onpointerup = tuval.onpointercancel = () => { sonX = null; };
+
+function boyutla() {
+  cizici.setSize(innerWidth, innerHeight);
+  kamera.aspect = innerWidth / innerHeight;
+  kamera.position.set(0, yakin ? 1.62 : 1.25, yakin ? 1.1 : 3.8);
+  kamera.lookAt(0, yakin ? 1.6 : 0.9, 0);
+  kamera.updateProjectionMatrix();
+}
+addEventListener("resize", boyutla);
+boyutla();
+
+const saat = new THREE.Clock();
+let kare = 0, sure = 0;
+cizici.setAnimationLoop(() => {
+  const dt = Math.min(saat.getDelta(), 0.1);
+  kisi.rotation.y = aci;
+  karistirici?.update(dt);
+  cizici.render(sahne, kamera);
+  kare++; sure += dt;
+  if (sure >= 0.5) {
+    if (karistirici) bilgi.textContent = `Gerçek insan denemesi · FPS ${Math.round(kare / sure)}`;
+    kare = sure = 0;
+  }
+});
+</script>
+</body>
+</html>
