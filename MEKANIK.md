@@ -26,6 +26,7 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 
 ## M6. Güven ve rütbe
 - Güven 0-100: 25 silah verilir, 50 otağa giriş, 75 birlik emaneti.
+- (ö) Başlangıç güveni 10. Konuşmada dürüst söz +2, sert söz −3, görevi reddetmek −3.
 - Er (emir alır), Onbaşı 10, Yüzbaşı 100, Binbaşı 1000, Tümen başı 10.000. Kalabalıklar temsili.
 
 ## M7. İnşa

@@ -1,0 +1,39 @@
+{
+  "ay_katun": {
+    "ad": "Ay Katun",
+    "dugumler": {
+      "ilk": {
+        "metin": "Tipiden sağ çıktın, Adsız. Bu obada ekmek yiyen, ocağa da el verir.",
+        "secenekler": [
+          { "metin": "Kim olduğumu bilmiyorum. Elimden geleni yaparım.", "guven": 2, "git": "durust" },
+          { "metin": "Yaralıyım. Buyruk dinleyecek hâlim yok.", "guven": -3, "git": "sert" },
+          { "metin": "Böyle bir katunun ocağı sönmesin. Ne istersin?", "guven": 0, "git": "kurnaz" }
+        ]
+      },
+      "durust": {
+        "metin": "Doğru söz yeğdir. Ocağa kuru dal gerek. Getirir misin?",
+        "secenekler": [
+          { "metin": "Getiririm.", "durum": "gorevde", "git": "kabul" },
+          { "metin": "Şimdi olmaz.", "guven": -3, "git": "ret" }
+        ]
+      },
+      "sert": {
+        "metin": "Yaran var, dilin de sivri. Yine de ocak beklemez. Kuru dal getirecek misin?",
+        "secenekler": [
+          { "metin": "Getiririm.", "durum": "gorevde", "git": "kabul" },
+          { "metin": "Hayır.", "guven": -3, "git": "ret" }
+        ]
+      },
+      "kurnaz": {
+        "metin": "Tatlı sözle ocak yanmaz. Kuru dal getir, sonra konuşuruz.",
+        "secenekler": [
+          { "metin": "Getiririm.", "durum": "gorevde", "git": "kabul" },
+          { "metin": "Şimdi olmaz.", "guven": -3, "git": "ret" }
+        ]
+      },
+      "kabul": { "metin": "İyi. Akşam ayazı inmeden dön." },
+      "ret": { "metin": "Töre, el vermeyeni unutmaz. Aklın başına gelince yine gel." },
+      "gorevde": { "metin": "Ocak hâlâ kuru dal bekliyor, Adsız." }
+    }
+  }
+}

@@ -25,6 +25,7 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 ## Klasörler
 - index.html ve md dosyaları ana sayfada
 - js/ kodlar
+- veri/ oyun verileri (sözler)
 - ses/ sesler
 - resim/ görseller
 - model/ 3B modeller
