@@ -4,6 +4,7 @@
 3D, tek oyunculu, açık dünya Göktürk oyunu. Hafızasını kaybetmiş bir er, fırtınada Asena'nın yol göstermesiyle bir obaya sığınır. three.js, bilgisayar ve telefon tarayıcısı. Depo: https://github.com/gb7898945-wq/B-r-budun
 Depodaki mevcut kodun üzerine devam edilir.
 Çalışma ortamı: yalnız telefon, Claude ücretsiz planı (TEKNIK.md T3, T3b).
+**Önemli:** Kullanıcının fiziksel klavyesi ve bilgisayarı yok; kod yazma, GitHub'a yükleme ve oyunu deneme dahil her şey telefon tarayıcısından yapılır. Oyunun hedef kitlesi bilgisayar ve telefon olabilir, ama geliştirme ve test tamamen telefon + dokunmatik ekran ile yürür. Klavye gerektiren bir görev (ör. 1.2.2) yazıldığında, kullanıcının o anda telefonda test edebileceği bir yol (geçici dokunmatik düğme vb.) da birlikte verilir; yalnızca kod yazılıp "bilgisayarda dene" denmez.
 
 ## Sohbet düzeni (yapay zekâ bunu kendiliğinden uygular)
 **Başlarken**
@@ -59,7 +60,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - SIRADAKİ GÖREV: 1.2.2
 - Dosyalar: index.html, js/ana.js, js/hareket.js, js/kisi/karakter.js (bkz. KOD.md)
 - Bilinen hata: yok
-- Son not: 1.2.1 (basit şekilden karakter) telefonda denendi, çalıştı, tiklendi. 1.2.2 (klavye ile yürüme/koşma) kodu verildi: yeni js/hareket.js dosyası ve güncellenen js/ana.js, index.html (ana.js sürümü v4 -> v5). Yürüme 1,6 m/sn, koşma 5 m/sn (Shift), WASD veya ok tuşları. Denendi "çalıştı" denince tik konur.
+- Son not: 1.2.1 (basit şekilden karakter) telefonda denendi, çalıştı, tiklendi. 1.2.2 için hareket kodu (js/hareket.js) yazıldı, klavye dinliyor (WASD/ok + Shift, 1,6 ve 5 m/sn), ama kullanıcı yalnız telefondan deniyor ve fiziksel klavyesi yok — bu yüzden kod tek başına telefonda denenemez. Karar bekleniyor: geçici dokunmatik test düğmeleri mi eklensin (asıl dokunmatik arayüz 1.3'te), yoksa 1.2.2 ile 1.3.1'i birleştirip doğrudan kalıcı hareket çubuğu mu yapılsın? Kullanıcıya soruldu, cevap bekleniyor.
 
 ## Beklenenler
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
