@@ -47,7 +47,7 @@ Mevcut model hedefe YETMEZ.
 
 ## Sıra
 - K1 [x] Analiz
-- K2 [ ] karakter-atolyesi.html (ayrı sayfa, oyuna dokunmaz): MakeHuman erkek/kadın ağı, birkaç kaydırıcı, FPS
+- K2 [~] karakter-atolyesi.html (ayrı sayfa, oyuna dokunmaz): MakeHuman erkek/kadın ağı, birkaç kaydırıcı, FPS (onay bekliyor)
 - K3 [ ] Bip01 iskeletine bağlama, dur/yuru/kos (karar noktası)
 - K4 [ ] Bütün yüz kaydırıcıları
 - K5 [ ] Vücut, boy, kilo, yaş; eklemler ölçüyle taşınır

@@ -28,3 +28,5 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 | js/kisi/gercek.js | Kahramana gerçek insan modeli, hareketler, kılıç kolu | three, GLTFLoader, js/kisi/yuz.js, js/kisi/bicim.js, model/ |
 | js/kisi/bicim.js | Yüz biçimi (köşe ve normal; UV aynı), gerilme ölçümü | three |
 | js/yuz_paneli.js | "Yüz" düğmesi, kaydırıcılar, parmakla dönen yüz kamerası | three, js/kisi/bicim.js |
+
+- karakter-atolyesi.html, js/atolye/atolye.js, model/atolye/ : MakeHuman karakter atölyesi (K2, oyundan bağımsız)
