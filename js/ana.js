@@ -6,6 +6,7 @@ import { gunlukKur } from "./gunluk.js?v=1";
 import { araziKur, yereOturt } from "./arazi.js?v=1";
 import { fpsKur } from "./fps.js?v=1";
 import { karakterKur, canlandir } from "./kisi/karakter.js?v=3";
+import { gercekKur } from "./kisi/gercek.js?v=1";
 import { hareketKur } from "./hareket.js?v=4";
 import { cubukKur } from "./cubuk.js?v=2";
 import { npcKur } from "./kisi/npc.js?v=4";
@@ -26,6 +27,7 @@ const obaGuncelle = obaKur(sahne);
 const kahraman = karakterKur();
 kahraman.rotation.order = "YXZ"; // eğilme, döndüğü yöne doğru olsun
 sahne.add(kahraman);
+const gercek = gercekKur(kahraman); // kilicKur'dan önce
 
 const kamera = new THREE.PerspectiveCamera(60, 1, 0.1, 1000);
 
@@ -71,7 +73,9 @@ cizici.setAnimationLoop(() => {
   const yol = Math.hypot(kahraman.position.x - onceki.x, kahraman.position.z - onceki.z);
   onceki.copy(kahraman.position);
   // Obada uyanırken yer değiştirme adım sayılmaz.
-  canlandir(kahraman, can.yerde() || dt === 0 ? 0 : yol / dt, dt, !kilic.mesgul());
+  const adimHizi = can.yerde() || dt === 0 ? 0 : yol / dt;
+  canlandir(kahraman, adimHizi, dt, !kilic.mesgul());
+  gercek.guncelle(adimHizi, dt, !kilic.mesgul());
   bakis.guncelle(kahraman, kamera);
   cizici.render(sahne, kamera);
   olc();
