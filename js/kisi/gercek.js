@@ -2,7 +2,8 @@
 // Model yüklenene ya da yüklenemezse kodla yapılan eski karakter görünmeye devam eder.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { yuzIndir, yuzKur } from "./yuz.js?v=4";
+import { yuzIndir, yuzKur } from "./yuz.js?v=5";
+import { bicimKur } from "./bicim.js?v=1";
 
 const YOL = new URL("../../model/", import.meta.url).href;
 const YURUME_KLIP = 1.5; // m/sn, yürüme hareketinin doğal hızı (ayak kayarsa ayarlanır)
@@ -74,7 +75,7 @@ export function gercekKur(kisi) {
   const goster = (acik) => { for (const p of eski) p.visible = acik; kilicKolu.visible = acik; };
   goster(false);
 
-  let yuz = null, karistirici = null, model = null, simdiki = "dur", kolAgirlik = 0;
+  let yuz = null, bicim = null, karistirici = null, model = null, simdiki = "dur", kolAgirlik = 0;
   const hareket = {};
   let ust, on, el;
   const yedek = [new THREE.Quaternion(), new THREE.Quaternion()];
@@ -141,6 +142,11 @@ export function gercekKur(kisi) {
     } catch (hata) {
       console.error("Yüz parçaları yüklenemedi:", hata);
     }
+    try {
+      bicim = bicimKur(bas, [...(yuz?.ekler ?? []), eskiSac], yuz?.kupe);
+    } catch (hata) {
+      console.error("Yüz biçimlendirme kurulamadı:", hata);
+    }
     kilicKolu.visible = true;
     kisi.add(tutucu);
     kisi.add(kisi.userData.sagDirsek); // kılıç artık gerçek eli izler
@@ -150,6 +156,7 @@ export function gercekKur(kisi) {
 
   return {
     hazir, // model ve yüz yüklenince (ya da yüklenemeyince) tamamlanır
+    yuzBicimi: () => bicim, // model yüklenemediyse null
     // canlandir()'dan SONRA çağrılır.
     guncelle(hiz, dt, kolSerbest) {
       if (!model) return;

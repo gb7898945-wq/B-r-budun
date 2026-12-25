@@ -58,6 +58,9 @@ export async function yuzKur(kisi, bas, olcek, inen) {
       hiz: new THREE.Vector3(), aci: new THREE.Vector2(), acisal: new THREE.Vector2() });
     return grup;
   }
+  // Yüz biçimi değişince salınan parçanın asıldığı nokta da taşınır.
+  const capaTasi = (s, nokta) => s.capa.position.fromArray(nokta)
+    .applyMatrix4(bas.bindMatrix).applyMatrix4(bas.skeleton.boneInverses[kemikNo]);
 
   // Örgü: çapraz iki şerit, sırtın gerisinden iner.
   const orguMalzeme = malzeme("er_orgu.webp", "er_orgu_n.jpg", true);
@@ -94,7 +97,10 @@ export async function yuzKur(kisi, bas, olcek, inen) {
 
   const yer = new THREE.Vector3(), v = new THREE.Vector3(), ivme = new THREE.Vector3();
   const ters = new THREE.Quaternion();
+  const kupeKaydi = sallananlar[1];
   return {
+    ekler: parcalar, // bicim.js bunları kafayla birlikte biçimlendirir
+    kupe: { nokta: veri.meme, tasi: (nokta) => capaTasi(kupeKaydi, nokta) },
     guncelle(dt) {
       if (dt <= 0) return;
       const adim = Math.min(dt, 1 / 30);
