@@ -2,25 +2,26 @@
 // Model yüklenene ya da yüklenemezse kodla yapılan eski karakter görünmeye devam eder.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { yuzKur } from "./yuz.js?v=1";
+import { yuzKur } from "./yuz.js?v=2";
 
 const YOL = new URL("../../model/", import.meta.url).href;
 const YURUME_KLIP = 1.5; // m/sn, yürüme hareketinin doğal hızı (ayak kayarsa ayarlanır)
 const KOSMA_KLIP = 4.2;  // m/sn, koşma hareketinin doğal hızı
 const EL = 0.3;          // m, kilic.js'de dirsekten ele uzaklık
 
-function malzemeler() {
+async function malzemeler() {
   const doku = new THREE.TextureLoader();
-  const resim = (ad, renkli) => {
-    const t = doku.load(YOL + ad + "?v=2");
+  const resim = async (ad, renkli) => {
+    const t = await doku.loadAsync(YOL + ad + "?v=2");
     t.flipY = false;
     if (renkli) t.colorSpace = THREE.SRGBColorSpace;
     return t;
   };
-  const kumas = (ad) => new THREE.MeshStandardMaterial({
-    map: resim(`er_${ad}_color.jpg`, true), normalMap: resim(`er_${ad}_normal.jpg`), roughness: 0.85 });
-  return { m002_body: kumas("body"), m002_head: kumas("head"),
-    m002_opacity: new THREE.MeshStandardMaterial({ map: resim("er_sac.png", true), alphaTest: 0.4, side: THREE.DoubleSide }) };
+  const kumas = async (ad) => new THREE.MeshStandardMaterial({
+    map: await resim(`er_${ad}_color.jpg`, true), normalMap: await resim(`er_${ad}_normal.jpg`), roughness: 0.85 });
+  const [body, head, sac] = await Promise.all([kumas("body"), kumas("head"), resim("er_sac.png", true)]);
+  return { m002_body: body, m002_head: head,
+    m002_opacity: new THREE.MeshStandardMaterial({ map: sac, alphaTest: 0.4, side: THREE.DoubleSide }) };
 }
 
 // Etek bacaklarla birlikte esner: aşağıdaki köşeler aynı yandaki uyluğa bağlanır.
@@ -68,6 +69,11 @@ export function gercekKur(kisi) {
   const eski = [];
   kisi.traverse((m) => { if (m.isMesh && m.geometry.type !== "CircleGeometry") eski.push(m); }); // gölge kalır
 
+  // Yüklenirken hiçbir şey görünmez (yalnız gölge); parçalar hazır olunca tek seferde gelir.
+  const kilicKolu = kisi.userData.sagDirsek;
+  const goster = (acik) => { for (const p of eski) p.visible = acik; kilicKolu.visible = acik; };
+  goster(false);
+
   let yuz = null, karistirici = null, model = null, simdiki = "dur", kolAgirlik = 0;
   const hareket = {};
   let ust, on, el;
@@ -93,7 +99,7 @@ export function gercekKur(kisi) {
     const yukleyici = new GLTFLoader();
     const [govde, ...klipler] = await Promise.all(
       ["er", "dur", "yuru", "kos"].map((ad) => yukleyici.loadAsync(YOL + ad + ".glb")));
-    const m = govde.scene, malzeme = malzemeler(), tutucu = new THREE.Group();
+    const m = govde.scene, malzeme = await malzemeler(), tutucu = new THREE.Group();
     let bas = null, eskiSac = null;
     m.traverse((p) => {
       if (!p.isMesh) return;
@@ -124,17 +130,20 @@ export function gercekKur(kisi) {
     hareket[simdiki].play();
 
     [ust, on, el] = ["R_UpperArm", "R_Forearm", "R_Hand"].map((ad) => m.getObjectByName("Bip01_" + ad));
-    for (const p of eski) p.visible = false;
+    // Yeni yüz parçaları; yüklenemezse gövde eski saçla görünür.
+    try {
+      tutucu.updateMatrixWorld(true);
+      yuz = await yuzKur(kisi, bas, m.scale.x, YOL);
+      eskiSac.visible = false;
+    } catch (hata) {
+      console.error("Yüz parçaları yüklenemedi:", hata);
+    }
+    kilicKolu.visible = true;
     kisi.add(tutucu);
     kisi.add(kisi.userData.sagDirsek); // kılıç artık gerçek eli izler
     model = m;
-
-    // Yeni yüz parçaları; yüklenemezse gövde yine görünür.
-    tutucu.updateMatrixWorld(true);
-    yuz = await yuzKur(kisi, bas, m.scale.x, YOL);
-    eskiSac.visible = false;
   }
-  yukle().catch((hata) => console.error("Gerçek model yüklenemedi:", hata));
+  yukle().catch((hata) => (goster(true), console.error("Gerçek model yüklenemedi:", hata)));
 
   return {
     // canlandir()'dan SONRA çağrılır.

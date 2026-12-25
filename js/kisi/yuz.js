@@ -44,7 +44,6 @@ export async function yuzKur(kisi, bas, olcek, YOL) {
     capa.position.fromArray(nokta).applyMatrix4(bas.bindMatrix).applyMatrix4(bas.skeleton.boneInverses[kemikNo]);
     bas.skeleton.bones[kemikNo].add(capa);
     const grup = new THREE.Group();
-    kisi.add(grup);
     sallananlar.push({ capa, grup, enAz, enCok, yan, once: null,
       hiz: new THREE.Vector3(), aci: new THREE.Vector2(), acisal: new THREE.Vector2() });
     return grup;
@@ -77,6 +76,7 @@ export async function yuzKur(kisi, bas, olcek, YOL) {
   }
 
   // Her şey yüklendikten sonra tek seferde görünür.
+  for (const s of sallananlar) kisi.add(s.grup);
   for (const ag of parcalar) {
     bas.parent.add(ag);
     ag.bind(bas.skeleton, bas.bindMatrix);
