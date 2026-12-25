@@ -2,6 +2,7 @@
 // Model yüklenene ya da yüklenemezse kodla yapılan eski karakter görünmeye devam eder.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { yuzKur } from "./yuz.js?v=1";
 
 const YOL = new URL("../../model/", import.meta.url).href;
 const YURUME_KLIP = 1.5; // m/sn, yürüme hareketinin doğal hızı (ayak kayarsa ayarlanır)
@@ -11,7 +12,7 @@ const EL = 0.3;          // m, kilic.js'de dirsekten ele uzaklık
 function malzemeler() {
   const doku = new THREE.TextureLoader();
   const resim = (ad, renkli) => {
-    const t = doku.load(YOL + ad);
+    const t = doku.load(YOL + ad + "?v=2");
     t.flipY = false;
     if (renkli) t.colorSpace = THREE.SRGBColorSpace;
     return t;
@@ -45,7 +46,7 @@ function etek(tutucu, model) {
   ag.bind(new THREE.Skeleton(kemik));
 }
 
-// Kaftan eteği, kuşak ve börk kemiklere takılır.
+// Kaftan eteği ve kuşak kemiklere takılır.
 function giydir(tutucu, model) {
   tutucu.updateMatrixWorld(true);
   const tak = (kemik, geo, renk, dy) => {
@@ -60,9 +61,6 @@ function giydir(tutucu, model) {
   };
   etek(tutucu, model);
   tak("Pelvis", new THREE.CylinderGeometry(0.2, 0.204, 0.085, 24, 1, true), 0x7a2a22, 0.14).scale.z *= 0.8;
-  tak("Head", new THREE.LatheGeometry([[0.112, 0], [0.104, 0.05], [0.066, 0.1], [0, 0.14]]
-    .map(([r, y]) => new THREE.Vector2(r, y)), 24), 0x3a2618, 0.185);
-  tak("Head", new THREE.TorusGeometry(0.108, 0.02, 8, 28), 0x8b7355, 0.19).rotateX(Math.PI / 2);
 }
 
 // kisi: karakterKur() grubu. kilicKur'dan ÖNCE çağrılır (kılıç gizlenmesin).
@@ -70,7 +68,7 @@ export function gercekKur(kisi) {
   const eski = [];
   kisi.traverse((m) => { if (m.isMesh && m.geometry.type !== "CircleGeometry") eski.push(m); }); // gölge kalır
 
-  let karistirici = null, model = null, simdiki = "dur", kolAgirlik = 0;
+  let yuz = null, karistirici = null, model = null, simdiki = "dur", kolAgirlik = 0;
   const hareket = {};
   let ust, on, el;
   const yedek = [new THREE.Quaternion(), new THREE.Quaternion()];
@@ -96,8 +94,11 @@ export function gercekKur(kisi) {
     const [govde, ...klipler] = await Promise.all(
       ["er", "dur", "yuru", "kos"].map((ad) => yukleyici.loadAsync(YOL + ad + ".glb")));
     const m = govde.scene, malzeme = malzemeler(), tutucu = new THREE.Group();
+    let bas = null, eskiSac = null;
     m.traverse((p) => {
       if (!p.isMesh) return;
+      if (p.material.name === "m002_head") bas = p;
+      if (p.material.name === "m002_opacity") eskiSac = p;
       p.material = malzeme[p.material.name] ?? p.material;
       p.frustumCulled = false;
     });
@@ -127,6 +128,11 @@ export function gercekKur(kisi) {
     kisi.add(tutucu);
     kisi.add(kisi.userData.sagDirsek); // kılıç artık gerçek eli izler
     model = m;
+
+    // Yeni yüz parçaları; yüklenemezse gövde yine görünür.
+    tutucu.updateMatrixWorld(true);
+    yuz = await yuzKur(kisi, bas, m.scale.x, YOL);
+    eskiSac.visible = false;
   }
   yukle().catch((hata) => console.error("Gerçek model yüklenemedi:", hata));
 
@@ -166,6 +172,7 @@ export function gercekKur(kisi) {
       a.subVectors(b, a).normalize();
       dirsek.quaternion.setFromUnitVectors(ASAGI, a);
       dirsek.position.copy(b).addScaledVector(a, -EL);
+      yuz?.guncelle(dt);
     },
   };
 }
