@@ -6,7 +6,7 @@ import { gunlukKur } from "./gunluk.js?v=1";
 import { araziKur, yereOturt } from "./arazi.js?v=1";
 import { fpsKur } from "./fps.js?v=1";
 import { karakterKur, canlandir } from "./kisi/karakter.js?v=3";
-import { gercekKur } from "./kisi/gercek.js?v=2";
+import { gercekKur } from "./kisi/gercek.js?v=3";
 import { hareketKur } from "./hareket.js?v=4";
 import { cubukKur } from "./cubuk.js?v=2";
 import { npcKur } from "./kisi/npc.js?v=4";
@@ -15,7 +15,7 @@ import { odunKur } from "./odun.js?v=2";
 import { kilicKur } from "./kilic.js?v=4";
 import { canKur } from "./can.js?v=1";
 import { haydutKur } from "./kisi/haydut.js?v=5";
-import { bakisKur } from "./bakis.js?v=4";
+import { bakisKur } from "./bakis.js?v=5";
 
 const cizici = new THREE.WebGLRenderer({ antialias: true });
 document.body.appendChild(cizici.domElement);
