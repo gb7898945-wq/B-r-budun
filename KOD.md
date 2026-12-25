@@ -23,3 +23,4 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 | js/kisi/haydut.js | Haydut: fark etme, takip, sopa saldırısı, sendeleme, aman dileme | three, js/kisi/karakter.js |
 | js/can.js | Kahramanın canı, düşme, obada uyanma | yok |
 | veri/sozler.json | Kişilerin sözleri ve seçenekleri | yok |
+| js/gunluk.js | Oyun saati, gök ve ışık, zaman hızlandırma | three |
