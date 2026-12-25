@@ -6,7 +6,7 @@ import { gunlukKur } from "./gunluk.js?v=1";
 import { araziKur, yereOturt } from "./arazi.js?v=1";
 import { fpsKur } from "./fps.js?v=1";
 import { karakterKur, canlandir } from "./kisi/karakter.js?v=3";
-import { gercekKur } from "./kisi/gercek.js?v=3";
+import { gercekKur } from "./kisi/gercek.js?v=5";
 import { hareketKur } from "./hareket.js?v=4";
 import { cubukKur } from "./cubuk.js?v=2";
 import { npcKur } from "./kisi/npc.js?v=4";
@@ -56,7 +56,7 @@ const kilic = kilicKur(sahne, kahraman, haydut);
 const saat = new THREE.Clock();
 const onceki = new THREE.Vector3().copy(kahraman.position); // adım hızını ölçmek için
 
-cizici.setAnimationLoop(() => {
+function ciz() {
   const dt = Math.min(saat.getDelta(), 0.1); // sekme olursa büyük sıçramayı sınırlar
   // Konuşurken, dal alırken ve vururken kahraman yerinde durur.
   if (!konusma.acik() && !odun.mesgul() && !kilic.mesgul() && !can.yerde()) hareketGuncelle(kahraman, bakis.yatayAci(), dt);
@@ -79,4 +79,11 @@ cizici.setAnimationLoop(() => {
   bakis.guncelle(kahraman, kamera);
   cizici.render(sahne, kamera);
   olc();
-});
+}
+
+// Oyun, kahraman tamamen inmeden başlamaz; yükleme ekranı ilk kare çizilince kalkar.
+await gercek.hazir;
+saat.getDelta(); // bekleme süresi oyuna sayılmasın
+ciz();
+document.getElementById("yukleme").remove();
+cizici.setAnimationLoop(ciz);
