@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { yuzIndir, yuzKur } from "./yuz.js?v=5";
-import { bicimKur } from "./bicim.js?v=1";
+import { bicimKur } from "./bicim.js?v=2";
 
 const YOL = new URL("../../model/", import.meta.url).href;
 const YURUME_KLIP = 1.5; // m/sn, yürüme hareketinin doğal hızı (ayak kayarsa ayarlanır)

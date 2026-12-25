@@ -3,12 +3,12 @@
 import * as THREE from "three";
 
 export const AYARLAR = [ // ad, etiket, en az, en çok, başlangıç
-  ["yuzGenislik", "Yüz genişliği", -50, 100, 0],
-  ["alinGenislik", "Alın genişliği", -50, 100, 0],
-  ["elmacik", "Elmacık kemikleri", -50, 100, 0],
-  ["yanak", "Yanak dolgunluğu", -50, 100, 0],
-  ["ceneGenislik", "Çene genişliği", -50, 100, 0],
-  ["ceneYukseklik", "Çene yüksekliği", -60, 100, 0],
+  ["yuzGenislik", "Yüz genişliği", -50, 100, 40],
+  ["alinGenislik", "Alın genişliği", -50, 100, 25],
+  ["elmacik", "Elmacık kemikleri", -50, 100, 45],
+  ["yanak", "Yanak dolgunluğu", -50, 100, 35],
+  ["ceneGenislik", "Çene genişliği", -50, 100, 60],
+  ["ceneYukseklik", "Çene yüksekliği", -60, 100, 20],
 ];
 export const SAVASCI = { yuzGenislik: 40, alinGenislik: 25, elmacik: 45, yanak: 35, ceneGenislik: 60, ceneYukseklik: 20 };
 const ANAHTAR = "yuzBicimi";
