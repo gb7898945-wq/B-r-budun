@@ -58,10 +58,10 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 2.3.4.2 (görsel bekliyor)
-- Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, js/gunluk.js, js/kisi/gercek.js, veri/sozler.json (bkz. KOD.md)
+- SIRADAKİ GÖREV: 2.3.4.2 (yüz onay bekliyor, sonra giysi)
+- Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, js/gunluk.js, js/kisi/gercek.js, js/kisi/yuz.js, veri/sozler.json (bkz. KOD.md)
 - Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). js/kisi/kilic.js kullanılmıyor (js/kilic.js'nin kopyası), silinebilir. Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
-- Son not: 2.3.4.1 onaylandı. 2.3.4.2 için 3 soru cevaplandı: (1) boyama yapılmayacak, renk görselleri ve normal haritaları kullanıcı verecek; (2) saç da bu işe dahil; (3) küpe sallanacak. Kapsam: ana karakterin yüzü ve tüm yüz parçaları (ten, saç, sakal, bıyık, kaş, kulak, küpe), dikkatle yapılacak. Görseller bu sohbette ve depoda yok; kullanıcının yüklemesi bekleniyor. Gelince mevcut yüz atlasına (1024x1024) yerleştirilip koda geçilecek.
+- Son not: 2.3.4.2'nin yüz kısmı yapıldı, telefonda onay bekliyor: kullanıcının görselleriyle ten ve yara izi, saç, kulak, kaş, bıyık, sakal, sallanan örgü ve sol kulakta sallanan küpe (js/kisi/yuz.js). Boyama yapılmadı. Börk ve kürk bandı saç görünsün diye kaldırıldı (istenirse geri konur). Yan sakal görseli (3/4 açılı) kullanılmadı. Giysi uyarlaması henüz yapılmadı (giysi görseli bekleniyor).
 
 ## Beklenenler
 - Normal harita için doku fotoğrafları (tam karşıdan, gölgesiz, düz ışıkta): keçe, deri, kumaş, ahşap, toprak -> 2.3.6, 2.3.7
@@ -104,7 +104,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - [x] 2.3.3 Günlük hayat (bir gün 24 dk)
 - [ ] 2.3.4 Daha iyi insan modeli ve yürüyüş
   - [x] 2.3.4.1 Kahraman gerçek modelde: durma, yürüme, koşma, kılıç
-  - [~] 2.3.4.2 Yüz ve giysi Göktürk dönemine uyarlanır (sorular cevaplandı, görseller bekleniyor)
+  - [~] 2.3.4.2 Yüz ve giysi Göktürk dönemine uyarlanır (yüz: onay bekliyor; giysi: kaldı)
   - [ ] 2.3.4.3 Erkek kişiler ve haydut
   - [ ] 2.3.4.4 Kadınlar ve çocuk (yeni model gerekir)
   - Not: insan-deneme.html beğenildi (Rocketbox, model/). Yüz Göktürk dönemine uyarlanacak (elmacık, göz, ten, saç, bıyık); giysi düzeltilecek. Kullanıcı referans görsel verecek.

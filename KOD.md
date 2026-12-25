@@ -24,4 +24,5 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 | js/can.js | Kahramanın canı, düşme, obada uyanma | yok |
 | veri/sozler.json | Kişilerin sözleri ve seçenekleri | yok |
 | js/gunluk.js | Oyun saati, gök ve ışık, zaman hızlandırma | three |
+| js/kisi/yuz.js | Kahramanın saçı, kaşı, bıyığı, sakalı, örgüsü, sallanan küpesi | three, model/er_yuz.json |
 | js/kisi/gercek.js | Kahramana gerçek insan modeli, hareketler, kılıç kolu | three, GLTFLoader, model/ |
