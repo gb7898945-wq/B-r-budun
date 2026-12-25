@@ -9,7 +9,7 @@
                user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   canvas { display: block; touch-action: none; }
   #bilgi { position: fixed; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left));
-           color: #2b2410; font: 18px Georgia, serif; }
+           color: #2b2410; font: 18px Georgia, serif; text-shadow: 0 0 4px #fff, 0 0 8px #fff; }
   #konus-dugmesi, #topla-dugmesi { position: fixed; right: max(20px, env(safe-area-inset-right));
                    bottom: calc(40px + env(safe-area-inset-bottom)); width: 84px; height: 84px;
                    border-radius: 50%; border: none; background: rgba(255,220,150,0.85);
@@ -24,7 +24,7 @@
                     border: 1px solid #a98d55; border-radius: 8px; background: transparent;
                     color: inherit; font: inherit; }
   #sayac { position: fixed; left: max(12px, env(safe-area-inset-left));
-           top: calc(40px + env(safe-area-inset-top)); color: #2b2410; font: bold 18px Georgia, serif; }
+           top: calc(40px + env(safe-area-inset-top)); color: #2b2410; font: bold 18px Georgia, serif; text-shadow: 0 0 4px #fff, 0 0 8px #fff; }
   #vur-dugmesi { position: fixed; right: max(20px, env(safe-area-inset-right));
                  bottom: calc(140px + env(safe-area-inset-bottom)); width: 84px; height: 84px;
                  border-radius: 50%; border: none; background: rgba(230,190,160,0.85);
@@ -53,6 +53,6 @@
 <body>
 <div id="bilgi">Yükleniyor… (yazı değişmezse js/ana.js eksik olabilir)</div>
 
-<script type="module" src="./js/ana.js?v=21"></script>
+<script type="module" src="./js/ana.js?v=22"></script>
 </body>
 </html>
