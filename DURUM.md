@@ -58,10 +58,10 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 2.3.2 (onay bekliyor)
+- SIRADAKİ GÖREV: 2.3.3
 - Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, veri/sozler.json (bkz. KOD.md)
 - Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
-- Son not: 2.3.1 onaylandı. 2.3.2 yazıldı: beş kişiye seçmeli konuşma (veri/sozler.json); telefonda denenmedi, "çalıştı" denince tiklenir. insan-deneme.html beğenildi; gerçekçi modeller ve dokular 2.3.4–2.3.7 görevlerinde (KURALLAR). Bir gün 24 dakika.
+- Son not: 2.3.2 onaylandı. Sıradaki 2.3.3 günlük hayat (bir gün 24 dakika). insan-deneme.html beğenildi; gerçekçi modeller ve dokular 2.3.4–2.3.7 görevlerinde (KURALLAR).
 
 ## Beklenenler
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
@@ -98,7 +98,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 
 2.3 Kişiler
 - [x] 2.3.1 Kişiler obada yerlerinde
-- [~] 2.3.2 Konuşmalar (onay bekliyor)
+- [x] 2.3.2 Konuşmalar
 - [ ] 2.3.3 Günlük hayat (bir gün 24 dk)
 - [ ] 2.3.4 Daha iyi insan modeli ve yürüyüş
   - Not: insan-deneme.html beğenildi (Rocketbox, model/). Yüz Göktürk dönemine uyarlanacak (elmacık, göz, ten, saç, bıyık); giysi düzeltilecek. Kullanıcı referans görsel verecek.
