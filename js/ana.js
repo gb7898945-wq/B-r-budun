@@ -6,7 +6,8 @@ import { gunlukKur } from "./gunluk.js?v=1";
 import { araziKur, yereOturt } from "./arazi.js?v=1";
 import { fpsKur } from "./fps.js?v=1";
 import { karakterKur, canlandir } from "./kisi/karakter.js?v=3";
-import { gercekKur } from "./kisi/gercek.js?v=6";
+import { gercekKur } from "./kisi/gercek.js?v=7";
+import { yuzPaneliKur } from "./yuz_paneli.js?v=1";
 import { hareketKur } from "./hareket.js?v=5";
 import { cubukKur } from "./cubuk.js?v=3";
 import { npcKur } from "./kisi/npc.js?v=4";
@@ -55,9 +56,20 @@ const haydut = haydutKur(sahne, can);
 const kilic = kilicKur(sahne, kahraman, haydut);
 const saat = new THREE.Clock();
 const onceki = new THREE.Vector3().copy(kahraman.position); // adım hızını ölçmek için
+let panel = null; // yüz paneli, model yüklenince kurulur
 
 function ciz() {
   const dt = Math.min(saat.getDelta(), 0.1); // sekme olursa büyük sıçramayı sınırlar
+  // Yüz paneli açıkken oyun durur; yalnız kahraman canlanır.
+  if (panel?.acik()) {
+    canlandir(kahraman, 0, dt, true);
+    gercek.guncelle(0, dt, true);
+    panel.kamera();
+    kamera.updateProjectionMatrix();
+    cizici.render(sahne, kamera);
+    olc();
+    return;
+  }
   // Konuşurken, dal alırken ve vururken kahraman yerinde durur.
   if (!konusma.acik() && !odun.mesgul() && !kilic.mesgul() && !can.yerde()) hareketGuncelle(kahraman, bakis.yatayAci(), dt);
   gunluk.guncelle(dt);
@@ -83,6 +95,8 @@ function ciz() {
 
 // Oyun, kahraman tamamen inmeden başlamaz; yükleme ekranı ilk kare çizilince kalkar.
 await gercek.hazir;
+panel = yuzPaneliKur(sahne, kahraman, kamera, gercek.yuzBicimi(),
+  () => !konusma.acik() && !odun.mesgul() && !kilic.mesgul() && !can.yerde(), boyutla);
 saat.getDelta(); // bekleme süresi oyuna sayılmasın
 ciz();
 document.getElementById("yukleme").remove();
