@@ -58,10 +58,14 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 2.3.4.2 (yüz onay bekliyor, sonra giysi)
+- SIRADAKİ GÖREV: 2.3.4.2 (yeni yüz görselleri bekleniyor)
 - Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, js/gunluk.js, js/kisi/gercek.js, js/kisi/yuz.js, veri/sozler.json (bkz. KOD.md)
 - Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). js/kisi/kilic.js kullanılmıyor (js/kilic.js'nin kopyası), silinebilir. Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
-- Son not: 2.3.4.2'nin yüz kısmı yapıldı, telefonda onay bekliyor: kullanıcının görselleriyle ten ve yara izi, saç, kulak, kaş, bıyık, sakal, sallanan örgü ve sol kulakta sallanan küpe (js/kisi/yuz.js). Boyama yapılmadı. Oyun açılışta yükleme ekranı gösterir; kahraman tamamen inmeden başlamaz. İki parmakla yakınlaştırma eklendi; hareket çubuğu alanı artık ekranın sol alt bölümü. Parçaların tek tek görünmesi düzeltildi ve yüze bakmak için "Yakın" düğmesi eklendi (js/bakis.js). Börk ve kürk bandı saç görünsün diye kaldırıldı (istenirse geri konur). Yan sakal görseli (3/4 açılı) kullanılmadı. Giysi uyarlaması henüz yapılmadı (giysi görseli bekleniyor).
+- Son not (devir): 2.3.4.2 sürüyor, yüz ONAYLANMADI. Yapılanlar: js/kisi/yuz.js, açılışta yükleme ekranı, iki parmakla yakınlaştırma. Son dosyalar depoda. Kullanıcı telefonda henüz onaylamadı.
+  - Kullanıcının beğenmedikleri: saç kalıp gibi (tel yok), sakal/bıyık/kaş iki boyutlu ve yapışık, kulaklar tuhaf, küpenin yeri yanlış, örgü düz iki şerit, sırta girip çıkıyor, kafaya tam bağlı değil. Yüz çok sıska.
+  - Karar: daha gerçek yüz; güçlü Göktürk savaşçısı (25 yaş). Kullanıcı GPT ile renk + normal harita üretecek. uv_sablon.png (mevcut kafanın UV açılımı) verildi.
+  - Kodla yapılacak: çene, elmacık, boyun modelde kalınlaştırılacak (UV aynı kalır); saç/sakal/bıyık/kaş üst üste kıvrımlı tel tutamları (hair cards); gerçek 3D sarılı örgü (sırta girmeyecek, enseye bağlı); kalınlıklı 3D küpe, sol memede; kulak şekli düzeltilecek.
+  - Kullanıcıdan beklenen: yeni yüz dokusu + normal harita; 8 ayrı tel tutamlı hair card atlası + normal harita (beyaz zemin).
 
 ## Beklenenler
 - Normal harita için doku fotoğrafları (tam karşıdan, gölgesiz, düz ışıkta): keçe, deri, kumaş, ahşap, toprak -> 2.3.6, 2.3.7
