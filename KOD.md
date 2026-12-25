@@ -27,4 +27,4 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 | js/kisi/yuz.js | Kahramanın saçı, kaşı, bıyığı, sakalı, örgüsü, sallanan küpesi | three, model/er_yuz.json |
 | js/kisi/gercek.js | Kahramana gerçek insan modeli, hareketler, kılıç kolu | three, GLTFLoader, js/kisi/yuz.js, js/kisi/bicim.js, model/ |
 | js/kisi/bicim.js | Yüz biçimi (köşe ve normal; UV aynı), gerilme ölçümü | three |
-| js/yuz_paneli.js | "Yüz" düğmesi, kaydırıcılar, yüz kamerası | three, js/kisi/bicim.js |
+| js/yuz_paneli.js | "Yüz" düğmesi, kaydırıcılar, parmakla dönen yüz kamerası | three, js/kisi/bicim.js |
