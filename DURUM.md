@@ -58,10 +58,10 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 2.3.4.1 (onay bekliyor)
+- SIRADAKİ GÖREV: 2.3.4.2 (soru bekliyor)
 - Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, js/gunluk.js, js/kisi/gercek.js, veri/sozler.json (bkz. KOD.md)
 - Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). js/kisi/kilic.js kullanılmıyor (js/kilic.js'nin kopyası), silinebilir. Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
-- Son not: 2.3.3 onaylandı. 2.3.4.1 yazıldı (js/kisi/gercek.js): yalnız kahraman gerçek modelde; bilgisayar tarayıcısında denendi, telefonda denenmedi (FPS, ayak kayması, kılıç). Gerçekçilikte yöntem normal harita; görselleri kullanıcı verecek.
+- Son not: 2.3.4.1 telefonda denendi, çalıştı, onaylandı. 2.3.4.2 için kullanıcı 18 referans görsel verdi: yeni yüz dokusu (ten, elmacık, sol yanakta iyileşme izi - KAHRAMAN.md'deki yara iziyle uyumlu), sakal, bıyık, kaşlar, kulaklar (her biri ayrı, çoğunda hem renk hem normal harita var) ve sol kulağa takılacak bronz Göktürk küpesi (kalkan/kılıç biçimli, 4 açı). Görseller mevcut doku atlasının (1024x1024) boyutunda DEĞİL; doğrudan er_head_color.jpg/er_head_normal.jpg yerine konamaz, atlasa işlenmesi gerekir. Kullanıcıya 3 soru soruldu (teknik: kart mı doku mu, saç bu işe dahil mi, küpe sabit mi sallanan mı); cevap geldiğinde koda geçilecek.
 
 ## Beklenenler
 - Normal harita için doku fotoğrafları (tam karşıdan, gölgesiz, düz ışıkta): keçe, deri, kumaş, ahşap, toprak -> 2.3.6, 2.3.7
@@ -103,8 +103,8 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - [x] 2.3.2 Konuşmalar
 - [x] 2.3.3 Günlük hayat (bir gün 24 dk)
 - [ ] 2.3.4 Daha iyi insan modeli ve yürüyüş
-  - [~] 2.3.4.1 Kahraman gerçek modelde: durma, yürüme, koşma, kılıç (onay bekliyor)
-  - [ ] 2.3.4.2 Yüz ve giysi Göktürk dönemine uyarlanır (referans görsel bekliyor)
+  - [x] 2.3.4.1 Kahraman gerçek modelde: durma, yürüme, koşma, kılıç
+  - [~] 2.3.4.2 Yüz ve giysi Göktürk dönemine uyarlanır (görseller geldi, 3 soru soruldu, cevap bekleniyor)
   - [ ] 2.3.4.3 Erkek kişiler ve haydut
   - [ ] 2.3.4.4 Kadınlar ve çocuk (yeni model gerekir)
   - Not: insan-deneme.html beğenildi (Rocketbox, model/). Yüz Göktürk dönemine uyarlanacak (elmacık, göz, ten, saç, bıyık); giysi düzeltilecek. Kullanıcı referans görsel verecek.
