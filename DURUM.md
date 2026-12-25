@@ -58,12 +58,14 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 2.3.3 (onay bekliyor)
-- Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, veri/sozler.json (bkz. KOD.md)
-- Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
-- Son not: 2.3.2 onaylandı. 2.3.3 yazıldı: js/gunluk.js (saat, gök, ışık, hızlandırma düğmesi), kişilerin günlük düzeni js/kisi/npc.js içinde; telefonda denenmedi. insan-deneme.html beğenildi; gerçekçi modeller ve dokular 2.3.4–2.3.7 görevlerinde (KURALLAR).
+- SIRADAKİ GÖREV: 2.3.4.1 (onay bekliyor)
+- Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, js/gunluk.js, js/kisi/gercek.js, veri/sozler.json (bkz. KOD.md)
+- Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). js/kisi/kilic.js kullanılmıyor (js/kilic.js'nin kopyası), silinebilir. Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
+- Son not: 2.3.3 onaylandı. 2.3.4.1 yazıldı (js/kisi/gercek.js): yalnız kahraman gerçek modelde; bilgisayar tarayıcısında denendi, telefonda denenmedi (FPS, ayak kayması, kılıç). Gerçekçilikte yöntem normal harita; görselleri kullanıcı verecek.
 
 ## Beklenenler
+- Normal harita için doku fotoğrafları (tam karşıdan, gölgesiz, düz ışıkta): keçe, deri, kumaş, ahşap, toprak -> 2.3.6, 2.3.7
+- Kahraman için yüz ve giysi referans görselleri -> 2.3.4.2
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
 
 ## Aşama 1: Prototip
@@ -99,8 +101,12 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 2.3 Kişiler
 - [x] 2.3.1 Kişiler obada yerlerinde
 - [x] 2.3.2 Konuşmalar
-- [~] 2.3.3 Günlük hayat (bir gün 24 dk) (onay bekliyor)
+- [x] 2.3.3 Günlük hayat (bir gün 24 dk)
 - [ ] 2.3.4 Daha iyi insan modeli ve yürüyüş
+  - [~] 2.3.4.1 Kahraman gerçek modelde: durma, yürüme, koşma, kılıç (onay bekliyor)
+  - [ ] 2.3.4.2 Yüz ve giysi Göktürk dönemine uyarlanır (referans görsel bekliyor)
+  - [ ] 2.3.4.3 Erkek kişiler ve haydut
+  - [ ] 2.3.4.4 Kadınlar ve çocuk (yeni model gerekir)
   - Not: insan-deneme.html beğenildi (Rocketbox, model/). Yüz Göktürk dönemine uyarlanacak (elmacık, göz, ten, saç, bıyık); giysi düzeltilecek. Kullanıcı referans görsel verecek.
 - [ ] 2.3.5 Gerçekçi ışık, güneş gölgesi, renk tonu
 - [ ] 2.3.6 Gerçek dokulu zemin, ağaç, ot, dere

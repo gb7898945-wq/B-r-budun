@@ -36,3 +36,6 @@ Sayılar hedeftir, telefonda FPS ile denenir.
 ## Y6. Takılmayı önleme
 - Ağır üretim karelere bölünür; kare içinde yeni nesne oluşturulmaz; model ve dokular önceden yüklenir.
 - Mümkünse ekran görüntüsüyle kontrol et, ama onay telefonda yapılır.
+
+## Normal harita (karar)
+Gerçekçiliğe geçerken yüzey kabartısı normal haritayla verilir. Fotoğrafları kullanıcı verir; renk ve normal harita bunlardan hazırlanır. Normal harita yalnız ışıkta kabartı hissi verir, şekli (dış hattı) değiştirmez.
