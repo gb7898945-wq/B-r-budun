@@ -40,6 +40,7 @@ Depodaki mevcut kodun üzerine devam edilir.
 | 2.3-2.4 | KISILER, HIKAYE; MEKANIK M5, M6 |
 | 2.5 | MEKANIK M9 |
 | 2.6 | HIKAYE, GORSEL G4 |
+| Karakter atölyesi (K1-K10) | KARAKTER |
 | Yazılım, araç, iş bölümü | TEKNIK |
 | Işık, gök, arazi, ağaç, renk | GORUNTU |
 | Kazma, odun, ateş, çadır, üretim | ETKILESIM |
@@ -58,7 +59,8 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 2.3.4.2 (varsayılan yüz + parmakla döndürme telefonda onay bekliyor)
+- SIRADAKİ GÖREV: KARAKTER.md K2 (kullanıcı yönü onaylayınca). 2.3.4.2 parmakla döndürme de telefonda onay bekliyor.
+- Karakter işi: 2.3.4.2 - 2.3.4.4 artık KARAKTER.md sırasıyla yürür.
 - Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, js/gunluk.js, js/kisi/gercek.js, js/kisi/yuz.js, js/kisi/bicim.js, js/yuz_paneli.js, veri/sozler.json (bkz. KOD.md)
 - Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). js/kisi/kilic.js kullanılmıyor (js/kilic.js'nin kopyası), silinebilir. Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
 - Son not (devir): 2.3.4.2 sürüyor. Kullanıcının seçtiği 6 sayı (40, 25, 45, 35, 60, 20) varsayılan yapıldı. Yüz panelinde Önden/Çapraz/Yandan düğmeleri kaldırıldı; üstte parmak sürüklenince kamera başın çevresinde döner (arkası dahil, yukarı/aşağı da). "Özgün yüz" hepsini 0 yapar. Bilgisayar ortamındaki tarayıcıda dokunma taklidiyle denendi, telefonda denenmedi.

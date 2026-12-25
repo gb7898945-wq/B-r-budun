@@ -1,5 +1,5 @@
 # KOD (hangi dosya ne yapar)
-İlgili: KURALLAR.md, YONTEM.md
+İlgili: KURALLAR.md, YONTEM.md, KARAKTER.md
 Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
 Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 

@@ -1,5 +1,5 @@
 # KURALLAR
-İlgili: YONTEM.md, KOD.md
+İlgili: YONTEM.md, KOD.md, KARAKTER.md
 Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
 
 ## Çalışma

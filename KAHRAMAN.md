@@ -1,5 +1,5 @@
 # KAHRAMAN
-İlgili: MEKANIK.md M1-M4, GORSEL.md G6, HIKAYE.md, DOGA.md (yada taşı)
+İlgili: MEKANIK.md M1-M4, GORSEL.md G6, HIKAYE.md, DOGA.md (yada taşı), KARAKTER.md
 Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
 
 ## Oluşturma
