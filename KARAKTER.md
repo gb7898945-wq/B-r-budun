@@ -12,6 +12,10 @@ Yönetici: DURUM.md.
 7. Karakterin bütün özellikleri kaydedilir, yüklenir, oyunda kullanılır.
 Kural: küçük sıralı görevler, her biri denenir; çalışan sistemler, fonksiyon adları ve dosya bağlantıları korunur.
 
+8. Kas belirginliği hacimden ayrı ayarlanır: yüz, omuz, göğüs, karın, kaburga üstü, bel-kasık, sırt, pazı, ön kol, el, üst ve alt bacak.
+9. Göz kısıklığı: göz kapağından (yaş, güneş, coğrafya) gelir; çekik göz değildir.
+10. Kamera: parmakla döndürme ve istenen noktaya yakınlaşma, görünüm düğmesi yok.
+
 ## Mevcut altyapı (ölçüldü)
 - er.glb: Rocketbox erkek. Gövde 2602, kafa 1668, saç 427 köşe; toplam 7440 üçgen. Morph target: 0. İskelet: 80 eklem (çene, dudak, kaş, yanak, göz kapağı dahil). Dokular 1024.
 - Gövde ağı giyinik: altında çıplak vücut yok, giysi dokuya boyalı. Kaftan eteği ve kuşak kodla ekleniyor (gercek.js).

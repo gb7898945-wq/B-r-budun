@@ -30,3 +30,5 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 | js/yuz_paneli.js | "Yüz" düğmesi, kaydırıcılar, parmakla dönen yüz kamerası | three, js/kisi/bicim.js |
 
 - karakter-atolyesi.html, js/atolye/atolye.js, model/atolye/ : MakeHuman karakter atölyesi (K2, oyundan bağımsız)
+- js/atolye/kas.js : kas belirginliği (gölgelendiricide kabartma; hacim değişmez)
+- js/atolye/kamera.js : atölyede parmakla döndürme, yakınlaşma, çift dokunuş

@@ -24,3 +24,9 @@
 - Konum izleri (~80) yeni boya uymaz: leğen dışındakiler atılmalı, leğen boyla ölçeklenmeli.
 - Yüz kemikleri (çene, dudak, göz kapağı) game_engine iskeletinde yok; mimik ayrı iş.
 - Eklem yerleri her biçimde joint-* köşelerinden yeniden hesaplanmalı.
+
+## K2 geri bildirimi (telefonda denenmedi)
+- Eklendi: parmakla kamera, kas belirginliği (12 bölge), göz kısıklığı (mpfb2 eye-height ve eyefold hedefleri, CC0).
+- Kaslar elle yerleştirilmiş kabartmadır, anatomik tarama değildir; yakından şematik görünebilir. Gerçek fotoğraf gerçekliği için K6'da normal harita gerekir.
+- Bilgisayarda dokunma taklidiyle denendi; hız ölçümü telefon için geçerli değil.
+- K3'te kas yerleri temel ağ koordinatına bağlı olduğu için animasyonla birlikte hareket etmelidir (denenmedi).
