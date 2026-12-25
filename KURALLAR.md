@@ -11,7 +11,7 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 
 ## Oyun
 - Her şey (yapı, giysi, eşya, ses, dil) Göktürk dönemine uygun olur.
-- Görünüş gerçekçi olur, çizgi film gibi olmaz.
+- Görünüş her şeyde gerçekçi olur (insan, hayvan, yapı, zemin, ağaç, eşya): fotoğraf dokusu ve lisansı uygun hazır model; sınır telefonda FPS. "Modeller kodla" kararının yerine geçer.
 - Öncelik sırası: 1) takılma yok, 2) akıcı hareket, 3) görüntü kalitesi.
 
 ## Teknik

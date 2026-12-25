@@ -61,7 +61,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - SIRADAKİ GÖREV: 2.3.1 (onay bekliyor)
 - Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, veri/sozler.json (bkz. KOD.md)
 - Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
-- Son not: 2.2 onaylandı. 2.3.1 yazıldı: beş kişi obada (js/kisi/npc.js), her birine tek söz (veri/sozler.json). Telefonda denenmedi. "çalıştı" denince 2.3.1 tiklenir ve 2.3.2'ye geçilir (konuşmalar: KISILER, HIKAYE; MEKANIK M6). Karar: bir gün 24 dakika, modeller kodla. Yeni ayrıntılı kod karakteri (js/kisi/karakter.js) kahramana, obadakilere ve hayduta uygulandı; kahraman artık yürüyor/koşuyor. Telefonda denenmedi; "çalıştı" denince 2.3.1 tiklenir. Ek deneme: insan-deneme.html (model/ klasörü, Microsoft Rocketbox, MIT; model/KAYNAK.md). Oyuna bağlı değil; telefonda FPS bakılacak. "modeller kodla" kararı bu denemenin sonucuna göre gözden geçirilecek.
+- Son not: 2.2 onaylandı. 2.3.1 yazıldı: beş kişi obada (js/kisi/npc.js), her birine tek söz (veri/sozler.json). Telefonda denenmedi. "çalıştı" denince 2.3.1 tiklenir ve 2.3.2'ye geçilir (konuşmalar: KISILER, HIKAYE; MEKANIK M6). Karar: bir gün 24 dakika, modeller için hazır gerçekçi model ve doku (KURALLAR). Yeni ayrıntılı kod karakteri (js/kisi/karakter.js) kahramana, obadakilere ve hayduta uygulandı; kahraman artık yürüyor/koşuyor. Telefonda denenmedi; "çalıştı" denince 2.3.1 tiklenir. Ek deneme: insan-deneme.html (model/ klasörü, Microsoft Rocketbox, MIT; model/KAYNAK.md). Oyuna bağlı değil; telefonda FPS bakılacak. Kullanıcı beğendi; gerçekçilik her şey için isteniyor (2.3.4–2.3.7).
 
 ## Beklenenler
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
@@ -101,3 +101,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - [ ] 2.3.2 Konuşmalar
 - [ ] 2.3.3 Günlük hayat (bir gün 24 dk)
 - [ ] 2.3.4 Daha iyi insan modeli ve yürüyüş
+  - Not: insan-deneme.html beğenildi (Rocketbox, model/). Yüz Göktürk dönemine uyarlanacak (elmacık, göz, ten, saç, bıyık); giysi düzeltilecek. Kullanıcı referans görsel verecek.
+- [ ] 2.3.5 Gerçekçi ışık, güneş gölgesi, renk tonu
+- [ ] 2.3.6 Gerçek dokulu zemin, ağaç, ot, dere
+- [ ] 2.3.7 Gerçek dokulu çadır, keçe, ahşap, eşya
