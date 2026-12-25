@@ -6,9 +6,11 @@ export function dunyaKur(sahne) {
   sahne.background = new THREE.Color(gok);
   sahne.fog = new THREE.Fog(gok, 80, 320);
 
-  sahne.add(new THREE.HemisphereLight(0xcfe3f5, 0x6b5a3a, 1.6));
+  const ortam = new THREE.HemisphereLight(0xcfe3f5, 0x6b5a3a, 1.6);
+  sahne.add(ortam);
   const gunes = new THREE.DirectionalLight(0xfff0d0, 2);
   gunes.position.set(30, 40, 10);
   sahne.add(gunes);
+  return { gunes, ortam };
 
 }

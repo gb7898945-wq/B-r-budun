@@ -1,13 +1,14 @@
 // ana.js: sahneyi kurar ve her karede çizer.
 import * as THREE from "three";
 import { obaKur, obaCarpisma } from "./oba.js?v=1";
-import { dunyaKur } from "./dunya.js?v=2";
+import { dunyaKur } from "./dunya.js?v=3";
+import { gunlukKur } from "./gunluk.js?v=1";
 import { araziKur, yereOturt } from "./arazi.js?v=1";
 import { fpsKur } from "./fps.js?v=1";
 import { karakterKur, canlandir } from "./kisi/karakter.js?v=3";
 import { hareketKur } from "./hareket.js?v=4";
 import { cubukKur } from "./cubuk.js?v=2";
-import { npcKur } from "./kisi/npc.js?v=3";
+import { npcKur } from "./kisi/npc.js?v=4";
 import { konusmaKur } from "./konusma.js?v=5";
 import { odunKur } from "./odun.js?v=2";
 import { kilicKur } from "./kilic.js?v=4";
@@ -19,7 +20,7 @@ const cizici = new THREE.WebGLRenderer({ antialias: true });
 document.body.appendChild(cizici.domElement);
 
 const sahne = new THREE.Scene();
-dunyaKur(sahne);
+const gunluk = gunlukKur(sahne, dunyaKur(sahne));
 const araziGuncelle = araziKur(sahne);
 const obaGuncelle = obaKur(sahne);
 const kahraman = karakterKur();
@@ -57,7 +58,8 @@ cizici.setAnimationLoop(() => {
   const dt = Math.min(saat.getDelta(), 0.1); // sekme olursa büyük sıçramayı sınırlar
   // Konuşurken, dal alırken ve vururken kahraman yerinde durur.
   if (!konusma.acik() && !odun.mesgul() && !kilic.mesgul() && !can.yerde()) hareketGuncelle(kahraman, bakis.yatayAci(), dt);
-  konusma.yakinlik(npcGuncelle(kahraman, konusma.acik()));
+  gunluk.guncelle(dt);
+  konusma.yakinlik(npcGuncelle(kahraman, konusma.acik(), gunluk.saat(), gunluk.hizli(), dt));
   odun.guncelle(kahraman, konusma.gorevde(), dt);
   kilic.guncelle(!konusma.acik() && !odun.mesgul() && !can.yerde(), dt);
   haydut.guncelle(kahraman, !konusma.acik(), dt);
