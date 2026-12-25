@@ -8,7 +8,7 @@ export async function yuzIndir(YOL) {
     .flatMap((ad) => [ad + ".webp", ad + "_n.jpg"]);
   const [veri, ...dokular] = await Promise.all([
     fetch(YOL + "er_yuz.json?v=1").then((c) => c.json()),
-    ...adlar.map((ad) => yukleyici.loadAsync(YOL + ad + "?v=1"))]);
+    ...adlar.map((ad) => yukleyici.loadAsync(YOL + ad + "?v=2"))]);
   return { veri, doku: new Map(adlar.map((ad, i) => [ad, dokular[i]])) };
 }
 

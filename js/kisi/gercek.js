@@ -2,7 +2,7 @@
 // Model yüklenene ya da yüklenemezse kodla yapılan eski karakter görünmeye devam eder.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { yuzIndir, yuzKur } from "./yuz.js?v=3";
+import { yuzIndir, yuzKur } from "./yuz.js?v=4";
 
 const YOL = new URL("../../model/", import.meta.url).href;
 const YURUME_KLIP = 1.5; // m/sn, yürüme hareketinin doğal hızı (ayak kayarsa ayarlanır)
