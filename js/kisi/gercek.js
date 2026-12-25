@@ -2,7 +2,7 @@
 // Model yüklenene ya da yüklenemezse kodla yapılan eski karakter görünmeye devam eder.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { yuzKur } from "./yuz.js?v=2";
+import { yuzIndir, yuzKur } from "./yuz.js?v=3";
 
 const YOL = new URL("../../model/", import.meta.url).href;
 const YURUME_KLIP = 1.5; // m/sn, yürüme hareketinin doğal hızı (ayak kayarsa ayarlanır)
@@ -96,10 +96,13 @@ export function gercekKur(kisi) {
   }
 
   async function yukle() {
+    // Yüz, gövde dokuları ve model dosyaları birlikte iner.
+    const yuzDosyalari = yuzIndir(YOL).catch((hata) => (console.error("Yüz dosyaları inmedi:", hata), null));
+    const malzemeSozu = malzemeler();
     const yukleyici = new GLTFLoader();
     const [govde, ...klipler] = await Promise.all(
       ["er", "dur", "yuru", "kos"].map((ad) => yukleyici.loadAsync(YOL + ad + ".glb")));
-    const m = govde.scene, malzeme = await malzemeler(), tutucu = new THREE.Group();
+    const m = govde.scene, malzeme = await malzemeSozu, tutucu = new THREE.Group();
     let bas = null, eskiSac = null;
     m.traverse((p) => {
       if (!p.isMesh) return;
@@ -133,7 +136,7 @@ export function gercekKur(kisi) {
     // Yeni yüz parçaları; yüklenemezse gövde eski saçla görünür.
     try {
       tutucu.updateMatrixWorld(true);
-      yuz = await yuzKur(kisi, bas, m.scale.x, YOL);
+      yuz = await yuzKur(kisi, bas, m.scale.x, await yuzDosyalari);
       eskiSac.visible = false;
     } catch (hata) {
       console.error("Yüz parçaları yüklenemedi:", hata);
@@ -143,9 +146,10 @@ export function gercekKur(kisi) {
     kisi.add(kisi.userData.sagDirsek); // kılıç artık gerçek eli izler
     model = m;
   }
-  yukle().catch((hata) => (goster(true), console.error("Gerçek model yüklenemedi:", hata)));
+  const hazir = yukle().catch((hata) => (goster(true), console.error("Gerçek model yüklenemedi:", hata)));
 
   return {
+    hazir, // model ve yüz yüklenince (ya da yüklenemeyince) tamamlanır
     // canlandir()'dan SONRA çağrılır.
     guncelle(hiz, dt, kolSerbest) {
       if (!model) return;

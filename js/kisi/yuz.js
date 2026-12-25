@@ -1,18 +1,28 @@
 // yuz.js: kahramanın saçı, kaşı, bıyığı, sakalı, örgüsü ve sallanan küpesi (gercek.js çağırır).
 import * as THREE from "three";
 
-// kisi: oyun grubu, bas: modelin kafa ağı, olcek: model ölçeği.
-export async function yuzKur(kisi, bas, olcek, YOL) {
-  const veri = await (await fetch(YOL + "er_yuz.json?v=1")).json();
+// Bütün yüz dosyalarını aynı anda indirir (model beklenmeden başlar).
+export async function yuzIndir(YOL) {
   const yukleyici = new THREE.TextureLoader();
-  const resim = async (ad, renkli, flip) => {
-    const t = await yukleyici.loadAsync(YOL + ad + "?v=1");
+  const adlar = ["er_sac_yeni", "er_kas", "er_biyik", "er_sakal", "er_orgu", "er_kupe_on", "er_kupe_arka"]
+    .flatMap((ad) => [ad + ".webp", ad + "_n.jpg"]);
+  const [veri, ...dokular] = await Promise.all([
+    fetch(YOL + "er_yuz.json?v=1").then((c) => c.json()),
+    ...adlar.map((ad) => yukleyici.loadAsync(YOL + ad + "?v=1"))]);
+  return { veri, doku: new Map(adlar.map((ad, i) => [ad, dokular[i]])) };
+}
+
+// kisi: oyun grubu, bas: modelin kafa ağı, olcek: model ölçeği, inen: yuzIndir() sonucu.
+export async function yuzKur(kisi, bas, olcek, inen) {
+  const { veri, doku } = inen;
+  const resim = (ad, renkli, flip) => {
+    const t = doku.get(ad);
     t.flipY = flip;
     if (renkli) t.colorSpace = THREE.SRGBColorSpace;
     return t;
   };
-  const malzeme = async (renk, normal, flip, ek) => new THREE.MeshStandardMaterial({
-    map: await resim(renk, true, flip), normalMap: await resim(normal, false, flip),
+  const malzeme = (renk, normal, flip, ek) => new THREE.MeshStandardMaterial({
+    map: resim(renk, true, flip), normalMap: resim(normal, false, flip),
     roughness: 0.8, side: THREE.DoubleSide, alphaTest: 0.35, ...ek });
 
   // Yüze yapışık parçalar: tamamı kafa kemiğine bağlanır.
@@ -29,7 +39,7 @@ export async function yuzKur(kisi, bas, olcek, YOL) {
     geo.setAttribute("skinWeight", new THREE.BufferAttribute(agirlik, 4));
     geo.setIndex(d.i);
     geo.computeVertexNormals();
-    const ag = new THREE.SkinnedMesh(geo, await malzeme(renk + ".webp", renk + "_n.jpg", false, ek));
+    const ag = new THREE.SkinnedMesh(geo, malzeme(renk + ".webp", renk + "_n.jpg", false, ek));
     ag.position.copy(bas.position);
     ag.quaternion.copy(bas.quaternion);
     ag.scale.copy(bas.scale);
@@ -50,7 +60,7 @@ export async function yuzKur(kisi, bas, olcek, YOL) {
   }
 
   // Örgü: çapraz iki şerit, sırtın gerisinden iner.
-  const orguMalzeme = await malzeme("er_orgu.webp", "er_orgu_n.jpg", true);
+  const orguMalzeme = malzeme("er_orgu.webp", "er_orgu_n.jpg", true);
   const orgu = sallanan(veri.ense, -0.22, 0.02, 0.15);
   const L = 0.4 * olcek;
   for (const [genislik, donus] of [[L * 0.19, 0], [L * 0.11, Math.PI / 2]]) {
@@ -69,7 +79,7 @@ export async function yuzKur(kisi, bas, olcek, YOL) {
   const boy = 0.055 * olcek;
   for (const [ad, don, kay] of [["on", -Math.PI / 2 - 0.5, -0.001], ["arka", Math.PI / 2 - 0.5, 0.001]]) {
     const geo = new THREE.PlaneGeometry(boy * 150 / 390, boy).translate(0, -boy * 0.46, 0).rotateY(don);
-    const m = new THREE.Mesh(geo, await malzeme(`er_kupe_${ad}.webp`, `er_kupe_${ad}_n.jpg`, true,
+    const m = new THREE.Mesh(geo, malzeme(`er_kupe_${ad}.webp`, `er_kupe_${ad}_n.jpg`, true,
       { side: THREE.FrontSide, metalness: 0.35, roughness: 0.45 }));
     m.position.x = kay - 0.004;
     kupe.add(m);
