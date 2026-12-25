@@ -58,10 +58,10 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: 2.3.1 (onay bekliyor)
+- SIRADAKİ GÖREV: 2.3.2 (onay bekliyor)
 - Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, veri/sozler.json (bkz. KOD.md)
 - Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
-- Son not: 2.2 onaylandı. 2.3.1 yazıldı: beş kişi obada (js/kisi/npc.js), her birine tek söz (veri/sozler.json). Telefonda denenmedi. "çalıştı" denince 2.3.1 tiklenir ve 2.3.2'ye geçilir (konuşmalar: KISILER, HIKAYE; MEKANIK M6). Karar: bir gün 24 dakika, modeller için hazır gerçekçi model ve doku (KURALLAR). Yeni ayrıntılı kod karakteri (js/kisi/karakter.js) kahramana, obadakilere ve hayduta uygulandı; kahraman artık yürüyor/koşuyor. Telefonda denenmedi; "çalıştı" denince 2.3.1 tiklenir. Ek deneme: insan-deneme.html (model/ klasörü, Microsoft Rocketbox, MIT; model/KAYNAK.md). Oyuna bağlı değil; telefonda FPS bakılacak. Kullanıcı beğendi; gerçekçilik her şey için isteniyor (2.3.4–2.3.7).
+- Son not: 2.3.1 onaylandı. 2.3.2 yazıldı: beş kişiye seçmeli konuşma (veri/sozler.json); telefonda denenmedi, "çalıştı" denince tiklenir. insan-deneme.html beğenildi; gerçekçi modeller ve dokular 2.3.4–2.3.7 görevlerinde (KURALLAR). Bir gün 24 dakika.
 
 ## Beklenenler
 - Gökbey Uluç'un harf tablosu (fotoğraf ya da ekran görüntüsü) -> GORSEL G9
@@ -97,8 +97,8 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - [x] 2.2 Oba: çadırlar, otağ, ağıl, ateş
 
 2.3 Kişiler
-- [~] 2.3.1 Kişiler obada yerlerinde (onay bekliyor)
-- [ ] 2.3.2 Konuşmalar
+- [x] 2.3.1 Kişiler obada yerlerinde
+- [~] 2.3.2 Konuşmalar (onay bekliyor)
 - [ ] 2.3.3 Günlük hayat (bir gün 24 dk)
 - [ ] 2.3.4 Daha iyi insan modeli ve yürüyüş
   - Not: insan-deneme.html beğenildi (Rocketbox, model/). Yüz Göktürk dönemine uyarlanacak (elmacık, göz, ten, saç, bıyık); giysi düzeltilecek. Kullanıcı referans görsel verecek.
