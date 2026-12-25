@@ -13,7 +13,7 @@ export function konusmaKur(odun) {
   kutu.hidden = true;
 
   let sozler = null;
-  fetch("./veri/sozler.json?v=3")
+  fetch("./veri/sozler.json?v=4")
     .then((c) => { if (!c.ok) throw new Error(c.status); return c.json(); })
     .then((v) => { sozler = v; })
     .catch(() => { sozler = {}; });
