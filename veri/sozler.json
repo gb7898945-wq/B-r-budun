@@ -103,7 +103,39 @@
     "ad": "Kam Ana",
     "dugumler": {
       "ilk": {
-        "metin": "Üşümüşsün, yavrum. Ateşin yanından çok uzaklaşma."
+        "metin": "Gel yavrum, ateşe yaklaş. Tipiden çıkanın üşümesi içinden geçmez. Uyuyabildin mi?",
+        "secenekler": [
+          {
+            "metin": "Uyudum. Ama hiçbir şey hatırlamıyorum, ana.",
+            "guven": 2,
+            "durum": "sonra",
+            "git": "c0"
+          },
+          {
+            "metin": "Uykumdan sana ne?",
+            "guven": -3,
+            "durum": "sonra",
+            "git": "c1"
+          },
+          {
+            "metin": "Sen uyuyabildin mi? Gözlerin yorgun.",
+            "guven": 0,
+            "durum": "sonra",
+            "git": "c2"
+          }
+        ]
+      },
+      "c0": {
+        "metin": "Unutmak da bazen Tengri'nin merhametidir. Zamanı gelen hatıra kapıyı kendi çalar."
+      },
+      "c1": {
+        "metin": "Dikenin var. Yaralı kurt da hırlar. Yine de ateşim sana açık."
+      },
+      "c2": {
+        "metin": "Gören göz az uyur... Boş ver, yaşlı kadın düşü işte. Sen ateşini besle."
+      },
+      "sonra": {
+        "metin": "Ateşin yanından çok uzaklaşma, yavrum. Hava bu yıl tuhaf."
       }
     }
   },
@@ -111,7 +143,39 @@
     "ad": "Buğra Alp",
     "dugumler": {
       "ilk": {
-        "metin": "Seni bir yerden gözüm ısırıyor, Adsız. Gözüm üstünde."
+        "metin": "Dur bakalım, Adsız. Kılıç tutuşun çoban tutuşu değil. Nerede öğrendin?",
+        "secenekler": [
+          {
+            "metin": "Bilmiyorum. Bilsem söylerdim.",
+            "guven": 2,
+            "durum": "sonra",
+            "git": "c0"
+          },
+          {
+            "metin": "Seni ilgilendirmez.",
+            "guven": -3,
+            "durum": "sonra",
+            "git": "c1"
+          },
+          {
+            "metin": "Belki senden daha iyi bir ustadan.",
+            "guven": -3,
+            "durum": "sonra",
+            "git": "c2"
+          }
+        ]
+      },
+      "c0": {
+        "metin": "Belki doğru, belki değil. Doğruysa korkacak bir şeyin yok."
+      },
+      "c1": {
+        "metin": "Bu obaya giren her kılıç beni ilgilendirir. Gözüm üstünde."
+      },
+      "c2": {
+        "metin": "Dilin keskin. Bakalım bileğin de öyle mi. Bunu unutmam."
+      },
+      "sonra": {
+        "metin": "Gece obadan uzaklaşırsan haberim olur, Adsız."
       }
     }
   },
@@ -119,7 +183,39 @@
     "ad": "Temir Usta",
     "dugumler": {
       "ilk": {
-        "metin": "Demir sıcakken söz dinlemez. Sonra gel."
+        "metin": "Demir sıcakken söz dinlemez... Neyse, soğudu. Ocağa demir ve kömür gerek. Elin iş tutar mı?",
+        "secenekler": [
+          {
+            "metin": "Tutar. Bulursam getiririm.",
+            "guven": 2,
+            "durum": "sonra",
+            "git": "c0"
+          },
+          {
+            "metin": "Ben hamal değilim.",
+            "guven": -3,
+            "durum": "sonra",
+            "git": "c1"
+          },
+          {
+            "metin": "Karşılığında ne verirsin?",
+            "guven": 0,
+            "durum": "sonra",
+            "git": "c2"
+          }
+        ]
+      },
+      "c0": {
+        "metin": "Söz verme, getir. Demir olmadan ok ucu, kömür olmadan ateş olmaz."
+      },
+      "c1": {
+        "metin": "O zaman kılıcın kırılınca taşla dövüşürsün."
+      },
+      "c2": {
+        "metin": "Önce demiri göreyim. Sonra bileyi taşı da konuşur."
+      },
+      "sonra": {
+        "metin": "Demir, kömür. İkisi olmadan bu ocak yalnız duman tüter."
       }
     }
   },
@@ -127,7 +223,39 @@
     "ad": "Selen",
     "dugumler": {
       "ilk": {
-        "metin": "Av azaldı. Yayım hazır ama geyik ortada yok."
+        "metin": "Sessiz yürü. Üç gündür geyik izi arıyorum, obada et azaldı. Sen iz bilir misin?",
+        "secenekler": [
+          {
+            "metin": "Bilmiyorum ama öğrenmek isterim.",
+            "guven": 2,
+            "durum": "sonra",
+            "git": "c0"
+          },
+          {
+            "metin": "Geyik bulamıyorsan okun kördür.",
+            "guven": -3,
+            "durum": "sonra",
+            "git": "c1"
+          },
+          {
+            "metin": "Rüzgâr altından gitmek gerekir, değil mi?",
+            "guven": 0,
+            "durum": "sonra",
+            "git": "c2"
+          }
+        ]
+      },
+      "c0": {
+        "metin": "Bilmediğini söyleyen öğrenir. Bir gün ava benimle gelirsin."
+      },
+      "c1": {
+        "metin": "Okumu sınamak istemezsin."
+      },
+      "c2": {
+        "metin": "Bunu hatırlıyorsun demek. İlginç, Adsız."
+      },
+      "sonra": {
+        "metin": "Rüzgâr dönmeden bir iz bulmam gerek."
       }
     }
   },
@@ -135,7 +263,39 @@
     "ad": "Tonga",
     "dugumler": {
       "ilk": {
-        "metin": "Tayım kayboldu... Sen gördün mü?"
+        "metin": "Tayım kayboldu... Alnında ak bir leke var. Sen gördün mü?",
+        "secenekler": [
+          {
+            "metin": "Görmedim ama gözüm açık olacak.",
+            "guven": 2,
+            "durum": "sonra",
+            "git": "c0"
+          },
+          {
+            "metin": "Kurtlar yemiştir.",
+            "guven": -3,
+            "durum": "sonra",
+            "git": "c1"
+          },
+          {
+            "metin": "En son nerede gördün?",
+            "guven": 0,
+            "durum": "sonra",
+            "git": "c2"
+          }
+        ]
+      },
+      "c0": {
+        "metin": "Söz mü? Ak lekeli. Unutma!"
+      },
+      "c1": {
+        "metin": "Yemedi! Yememiştir..."
+      },
+      "c2": {
+        "metin": "Dere tarafında su içiyordu. Sonra tipi çıktı."
+      },
+      "sonra": {
+        "metin": "Dereye tek başıma gitmem yasak. Tayım üşümüştür."
       }
     }
   }
