@@ -1,6 +1,6 @@
 // cubuk.js: sol parmak hareket çubuğu. Ekranın sol yarısına dokunulan yerde açılır.
 // Sonucu girdi.js'deki "cubuk" değerine yazar (x: sağ +, y: geri +; -1..1).
-import { cubuk } from "./girdi.js?v=2";
+import { cubuk, cubukAlani } from "./girdi.js?v=3";
 
 let yaricap = 60; // piksel, ekrana göre ayarlanır
 
@@ -46,7 +46,7 @@ export function cubukKur(tuval) {
   }
 
   tuval.addEventListener("pointerdown", (e) => {
-    if (parmak !== null || e.pointerType === "mouse" || e.clientX >= window.innerWidth / 2) return;
+    if (parmak !== null || e.pointerType === "mouse" || !cubukAlani(e.clientX, e.clientY)) return;
     parmak = e.pointerId;
     merkezX = e.clientX;
     merkezY = e.clientY;

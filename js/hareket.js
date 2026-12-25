@@ -2,7 +2,7 @@
 // Sayılar MEKANIK.md M1'den: yürüme 1,6 m/sn, koşma 5 m/sn, yumuşak hızlanma.
 // Girdiyi girdi.js'den okur (klavye ya da hareket çubuğu).
 import * as THREE from "three";
-import { tus, cubuk } from "./girdi.js?v=2";
+import { tus, cubuk } from "./girdi.js?v=3";
 
 const YURUME = 1.6;
 const KOSMA = 5;
