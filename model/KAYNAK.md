@@ -2,6 +2,7 @@
 | Dosyalar | Kaynak | Lisans |
 |---|---|---|
 | er*.glb/jpg/png, dur.glb, yuru.glb, kos.glb | github.com/microsoft/Microsoft-Rocketbox (Male_Adult_01 ve animasyonlar); GLB'ye çevrildi, dokular küçültüldü, giysi boyandı | MIT |
+| er_head_*.jpg içindeki yeni ten, saç, kulak; er_sac_yeni*, er_kas*, er_biyik*, er_sakal*, er_orgu*, er_kupe* | Kullanıcının verdiği görseller | kaynak/lisans belirtilmedi |
 
 MIT License, Copyright (c) 2020 Microsoft
 Permission is hereby granted, free of charge, to any person obtaining a copy
