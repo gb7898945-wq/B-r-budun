@@ -1,6 +1,7 @@
 // npc.js: obadaki kişiler. Yer, görünüş, yakınlık, yüzünü dönme ve içinden geçmeyi önleme.
 import * as THREE from "three";
-import { karakterKur } from "./karakter.js?v=3";
+import { karakterKur, canlandir } from "./karakter.js?v=3";
+import { obaCarpisma } from "../oba.js?v=1";
 
 const KONUSMA_UZAKLIGI = 2.5; // m
 const GOVDE = 0.6;            // iki kişi arasındaki en az uzaklık, m
@@ -17,6 +18,24 @@ const KISILER = [
 ];
 // Çocukta bıyık olmaz: kadın seçeneği uzun etek getirdiği için ayrı bayrak.
 KISILER[5][6] = { cocuk: true };
+
+// Günlük düzen: [saat, x, z, baktığı x, baktığı z]. Son alan "ev" ise kapıya varınca çadıra girer.
+const DUZEN = {
+  ay_katun: [[6, 1.5, -5, 0, 0], [11, 7, -11, 0, -16], [15, 1.5, -5, 0, 0], [21, 4.6, -16, 0, -16, "ev"]],
+  kam_ana:  [[5, 2, -32, 0, -16], [11, 3, -7, 0, 0], [16, 2, -32, 0, -16], [22, 2.9, -36, 0, -36, "ev"]],
+  temir:    [[7, 28, 1.2, 29, 0], [12, 19, 3, 0, 0], [14, 28, 1.2, 29, 0], [20, 27, 9, 24, 9, "ev"]],
+  selen:    [[5, -14, 26, 0, 10], [10, -28, 29, -40, 40], [16, -5, 30, 0, 30], [22, -15, 18, -18, 18, "ev"]],
+  tonga:    [[8, -27, 0, 0, 0], [11, -12, 6, 0, 0], [14, -28, 23, -40, 30], [17, -27, 0, -34, 0], [20, -21, 9, -24, 9, "ev"]],
+  bugra_alp: [[6, 4, 27, 0, 45], [13, 10, 0, 0, 0], [16, 4, 27, 0, 45]],
+};
+const NOBET = [[12, 44], [-12, 44], [-30, 26], [-10, 8], [12, 8]]; // Buğra'nın gece turu (21.00 - 06.00)
+
+// Şu saatte geçerli olan satır; günün ilk satırından önce dünkü son satır sürer.
+function satir(liste, saat) {
+  let s = liste[liste.length - 1];
+  for (const x of liste) if (x[0] <= saat) s = x;
+  return s;
+}
 
 function ek(kisi, geo, renk, x, y, z) {
   const p = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: renk, roughness: 0.95 }));
@@ -49,28 +68,62 @@ export function npcKur(sahne) {
     const durus = Math.atan2(x - bx, z - bz);
     govde.rotation.y = durus;
     sahne.add(govde);
-    return { kimlik, govde, durus };
+    return { kimlik, govde, durus, icerde: false, tur: 0 };
   });
 
+  let ilkKare = true;
+
+  // Hedefe doğru bir adım; yürünen hızı döndürür.
+  function yuru(k, hx, hz, hiz, dt) {
+    const p = k.govde.position;
+    const dx = hx - p.x, dz = hz - p.z, d = Math.hypot(dx, dz);
+    if (d < 0.25 || dt === 0) return 0;
+    const adim = Math.min(d, hiz * dt), ox = p.x, oz = p.z;
+    p.x += (dx / d) * adim;
+    p.z += (dz / d) * adim;
+    obaCarpisma(p);
+    if (Math.hypot(p.x - ox, p.z - oz) < adim * 0.6) { // engele dayandı: yanından dolan
+      p.x += (-dz / d) * adim;
+      p.z += (dx / d) * adim;
+      obaCarpisma(p);
+    }
+    k.govde.rotation.y = Math.atan2(ox - p.x, oz - p.z);
+    return 1.3; // bacak hareketi yürüme temposunda
+  }
+
   // Her karede çağrılır; yakındaki en yakın kişinin kimliğini döndürür.
-  return function guncelle(kahraman, konusuyor) {
+  return function guncelle(kahraman, konusan, saat, hizli, dt) {
     let yakin = null, enAz = KONUSMA_UZAKLIGI;
     for (const k of liste) {
       const p = k.govde.position;
+      const nobet = k.kimlik === "bugra_alp" && (saat >= 21 || saat < 6);
+      let [, hx, hz, bx, bz, ev] = satir(DUZEN[k.kimlik], saat);
+      if (nobet) [hx, hz] = NOBET[k.tur];
+      if (ilkKare) p.set(hx, 0, hz);
+      if (!ev) k.icerde = false; // sabah çadırdan çıkar
+
+      const dur = konusan && k === k.sonYakin;
+      let hiz = 0;
+      if (!dur && !k.icerde) hiz = yuru(k, hx, hz, hizli ? 10 : 1.3, dt);
+      const vardi = Math.hypot(hx - p.x, hz - p.z) < 0.6;
+      if (vardi && ev) k.icerde = true;
+      if (vardi && nobet) k.tur = (k.tur + 1) % NOBET.length;
+
       const dx = kahraman.position.x - p.x, dz = kahraman.position.z - p.z;
       const uzaklik = Math.hypot(dx, dz);
-      k.govde.visible = uzaklik < GORUNME;
+      if (dur) k.govde.rotation.y = Math.atan2(-dx, -dz);
+      else if (!hiz && !nobet) k.govde.rotation.y = Math.atan2(p.x - bx, p.z - bz);
+      k.govde.visible = !k.icerde && uzaklik < GORUNME;
+      if (k.govde.visible) canlandir(k.govde, hiz, dt);
+      if (k.icerde) continue;
       if (uzaklik < GOVDE && uzaklik > 0.001) {
         kahraman.position.x = p.x + (dx / uzaklik) * GOVDE;
         kahraman.position.z = p.z + (dz / uzaklik) * GOVDE;
       }
       if (uzaklik < enAz) { enAz = uzaklik; yakin = k; }
     }
-    for (const k of liste) {
-      k.govde.rotation.y = konusuyor && k === yakin
-        ? Math.atan2(k.govde.position.x - kahraman.position.x, k.govde.position.z - kahraman.position.z)
-        : k.durus;
-    }
+    ilkKare = false;
+    if (!konusan) for (const k of liste) k.sonYakin = yakin;
     return yakin ? yakin.kimlik : null;
   };
 }
