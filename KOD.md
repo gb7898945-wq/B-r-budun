@@ -32,4 +32,5 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 - karakter-atolyesi.html, js/atolye/atolye.js, model/atolye/ : MakeHuman karakter atölyesi (K2, oyundan bağımsız)
 - js/atolye/kas.js : kas belirginliği (yükseklik haritası sürgü değişince GPU'da bir kez çizilir)
 - js/atolye/kas_verisi.js : kas gruplarının yerleri (başlangıç-bitiş noktaları, kalınlık, yükseklik)
+- js/atolye/giysi.js : atölyedeki iç giysinin piksel başına boyanması
 - js/atolye/kamera.js : atölyede parmakla döndürme, yakınlaşma, çift dokunuş
