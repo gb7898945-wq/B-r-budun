@@ -1,5 +1,6 @@
 import * as THREE from "three";
-import { KASLAR, kasKur } from "./kas.js?v=3";
+import { KASLAR, kasKur } from "./kas.js?v=5";
+import { giysiEkle } from "./giysi.js?v=5";
 import { kameraKur } from "./kamera.js?v=2";
 const yol = "model/atolye/", $ = (s) => document.querySelector(s);
 let H, tampon;
@@ -38,6 +39,9 @@ function ag(n, uv, indeks, mat) {
 }
 const govde = ag(vi.length, al(Float32Array, H.uv), ix, kas.malzeme);
 govde.geometry.setAttribute("color", new THREE.BufferAttribute(new Float32Array(vi.length * 3), 3));
+govde.geometry.setAttribute("temelKonum", new THREE.BufferAttribute(new Float32Array(vi.length * 3), 3));
+vi.forEach((k, i) => govde.geometry.attributes.temelKonum.array.set(temel.subarray(k * 3, k * 3 + 3), i * 3));
+const giy = giysiEkle(kas.malzeme, H.y);
 const doku = new THREE.TextureLoader().load(yol + "goz.png"); doku.colorSpace = THREE.SRGBColorSpace;
 const gozler = ag(gvi.length, al(Float32Array, H.guv), al(Uint16Array, H.gix),
   new THREE.MeshStandardMaterial({ map: doku, roughness: 0.25, transparent: true, alphaTest: 0.5 }));
@@ -98,20 +102,26 @@ function guncelle() {
   $("#boy").textContent = `Boy: ${Math.round((ust - alt) * 10)} cm`;
 }
 
-// Ten ve iç giysi köşe rengi (CC0 cilt dokusu henüz yok)
+// Ten köşe rengi (CC0 cilt dokusu henüz yok); iç giysi giysi.js'te
 function boya() {
-  const ten = new THREE.Color(oku("ten", "#b98a6b")), dud = ten.clone().lerp(new THREE.Color("#8c3f3c"), 0.6);
-  const kumas = new THREE.Color("#4b4a45"), r = new THREE.Color(), { kalca, diz, boyun } = H.y;
+  const ten = new THREE.Color(oku("ten", "#b98a6b")), dud = ten.clone().lerp(new THREE.Color("#8c3f3c"), 0.6), r = new THREE.Color();
   for (let i = 0; i < vi.length; i++) {
-    const x = Math.abs(temel[vi[i] * 3]), y = temel[vi[i] * 3 + 1];
-    const sort = x < 2.2 && y > kalca - (kalca - diz) * 0.3 && y < kalca + (cins === "e" ? 0.45 : 0.9);
-    const ust = cins === "k" && x < 1.7 && y > boyun - 2.9 && y < boyun - 1.4;
-    r.copy(sort || ust ? kumas : ten); if (!sort && !ust) r.lerp(dud, dudak[i] / 255);
+    r.copy(ten).lerp(dud, dudak[i] / 255);
     govde.geometry.attributes.color.setXYZ(i, r.r, r.g, r.b);
   }
   govde.geometry.attributes.color.needsUpdate = true;
+  giy(cins);
 }
 
+// Uç değerlerde bozulan sürgülerin güvenli sınırı [en az, en çok] (K2.1 ölçümü ve gözle inceleme)
+const SINIR = {
+  "forehead-scale-vert|decr": [-1, 0.5], // sivri (koni) kafa
+  "cheek-bones|decr": [-1, 0.5], // elmacıkta yumru
+  "chin-prominent|decr": [-1, 0.6], // çenede yumru
+  "eye-epicanthus|out": [-0.5, 1], // iç göz köşesinde büzülme
+  "mouth-lowerlip-volume|decr": [-1, 0.4], // dudak ağları birbirine giriyor
+  "measure-calf-circ|decr": [-1, 0.6], // balon gibi baldır
+};
 
 const kameraci = kameraKur(kamera, cizer.domElement, govde, () => bak(false));
 function bak(yuz) {
@@ -129,9 +139,9 @@ function panel() {
   p.append(document.createElement("br"));
   for (const s of ["Yüz", "Vücut"]) dugme(s, () => { sekme = s; panel(); bak(s === "Yüz"); }, sekme === s);
   p.insertAdjacentHTML("beforeend", '<div id="boy"></div><small>Tek parmak: döndür · İki parmak: yaklaş ve kaydır · Çift dokun: o noktaya git</small>');
-  const surgu = (ad, k, min, v, tip = "range") => {
+  const surgu = (ad, k, min, v, tip = "range", max = 1) => {
     const l = document.createElement("label"), i = document.createElement("input");
-    i.type = tip; if (tip === "range") Object.assign(i, { min, max: 1, step: 0.02 });
+    i.type = tip; if (tip === "range") Object.assign(i, { min, max, step: 0.02 });
     i.value = oku(k, v); i.dataset.k = k;
     i.oninput = () => { durum[cins][k] = tip === "range" ? +i.value : i.value; tip === "range" ? guncelle() : boya(); };
     l.append(ad, i); p.append(l);
@@ -147,7 +157,7 @@ function panel() {
   dugme("Tüm kaslar", hepsi(1)); dugme("Kasları kapat", hepsi(0));
   for (const [k, ad, g = "Vücut"] of KASLAR) if (g === sekme) surgu(ad, `kas.${k}`, 0, 0);
   p.insertAdjacentHTML("beforeend", "<b>Biçim</b>");
-  for (const [g, ad, k] of H.s) if (g === sekme) surgu(ad, k, -1, 0);
+  for (const [g, ad, k] of H.s) if (g === sekme) { const [az, cok] = SINIR[k] ?? [-1, 1]; surgu(ad, k, az, 0, "range", cok); }
   guncelle();
 }
 new ResizeObserver(() => {

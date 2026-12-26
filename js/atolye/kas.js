@@ -116,6 +116,8 @@ export function kasKur(cizer, temel, temelN, vi, uv, ix) {
     }
     cizer.autoClear = oto; cizer.setRenderTarget(null);
   }
+  // Telefon arka plana alınıp WebGL bağlamı kaybolursa kas haritası silinir; yeniden çiz
+  cizer.domElement.addEventListener("webglcontextrestored", () => requestAnimationFrame(pisir));
   function ayarla(deger) {
     KASLAR.forEach(([k], i) => (guc.value[i] = deger(k)));
     const yeni = guc.value.join();
