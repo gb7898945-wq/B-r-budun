@@ -34,6 +34,7 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 - karakter-atolyesi-b2.html, js/atolye/atolye_b2.js, teshis_panel_b2.js, model/atolye/b2_hedef.* : K2.3-B2 (yalnız hazır hedefler, eski kabartma yok; olcum_b.js ortak)
 - karakter-atolyesi-test.html, js/atolye/atolye_test.js, oto_test.js, zip.js : otomatik performans ve görüntü testi, ZIP çıktısı (B2 dosyalarını da kullanır: b2_hedef.*, teshis_panel_b2.js)
 - karakter-atolyesi-b3.html, js/atolye/atolye_b3.js, oran_b3.js, model/atolye/b3_hedef.* : K2 deneysel B3 (bel/kalça araması düzeltmesi, boyun sürgüsü; diğer veriler B2 ile ortak)
+- js/atolye/b3_test.js : B3 sayfasının tam testi (B2 sayfasını gizli çerçevede okur; zip.js kullanır)
 - js/atolye/kas.js : kas belirginliği (arka planda hazırlanan alan, sürgü değişince tek GPU geçişiyle birleştirilir)
 - js/atolye/kas_isci.js : kas alanını arka planda hesaplayan Web Worker
 - js/atolye/kas_verisi.js : kas gruplarının yerleri (başlangıç-bitiş noktaları, kalınlık, yükseklik)
