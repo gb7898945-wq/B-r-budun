@@ -1,7 +1,9 @@
 import * as THREE from "three";
-import { KASLAR, KADIN_CARPAN, kasKur } from "./kas.js?v=7";
+import { KASLAR, KADIN_CARPAN, kasKur } from "./kas.js?v=8";
 import { halkalar, oranla } from "./oran.js?v=1";
 import { giysiEkle } from "./giysi.js?v=5";
+import { teshisKur } from "./teshis.js?v=1";
+import { panelKur } from "./teshis_panel.js?v=1";
 import { kameraKur } from "./kamera.js?v=2";
 import { etkinDegerler, duzeltmeEkle, gevsetKur } from "./duzeltme.js?v=1";
 const yol = "model/atolye/", $ = (s) => document.querySelector(s);
@@ -30,7 +32,9 @@ const meme = new Float32Array(temel.length / 3);
   const b = Array.from(i, (_, k) => Math.hypot(d[k * 3], d[k * 3 + 1], d[k * 3 + 2])), tepe = Math.max(...b);
   i.forEach((v, k) => { if (temel[v * 3 + 2] > 0.3) meme[v] = THREE.MathUtils.smoothstep(b[k] / tepe, 0.12, 0.45); });
 }
-const kas = kasKur(cizer, temel, temelN, vi, al(Float32Array, H.uv), ix, meme);
+const teshis = teshisKur(cizer);
+const ayar = { kas: true, cozucu: true, yumusat: true, oran: true, keskin: true }; // test anahtarları (kaydedilmez)
+const kas = kasKur(cizer, temel, temelN, vi, al(Float32Array, H.uv), ix, meme, teshis);
 cizer.setPixelRatio(Math.min(devicePixelRatio, 2)); $("#sahne").append(cizer.domElement);
 sahne.background = new THREE.Color(0x55524b);
 sahne.add(new THREE.HemisphereLight(0xfff4e6, 0x4a4038, 0.95));
@@ -69,7 +73,6 @@ const ucgen = Uint16Array.from(ix, (i) => vi[i]);
 const gevset = gevsetKur(temel.length / 3, ucgen);
 const halka = {};
 let zaman = 0, planli = false, sonAnahtar = "", sonD = {}, not = "", uyari = "", kasDurumu = "", boyYazi = "";
-const olc = { bedenMs: 0, kesismeMs: 0, iptal: 0, atlanan: 0, enUzun: 0 };
 const bellek = new Map(); // son çözülen bedenler: aynı ayara dönülünce yeniden hesaplanmaz
 const BELLEK_SINIRI = 8;
 
@@ -77,7 +80,7 @@ const BELLEK_SINIRI = 8;
 let isci = null, mesgul = false, isNo = 0;
 function iptal() {
   clearTimeout(zaman); isNo++;
-  if (mesgul) { isci.terminate(); isci = null; mesgul = false; olc.iptal++; }
+  if (mesgul) { isci.terminate(); isci = null; mesgul = false; }
 }
 function cozdur(anahtar) {
   const no = isNo, hata = (e) => { console.error(e.message ?? e); isci?.terminate(); isci = null; mesgul = false; uyariYaz(not + "Kesişme denetlenemedi."); };
@@ -89,8 +92,8 @@ function cozdur(anahtar) {
     isci.onerror = hata;
     isci.onmessage = ({ data }) => {
       if (data.no !== isNo) return; // eski işlem: geçersiz
-      mesgul = false; olc.kesismeMs = data.ms;
-      P.set(data.P); if (data.once) ciz();
+      mesgul = false; teshis.kaydet("kesişme düzeltme", data.ms, true);
+      P.set(data.P); if (data.once) teshis.olc("ağ güncelleme", ciz);
       const sonuc = not + (!data.once ? "Kesişme yok." : `Kesişme: ${data.once} → ${data.kalan} çift (yerel kayma en çok ${data.mm.toFixed(1)} mm).`);
       bellek.set(anahtar, { P: P.slice(), d: sonD, not, sonuc });
       if (bellek.size > BELLEK_SINIRI) bellek.delete(bellek.keys().next().value);
@@ -133,23 +136,26 @@ function bicimle(d) {
 
 function guncelle() {
   const anahtar = anahtarBul();
-  if (anahtar === sonAnahtar) { olc.atlanan++; return; }
+  if (anahtar === sonAnahtar) return;
   sonAnahtar = anahtar; iptal();
-  const t0 = performance.now(), hazir = bellek.get(anahtar);
+  const hazir = bellek.get(anahtar);
   if (hazir) { // daha önce çözüldü
-    P.set(hazir.P); sonD = hazir.d; not = hazir.not; uyari = hazir.sonuc; olc.atlanan++;
+    P.set(hazir.P); sonD = hazir.d; not = hazir.not; uyari = hazir.sonuc;
   } else {
-    if (!referans[cins]) { bicimle({}); referans[cins] = P.slice(); }
-    halka[cins] ??= halkalar(referans[cins], ucgen);
-    const oran = oranla(cins, etkinDegerler(cins, durum[cins], H.s), bicimle, P, halka[cins]);
-    gevset(P, referans[cins]);
-    sonD = oran.d;
-    not = oran.sinirli ? `Bel/kalça oranı sınırı devrede (${oran.oran.toFixed(2)}). ` : "";
-    uyari = not + "Kesişme denetleniyor…";
-    zaman = setTimeout(() => cozdur(anahtar), 350); // sürgü durunca
+    teshis.olc("şekillendirme", () => {
+      if (!referans[cins]) { bicimle({}); referans[cins] = P.slice(); }
+      halka[cins] ??= halkalar(referans[cins], ucgen);
+      const d = etkinDegerler(cins, durum[cins], H.s);
+      let oran = { d, sinirli: false };
+      if (ayar.oran) oran = oranla(cins, d, bicimle, P, halka[cins]); else bicimle(d);
+      if (ayar.yumusat) gevset(P, referans[cins]);
+      sonD = oran.d;
+      not = oran.sinirli ? `Bel/kalça oranı sınırı devrede (${oran.oran.toFixed(2)}). ` : "";
+    });
+    uyari = not + (ayar.cozucu ? "Kesişme denetleniyor…" : "Test: kesişme çözücü kapalı.");
+    if (ayar.cozucu) zaman = setTimeout(() => cozdur(anahtar), 350); // sürgü durunca
   }
-  ciz();
-  olc.bedenMs = performance.now() - t0;
+  teshis.olc("ağ güncelleme", ciz);
   kasiUygula(); degerleriYaz(sonD); yazilar();
 }
 
@@ -165,7 +171,7 @@ function degerleriYaz(d) {
 }
 // Kas: kadında yumuşak; kilo artınca kas örtülür
 const kasCarpani = (k) => (cins === "k" ? KADIN_CARPAN[k] : 1) * (1 - 0.5 * Math.max(0, oku("kilo")));
-const kasiUygula = () => kas.ayarla((k) => oku(`kas.${k}`) * kasCarpani(k), cins === "k");
+const kasiUygula = () => kas.ayarla((k) => (ayar.kas ? oku(`kas.${k}`) * kasCarpani(k) : 0), cins === "k");
 
 function ciz() {
   // Normaller özgün köşelerde: UV dikişinde ışık çizgisi oluşmaz
@@ -241,22 +247,29 @@ let kalite = !dokunmatik ? "yuksek" : (navigator.deviceMemory ?? 4) <= 2 ? "dusu
 try { const k = localStorage.getItem("atolyeKalite"); if (KALITE[k]) kalite = k; } catch {}
 function kaliteSec(k) {
   kalite = k; const [, doku, oran] = KALITE[k];
-  cizer.setPixelRatio(Math.min(devicePixelRatio, oran));
+  cizer.setPixelRatio(ayar.keskin ? Math.min(devicePixelRatio, oran) : 1);
   kas.cozunurluk(doku);
   kasiUygula();
   try { localStorage.setItem("atolyeKalite", k); } catch {}
 }
-function olcumMetni() {
-  const o = kas.olcum, js = performance.memory ? `${Math.round(performance.memory.usedJSHeapSize / 1048576)} MB` : "tarayıcı vermiyor";
-  const ms = (x) => (x ? `${Math.round(x)} ms` : "-");
-  return [`Kalite: ${KALITE[kalite][0]} (kas dokusu ${KALITE[kalite][1]}, piksel oranı ${cizer.getPixelRatio()})`,
-    `FPS: ${fps} · son 5 sn en uzun kare: ${ms(uzun)} · oturumda en uzun: ${ms(olc.enUzun)}`,
-    `Beden hesabı: ${ms(olc.bedenMs)} · kesişme (arka planda): ${ms(olc.kesismeMs)}`,
-    `Kas alanı (arka planda): ${ms(o.alanMs)} · açılışta kas yerleri: ${ms(o.hazirlikMs)} · birleştirme sayısı: ${o.birlestirme}`,
-    `İptal edilen: ${olc.iptal} · hesaplanmadan geçilen: ${olc.atlanan}`,
-    `Kas dokusu belleği (tahmini): ${o.mb ? o.mb.toFixed(0) + " MB" : "-"} · JS belleği: ${js}`].join("\n");
-}
-let sekme = "Vücut", olcumAcik = false, fps = 0, uzun = 0;
+// Teşhis ekranının atölyeye eriştiği yer (elle anahtarlar ve otomatik test)
+const teshisUyg = {
+  ayar,
+  kaliteAdi: () => `${KALITE[kalite][0]} (kas dokusu ${KALITE[kalite][1]})`,
+  uygula(yeniAyar) {
+    Object.assign(ayar, yeniAyar);
+    kas.golge(ayar.kas);
+    cizer.setPixelRatio(ayar.keskin ? Math.min(devicePixelRatio, KALITE[kalite][2]) : 1);
+    iptal(); bellek.clear(); sonAnahtar = ""; guncelle(); kasiUygula();
+  },
+  durumAl: () => ({ ...durum[cins] }),
+  durumKoy(d) { durum[cins] = { ...d }; iptal(); bellek.clear(); sonAnahtar = ""; boya(); guncelle(); kasiUygula(); panel(); },
+  kasAyarla(v) { for (const [k] of KASLAR) durum[cins][`kas.${k}`] = v; kasiUygula(); },
+  surgu(k, v) { durum[cins][k] = v; planla(); },
+  haritaYenile: () => kas.yenile(),
+  haritaHazir: () => kas.hazir(),
+};
+let sekme = "Vücut";
 function panel() {
   const p = $("#panel"); p.innerHTML = "";
   const dugme = (ad, f, acik) => { const b = document.createElement("button"); b.textContent = ad; b.onclick = f; if (acik) b.className = "acik"; p.append(b); };
@@ -295,12 +308,6 @@ function panel() {
   for (const [g, ad, k] of H.s) if (g === sekme) { const [az, cok] = (cins === "e" ? ERKEK_SINIR[k] : null) ?? SINIR[k] ?? [-1, 1]; surgu(ad, k, az, 0, "range", cok); }
   p.insertAdjacentHTML("beforeend", "<br><b>Kalite</b><br>");
   for (const [k, [ad]] of Object.entries(KALITE)) dugme(ad, () => { kaliteSec(k); panel(); }, kalite === k);
-  const det = document.createElement("details"), ozet = document.createElement("summary"), yazi = document.createElement("pre");
-  det.open = olcumAcik; det.ontoggle = () => (olcumAcik = det.open);
-  ozet.textContent = "Ölçüm"; yazi.id = "olcum"; yazi.textContent = olcumMetni(); yazi.style.whiteSpace = "pre-wrap";
-  const kopya = document.createElement("button"); kopya.textContent = "Ölçümü kopyala";
-  kopya.onclick = () => navigator.clipboard?.writeText(olcumMetni()).then(() => (kopya.textContent = "Kopyalandı"), () => (kopya.textContent = "Kopyalanamadı"));
-  det.append(ozet, yazi, kopya); p.append(det);
   degerleriYaz(sonD); yazilar();
 }
 new ResizeObserver(() => {
@@ -308,16 +315,8 @@ new ResizeObserver(() => {
   kamera.aspect = e.clientWidth / e.clientHeight; kamera.updateProjectionMatrix();
 }).observe($("#sahne"));
 kaliteSec(kalite); boya(); guncelle(); panel(); bak(false);
-let n = 0, son = performance.now(), onceki = 0, pencere = 0, enUzun = 0;
-document.addEventListener("visibilitychange", () => (onceki = 0)); // arka plan süresi takılma sayılmaz
-cizer.setAnimationLoop((t) => {
-  if (onceki) { const ara = t - onceki; enUzun = Math.max(enUzun, ara); olc.enUzun = Math.max(olc.enUzun, ara); }
-  onceki = t;
-  cizer.render(sahne, kamera); n++;
-  if (t - son > 500) {
-    fps = Math.round(n * 1000 / (t - son)); n = 0; son = t;
-    pencere = (pencere + 1) % 10; uzun = Math.max(enUzun, pencere ? uzun : 0); if (!pencere) enUzun = 0;
-    $("#fps").textContent = `${fps} FPS`;
-    if (olcumAcik && $("#olcum")) $("#olcum").textContent = olcumMetni();
-  }
+panelKur(teshis, teshisUyg, cizer, $("#sahne"));
+cizer.setAnimationLoop(() => {
+  teshis.kare();
+  teshis.ciz(() => cizer.render(sahne, kamera));
 });

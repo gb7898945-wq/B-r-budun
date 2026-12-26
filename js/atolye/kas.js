@@ -80,7 +80,7 @@ void main() {
   gl_FragColor = vec4(yuk - cukur, oluk, 0.0, 1.0);
 }`;
 
-export function kasKur(cizer, temel, temelN, vi, uv, ix, meme) {
+export function kasKur(cizer, temel, temelN, vi, uv, ix, meme, teshis) {
   const kadin = { value: 0 };
   const guc = { value: new Float32Array(KASLAR.length) };
   const kose = (d) => { const o = new Float32Array(vi.length * 3); vi.forEach((k, i) => o.set(d.subarray(k * 3, k * 3 + 3), i * 3)); return new THREE.BufferAttribute(o, 3); };
@@ -95,12 +95,13 @@ export function kasKur(cizer, temel, temelN, vi, uv, ix, meme) {
   const sahne = new THREE.Scene(), kamera = new THREE.Camera(), kare = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
   kare.frustumCulled = false; sahne.add(kare);
 
-  let boy = 0, hedef = null, isci = null, bekliyor = false, eski = "";
+  let yukleme = false, boy = 0, hedef = null, isci = null, bekliyor = false, eski = "";
   const olcum = { alanMs: 0, hazirlikMs: 0, birlestirme: 0, tasan: 0, boy: 0, mb: 0 };
   let bildir = () => {};
   // Kas yerleri açılışta bir kez oturtulur (K2.3'teki gibi); böylece ilk kas dokunuşunda takılma olmaz
   const t0 = performance.now(), kaslar = kasListesi(kaslariYaz(noktalar(temel, vi, ix)));
   olcum.hazirlikMs = performance.now() - t0;
+  teshis.kaydet("kas yerleri", olcum.hazirlikMs);
   const acik = () => guc.value.some((g) => g > 0);
 
   function hedefKur(b) {
@@ -111,8 +112,11 @@ export function kasKur(cizer, temel, temelN, vi, uv, ix, meme) {
   function birlestir() {
     bekliyor = false;
     if (!alanU.kimlik.value) return;
-    cizer.setRenderTarget(hedef); cizer.render(sahne, kamera); cizer.setRenderTarget(null);
-    olcum.birlestirme++;
+    const t = performance.now();
+    teshis.gpuOlc("GPU: kas birleştirme", () => { cizer.setRenderTarget(hedef); cizer.render(sahne, kamera); cizer.setRenderTarget(null); });
+    // İlk birleştirme dokuları ekran kartına yükler; ayrı yazılır
+    teshis.kaydet(yukleme ? "kas haritası yükleme" : "kas hesaplama", performance.now() - t);
+    yukleme = false; olcum.birlestirme++;
   }
   const iste = () => { if (!bekliyor) { bekliyor = true; requestAnimationFrame(birlestir); } };
   function birak() { for (const u of Object.values(alanU)) { u.value?.dispose(); u.value = null; } }
@@ -134,7 +138,8 @@ export function kasKur(cizer, temel, temelN, vi, uv, ix, meme) {
       alanU.deger.value = doku(data.deger, THREE.HalfFloatType);
       alanU.olukD.value = doku(data.oluk, THREE.UnsignedByteType);
       alanU.memeD.value = doku(data.meme, THREE.UnsignedByteType, THREE.RedFormat);
-      hedefKur(data.boy);
+      teshis.kaydet("kas haritası", data.ms, true);
+      hedefKur(data.boy); yukleme = true;
       Object.assign(olcum, { alanMs: data.ms, tasan: data.tasan, boy: data.boy, mb: data.boy * data.boy * (4 + 8 + 4 + 1 + 8) / 1048576 });
       birlestir(); bildir("");
     };
@@ -164,12 +169,15 @@ export function kasKur(cizer, temel, temelN, vi, uv, ix, meme) {
   malzeme.onBeforeCompile = (m) => {
     m.uniforms.kasHarita = harita; m.uniforms.kasAdim = adim;
     m.vertexShader = "uniform sampler2D kasHarita;\n" + m.vertexShader.replace("#include <begin_vertex>",
-      "#include <begin_vertex>\ntransformed += objectNormal * texture2D(kasHarita, uv).r * 0.25; // hafif gerçek kabarma");
+      "#include <begin_vertex>\n#ifndef KAS_KAPALI\ntransformed += objectNormal * texture2D(kasHarita, uv).r * 0.25; // hafif gerçek kabarma\n#endif");
     m.fragmentShader = "uniform sampler2D kasHarita;\nuniform float kasAdim;\n" + m.fragmentShader
       .replace("#include <color_fragment>", `#include <color_fragment>
+        #ifndef KAS_KAPALI
         vec2 kas = texture2D(kasHarita, vUv).rg;
-        diffuseColor.rgb *= 1.0 - 0.17 * clamp(kas.g, 0.0, 1.0);`)
+        diffuseColor.rgb *= 1.0 - 0.17 * clamp(kas.g, 0.0, 1.0);
+        #endif`)
       .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+      #ifndef KAS_KAPALI
       {
         float t = kasAdim;
         vec2 egim = vec2(texture2D(kasHarita, vUv + vec2(t, 0.0)).r - texture2D(kasHarita, vUv - vec2(t, 0.0)).r,
@@ -179,7 +187,18 @@ export function kasKur(cizer, temel, temelN, vi, uv, ix, meme) {
         vec3 r1 = cross(sy, normal), r2 = cross(normal, sx);
         float det = dot(sx, r1) * faceDirection;
         normal = normalize(abs(det) * normal - sign(det) * (dot(egim, dFdx(vUv)) * r1 + dot(egim, dFdy(vUv)) * r2));
-      }`);
+      }
+      #endif`);
   };
-  return { malzeme, ayarla, cozunurluk, olcum, durumBildir: (f) => (bildir = f) };
+  // Test modu: kas sistemi kapalıyken gölgelendirici de kas dokusunu okumaz
+  function golge(a) {
+    if (a === !("KAS_KAPALI" in malzeme.defines)) return;
+    if (a) delete malzeme.defines.KAS_KAPALI; else malzeme.defines.KAS_KAPALI = "";
+    malzeme.needsUpdate = true;
+  }
+  // Test: haritayı baştan kurdurur (süresi ölçülür)
+  function yenile() { isci?.terminate(); isci = null; birak(); alanHazirla(); }
+  const hazir = () => !!alanU.kimlik.value && !yukleme;
+
+  return { golge, yenile, hazir, malzeme, ayarla, cozunurluk, olcum, durumBildir: (f) => (bildir = f) };
 }
