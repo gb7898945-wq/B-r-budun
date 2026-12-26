@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { KASLAR, kasAyarla, kasMalzemesi } from "./kas.js?v=2";
+import { KASLAR, kasKur } from "./kas.js?v=3";
 import { kameraKur } from "./kamera.js?v=2";
 const yol = "model/atolye/", $ = (s) => document.querySelector(s);
 let H, tampon;
@@ -18,14 +18,13 @@ for (let i = 0; i < ix.length; i += 3) {
   const n = b.sub(a).cross(c.sub(a));
   for (let k = 0; k < 3; k++) { const o = vi[ix[i + k]] * 3; temelN[o] += n.x; temelN[o + 1] += n.y; temelN[o + 2] += n.z; }
 }
-const kose = (dizi) => { const d = new Float32Array(vi.length * 3); vi.forEach((k, i) => d.set(dizi.subarray(k * 3, k * 3 + 3), i * 3)); return new THREE.BufferAttribute(d, 3); };
-const kas = kasMalzemesi(kose(temel), kose(temelN));
 const sahne = new THREE.Scene(), kamera = new THREE.PerspectiveCamera(30, 1, 0.05, 50);
 const cizer = new THREE.WebGLRenderer({ antialias: true });
+const kas = kasKur(cizer, temel, temelN, vi, al(Float32Array, H.uv), ix);
 cizer.setPixelRatio(Math.min(devicePixelRatio, 2)); $("#sahne").append(cizer.domElement);
 sahne.background = new THREE.Color(0x55524b);
-sahne.add(new THREE.HemisphereLight(0xfff4e6, 0x4a4038, 1.2));
-for (const [x, y, z, g] of [[2.5, 3, 2, 1.8], [-3, 2, -2, 1.0]]) {
+sahne.add(new THREE.HemisphereLight(0xfff4e6, 0x4a4038, 0.95));
+for (const [x, y, z, g] of [[3, 2.2, 1.6, 2.0], [-3, 2, -2, 1.1]]) {
   const i = new THREE.DirectionalLight(0xffffff, g); i.position.set(x, y, z); sahne.add(i);
 }
 
@@ -38,7 +37,6 @@ function ag(n, uv, indeks, mat) {
   const m = new THREE.Mesh(g, mat); m.frustumCulled = false; return m;
 }
 const govde = ag(vi.length, al(Float32Array, H.uv), ix, kas.malzeme);
-for (const [ad, a] of Object.entries(kas.ozellikler)) govde.geometry.setAttribute(ad, a);
 govde.geometry.setAttribute("color", new THREE.BufferAttribute(new Float32Array(vi.length * 3), 3));
 const doku = new THREE.TextureLoader().load(yol + "goz.png"); doku.colorSpace = THREE.SRGBColorSpace;
 const gozler = ag(gvi.length, al(Float32Array, H.guv), al(Uint16Array, H.gix),
@@ -81,7 +79,7 @@ function guncelle() {
   }
   g.position.needsUpdate = g.normal.needsUpdate = true;
   govde.geometry.boundingSphere = govde.geometry.boundingBox = null; // çift dokunuş için
-  kasAyarla((k) => oku(`kas.${k}`));
+  kas.ayarla((k) => oku(`kas.${k}`));
   const olcek = {};
   for (const [e, [a, b, d]] of Object.entries(H.gozOlcek)) {
     const n = "xyz".indexOf(e); olcek[n] = Math.abs(P[a * 3 + n] - P[b * 3 + n]) / d;
@@ -144,7 +142,9 @@ function panel() {
     surgu("Ten rengi", "ten", 0, "#b98a6b", "color");
   }
   if (sekme === "Yüz") surgu("Göz kısıklığı", "goz-kisik", 0, 0);
-  p.insertAdjacentHTML("beforeend", "<b>Kas belirginliği</b>");
+  p.insertAdjacentHTML("beforeend", "<b>Kas belirginliği</b><br>");
+  const hepsi = (d) => () => { for (const [k] of KASLAR) durum[cins][`kas.${k}`] = d; panel(); };
+  dugme("Tüm kaslar", hepsi(1)); dugme("Kasları kapat", hepsi(0));
   for (const [k, ad, g = "Vücut"] of KASLAR) if (g === sekme) surgu(ad, `kas.${k}`, 0, 0);
   p.insertAdjacentHTML("beforeend", "<b>Biçim</b>");
   for (const [g, ad, k] of H.s) if (g === sekme) surgu(ad, k, -1, 0);
