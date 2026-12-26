@@ -25,6 +25,21 @@ Depodaki mevcut kodun üzerine devam edilir.
 7. Yeni dosya açıldıysa KOD.md'ye, yeni karar çıktıysa ilgili md'ye ekle.
 8. Kullanıcı "kapat" derse (hakkı azaldıysa) yarım işi "Son not"a yaz ve güncel DURUM.md'yi ver.
 
+## Teslimde bağlantılar (her zaman)
+- Verilen her dosya grubunun yanında yükleneceği klasörün tıklanır yükleme bağlantısı yazılır (kullanıcı tıklar, sayfa açılır, dosyaları yükler).
+- Her teslimde atölye bağlantısı da verilir: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi.html
+- Yeni bir klasör açılırsa bağlantısı buraya eklenir.
+
+| Klasör | Yükleme bağlantısı |
+|---|---|
+| Ana sayfa (index.html, karakter-atolyesi.html, md dosyaları) | https://github.com/gb7898945-wq/B-r-budun/upload/main |
+| js | https://github.com/gb7898945-wq/B-r-budun/upload/main/js |
+| js/atolye | https://github.com/gb7898945-wq/B-r-budun/upload/main/js/atolye |
+| js/kisi | https://github.com/gb7898945-wq/B-r-budun/upload/main/js/kisi |
+| veri | https://github.com/gb7898945-wq/B-r-budun/upload/main/veri |
+| model | https://github.com/gb7898945-wq/B-r-budun/upload/main/model |
+| model/atolye | https://github.com/gb7898945-wq/B-r-budun/upload/main/model/atolye |
+
 ## Hangi görevde hangi dosya (yalnız bunları iste)
 | Görev | İste |
 |---|---|
@@ -63,7 +78,8 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - Karakter işi: 2.3.4.2 - 2.3.4.4 artık KARAKTER.md sırasıyla yürür.
 - Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, js/gunluk.js, js/kisi/gercek.js, js/kisi/yuz.js, js/kisi/bicim.js, js/yuz_paneli.js, veri/sozler.json (bkz. KOD.md)
 - Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). js/kisi/kilic.js kullanılmıyor (js/kilic.js'nin kopyası), silinebilir. Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
-- Son not (devir): K2.1 kalite kontrolü yapıldı (ATOLYE_K21_RAPOR.md), ONAY BEKLİYOR [~], telefonda denenmedi. K3'e geçilmez; kullanıcı ChatGPT değerlendirmesinden sonra yeni görev verecek.
+- Son not (devir): K2.2 yapıldı (birleşik sürgü düzeltmeleri, ATOLYE_K22_RAPOR.md), ONAY BEKLİYOR [~], telefonda denenmedi. K2 onaylanmadı; K3'e geçilmez. ChatGPT değerlendirmesi ve yeni görev bekleniyor.
+- Önceki not: K2.1 kalite kontrolü (ATOLYE_K21_RAPOR.md).
 - Önceki not: Kas sistemi yeniden yazıldı (18 grup; js/atolye/kas.js + kas_verisi.js; harita sürgü değişince bir kez hesaplanır), ONAY BEKLİYOR [~], telefonda denenmedi.
 - Önceki not (26.12): K2 geri bildirimi uygulandı, ONAY BEKLİYOR [~] (telefonda denenmedi): parmakla kamera (js/atolye/kamera.js), 12 bölgede kas belirginliği (js/atolye/kas.js), göz kısıklığı. Telefonda FPS'e bakılacak. Kullanıcı onaylamadan K3'e geçilmez.
 - Önceki not (K2): K2 yapıldı, ONAY BEKLİYOR [~]: karakter-atolyesi.html + js/atolye + model/atolye (ayrıntı ATOLYE_RAPOR.md). Telefonda denenmedi. Kullanıcı değerlendirmeden K3'e geçilmez.
