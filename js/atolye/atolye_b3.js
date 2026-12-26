@@ -162,7 +162,7 @@ function guncelle() {
   sonAnahtar = anahtar; iptal();
   const hazir = bellek.get(anahtar);
   if (hazir) { // daha önce çözüldü
-    P.set(hazir.P); sonD = hazir.d; not = hazir.not; uyari = hazir.sonuc;
+    P.set(hazir.P); hesapSayisi = 0; sonD = hazir.d; not = hazir.not; uyari = hazir.sonuc;
   } else {
     teshis.olc("şekillendirme", () => {
       if (!referans[cins]) { bicimle({}); referans[cins] = P.slice(); }
