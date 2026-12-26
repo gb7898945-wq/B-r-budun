@@ -36,6 +36,8 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 - js/atolye/duzeltme.js, duzeltme_verisi.js : birleşik sürgü sınırı, kesişme düzeltmeleri, ters yüzey gevşetme
 - js/atolye/kesisme.js : sürgü durunca kesişme çözücü
 - js/atolye/kesisme_isci.js : çözücüyü arka planda çalıştıran Web Worker
+- js/atolye/teshis.js : FPS, takılma ve işlem süresi ölçümü
+- js/atolye/teshis_panel.js : teşhis ekranı, rapor kopyalama, test anahtarları, otomatik test
 - js/atolye/oran.js : bel/kalça oranı sınırı
 - js/atolye/giysi.js : atölyedeki iç giysinin piksel başına boyanması
 - js/atolye/kamera.js : atölyede parmakla döndürme, yakınlaşma, çift dokunuş
