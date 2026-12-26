@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { KASLAR, kasKur } from "./kas.js?v=5";
 import { giysiEkle } from "./giysi.js?v=5";
 import { kameraKur } from "./kamera.js?v=2";
+import { etkinDegerler, duzeltmeEkle, gevsetKur } from "./duzeltme.js?v=1";
 const yol = "model/atolye/", $ = (s) => document.querySelector(s);
 let H, tampon;
 try {
@@ -56,13 +57,25 @@ function ekle(ad, c) {
 }
 const iki = (ad, v) => ekle(ad + (v < 0 ? "-" : "+"), Math.abs(v));
 
-function guncelle() {
+const gevset = gevsetKur(temel.length / 3, Uint16Array.from(ix, (i) => vi[i]));
+const referans = {}; // cinsiyetin temel bedeni (bir kez hesaplanır)
+
+// d: uygulanacak sürgü değerleri; sonuç P'ye yazılır
+function bicimle(d) {
   P.set(temel);
+  const oku = (k, v = 0) => d[k] ?? v;
   const koken = oku("koken", 0.5), yas = oku("yas");
   for (const [e, c] of [["asya", 1 - koken], ["kafkas", koken]]) { ekle(`${cins}.${e}`, c); ekle(`${cins}.${e}.yas`, c * yas); }
   for (const k of ["kilo", "kas", "boy"]) iki(`${cins}.${k}`, oku(k));
   for (const [, , k] of H.s) iki(k, oku(k));
   ekle("goz-kisik+", oku("goz-kisik"));
+  duzeltmeEkle(P, cins, d);
+}
+
+function guncelle() {
+  if (!referans[cins]) { bicimle({}); referans[cins] = P.slice(); }
+  bicimle(etkinDegerler(cins, durum[cins], H.s));
+  gevset(P, referans[cins]);
   // Normaller özgün köşelerde: UV dikişinde ışık çizgisi oluşmaz
   N.fill(0);
   for (let i = 0; i < ix.length; i += 3) {
@@ -123,6 +136,8 @@ const SINIR = {
   "measure-calf-circ|decr": [-1, 0.6], // balon gibi baldır
 };
 
+const ERKEK_SINIR = { "measure-bust-circ|decr": [-1, 0.4] }; // 0.5 üstü kadınsı göğüs biçimi veriyor
+
 const kameraci = kameraKur(kamera, cizer.domElement, govde, () => bak(false));
 function bak(yuz) {
   const tepe = new THREE.Box3().setFromBufferAttribute(govde.geometry.attributes.position).max.y * 0.1 + kisi.position.y;
@@ -157,7 +172,7 @@ function panel() {
   dugme("Tüm kaslar", hepsi(1)); dugme("Kasları kapat", hepsi(0));
   for (const [k, ad, g = "Vücut"] of KASLAR) if (g === sekme) surgu(ad, `kas.${k}`, 0, 0);
   p.insertAdjacentHTML("beforeend", "<b>Biçim</b>");
-  for (const [g, ad, k] of H.s) if (g === sekme) { const [az, cok] = SINIR[k] ?? [-1, 1]; surgu(ad, k, az, 0, "range", cok); }
+  for (const [g, ad, k] of H.s) if (g === sekme) { const [az, cok] = (cins === "e" ? ERKEK_SINIR[k] : null) ?? SINIR[k] ?? [-1, 1]; surgu(ad, k, az, 0, "range", cok); }
   guncelle();
 }
 new ResizeObserver(() => {
