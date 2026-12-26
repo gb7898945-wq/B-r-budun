@@ -1,6 +1,7 @@
 // B3 tam test: geometri (gerçek B2 koduyla), WebGL görüntüleri, performans; sonuç tek ZIP. B2 dosyaları değişmez.
 import * as THREE from "three";
 import { zipYap } from "./zip.js?v=1";
+import { boyunTestKur } from "./b3_boyun_test.js?v=1";
 
 const SURUM = "B3.1-TAM-TEST-1", TOL = 1e-4; // model birimi (dm): 0,01 mm
 const HIZ = new URLSearchParams(location.search).has("hizli") ? 0.1 : 1; // yalnız geliştirme denemesi
@@ -53,6 +54,7 @@ export function testKur(a) {
   const dugme = Object.assign(document.createElement("button"), { textContent: "TAM TESTİ BAŞLAT" });
   dugme.style.cssText = "position:absolute;right:6px;top:52px;z-index:2;background:#8a6a32;font-weight:bold";
   a.kutu.append(dugme);
+  boyunTestKur(a);
   let calisiyor = false, gizlendi = 0, vazgec = false;
   document.addEventListener("visibilitychange", () => { if (calisiyor && document.hidden) gizlendi++; });
   const denetle = () => { if (vazgec) throw new Error("Kullanıcı durdurdu"); };
