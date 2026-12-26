@@ -30,3 +30,7 @@
 - Kaslar elle yerleştirilmiş kabartmadır, anatomik tarama değildir; yakından şematik görünebilir. Gerçek fotoğraf gerçekliği için K6'da normal harita gerekir.
 - Bilgisayarda dokunma taklidiyle denendi; hız ölçümü telefon için geçerli değil.
 - K3'te kas yerleri temel ağ koordinatına bağlı olduğu için animasyonla birlikte hareket etmelidir (denenmedi).
+
+## Kaslar, ikinci sürüm (telefonda denenmedi)
+- 18 grup; iğ biçimli kaslar ağ yüzeyine ışınla oturtulur. Elle yerleştirildi, tarama verisi değil; kol ve boyun yakından şematik kalabiliyor.
+- 2048 yarım hassasiyetli harita kullanır; telefonda bellek ve FPS'e bakılacak.
