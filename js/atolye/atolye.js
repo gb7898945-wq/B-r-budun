@@ -1,5 +1,7 @@
 import * as THREE from "three";
-import { KASLAR, kasKur } from "./kas.js?v=5";
+import { KASLAR, KADIN_CARPAN, kasKur } from "./kas.js?v=6";
+import { cozucuKur } from "./kesisme.js?v=1";
+import { halkalar, oranla } from "./oran.js?v=1";
 import { giysiEkle } from "./giysi.js?v=5";
 import { kameraKur } from "./kamera.js?v=2";
 import { etkinDegerler, duzeltmeEkle, gevsetKur } from "./duzeltme.js?v=1";
@@ -22,7 +24,14 @@ for (let i = 0; i < ix.length; i += 3) {
 }
 const sahne = new THREE.Scene(), kamera = new THREE.PerspectiveCamera(30, 1, 0.05, 50);
 const cizer = new THREE.WebGLRenderer({ antialias: true });
-const kas = kasKur(cizer, temel, temelN, vi, al(Float32Array, H.uv), ix);
+// Meme bölgesi: göğüs çevresi hedefinin ön taraftaki en güçlü köşeleri
+const meme = new Float32Array(temel.length / 3);
+{
+  const ad = "measure-bust-circ|decr+", i = al(Uint16Array, H.t[ad][0]), d = al(Int16Array, H.t[ad][1]);
+  const b = Array.from(i, (_, k) => Math.hypot(d[k * 3], d[k * 3 + 1], d[k * 3 + 2])), tepe = Math.max(...b);
+  i.forEach((v, k) => { if (temel[v * 3 + 2] > 0.3) meme[v] = THREE.MathUtils.smoothstep(b[k] / tepe, 0.12, 0.45); });
+}
+const kas = kasKur(cizer, temel, temelN, vi, al(Float32Array, H.uv), ix, meme);
 cizer.setPixelRatio(Math.min(devicePixelRatio, 2)); $("#sahne").append(cizer.domElement);
 sahne.background = new THREE.Color(0x55524b);
 sahne.add(new THREE.HemisphereLight(0xfff4e6, 0x4a4038, 0.95));
@@ -57,7 +66,9 @@ function ekle(ad, c) {
 }
 const iki = (ad, v) => ekle(ad + (v < 0 ? "-" : "+"), Math.abs(v));
 
-const gevset = gevsetKur(temel.length / 3, Uint16Array.from(ix, (i) => vi[i]));
+const ucgen = Uint16Array.from(ix, (i) => vi[i]);
+const gevset = gevsetKur(temel.length / 3, ucgen), coz = cozucuKur(temel.length / 3, ucgen);
+const halka = {}; let zaman = 0;
 const referans = {}; // cinsiyetin temel bedeni (bir kez hesaplanır)
 
 // d: uygulanacak sürgü değerleri; sonuç P'ye yazılır
@@ -74,8 +85,35 @@ function bicimle(d) {
 
 function guncelle() {
   if (!referans[cins]) { bicimle({}); referans[cins] = P.slice(); }
-  bicimle(etkinDegerler(cins, durum[cins], H.s));
+  halka[cins] ??= halkalar(referans[cins], ucgen);
+  const oran = oranla(cins, etkinDegerler(cins, durum[cins], H.s), bicimle, P, halka[cins]);
   gevset(P, referans[cins]);
+  ciz();
+  degerleriYaz(oran.d);
+  const not = oran.sinirli ? `Bel/kalça oranı sınırı devrede (${oran.oran.toFixed(2)}). ` : "";
+  $("#uyari").textContent = not + "Kesişme denetleniyor…";
+  clearTimeout(zaman);
+  zaman = setTimeout(() => { // sürgü durunca
+    const s = coz(P);
+    if (s.once) ciz();
+    $("#uyari").textContent = not + (!s.once ? "Kesişme yok." : `Kesişme: ${s.once} → ${s.kalan} çift (yerel kayma en çok ${s.mm.toFixed(1)} mm).`);
+  }, 350);
+}
+
+// Her sürgünün yanında gerçekte uygulanan değer; kısılmışsa renkli
+function degerleriYaz(d) {
+  for (const o of document.querySelectorAll("#panel output")) {
+    const k = o.dataset.k, v = +o.dataset.v, ham = durum[cins][k] ?? v;
+    let e = d[k] ?? ham;
+    if (k.startsWith("kas.")) e = ham * kasCarpani(k.slice(4));
+    o.textContent = (+e).toFixed(2);
+    o.className = Math.abs(e - ham) > 0.005 ? "kisik" : "";
+  }
+}
+// Kas: kadında yumuşak; kilo artınca kas örtülür
+const kasCarpani = (k) => (cins === "k" ? KADIN_CARPAN[k] : 1) * (1 - 0.5 * Math.max(0, oku("kilo")));
+
+function ciz() {
   // Normaller özgün köşelerde: UV dikişinde ışık çizgisi oluşmaz
   N.fill(0);
   for (let i = 0; i < ix.length; i += 3) {
@@ -96,7 +134,7 @@ function guncelle() {
   }
   g.position.needsUpdate = g.normal.needsUpdate = true;
   govde.geometry.boundingSphere = govde.geometry.boundingBox = null; // çift dokunuş için
-  kas.ayarla((k) => oku(`kas.${k}`));
+  kas.ayarla((k) => oku(`kas.${k}`) * kasCarpani(k), cins === "k");
   const olcek = {};
   for (const [e, [a, b, d]] of Object.entries(H.gozOlcek)) {
     const n = "xyz".indexOf(e); olcek[n] = Math.abs(P[a * 3 + n] - P[b * 3 + n]) / d;
@@ -153,13 +191,15 @@ function panel() {
   dugme("Sıfırla", () => { durum[cins] = {}; yenile(); });
   p.append(document.createElement("br"));
   for (const s of ["Yüz", "Vücut"]) dugme(s, () => { sekme = s; panel(); bak(s === "Yüz"); }, sekme === s);
-  p.insertAdjacentHTML("beforeend", '<div id="boy"></div><small>Tek parmak: döndür · İki parmak: yaklaş ve kaydır · Çift dokun: o noktaya git</small>');
+  p.insertAdjacentHTML("beforeend", '<div id="boy"></div><div id="uyari"></div><small>Sağdaki sayı gerçekte uygulanan değerdir; sarı ise otomatik kısılmıştır.</small><br><small>Tek parmak: döndür · İki parmak: yaklaş ve kaydır · Çift dokun: o noktaya git</small>');
   const surgu = (ad, k, min, v, tip = "range", max = 1) => {
     const l = document.createElement("label"), i = document.createElement("input");
     i.type = tip; if (tip === "range") Object.assign(i, { min, max, step: 0.02 });
     i.value = oku(k, v); i.dataset.k = k;
     i.oninput = () => { durum[cins][k] = tip === "range" ? +i.value : i.value; tip === "range" ? guncelle() : boya(); };
-    l.append(ad, i); p.append(l);
+    l.append(ad, i);
+    if (tip === "range") { const o = document.createElement("output"); o.dataset.k = k; o.dataset.v = v; l.append(o); }
+    p.append(l);
   };
   if (sekme === "Vücut") {
     surgu("Boy", "boy", -1, 0); surgu("Kilo", "kilo", -1, 0); surgu("Kas hacmi", "kas", -1, 0);

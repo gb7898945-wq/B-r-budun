@@ -4,6 +4,10 @@ import * as THREE from "three";
 import { KASLAR, KEMIK, kaslariYaz } from "./kas_verisi.js?v=3";
 export { KASLAR };
 
+// Kadında kas kabartısı daha yumuşaktır (yağ tabakası). Değerler sanatsal seçimdir, ölçüm değildir.
+export const KADIN_CARPAN = { yuzk: 0.6, boyun: 0.6, trapez: 0.5, omuz: 0.7, gogus: 0.6, karin: 0.65, sira: 0.35, bel: 0.6,
+  sirt: 0.55, kalca: 0.8, pazi: 0.6, arka: 0.6, onkol: 0.6, el: 0.6, ustb: 0.7, arkab: 0.65, altb: 0.75, ayak: 0.8 };
+
 const GEN = 1.35, BOY = 2048, V3 = (a) => new THREE.Vector3(...a);
 
 function noktalar(temel, vi, ix) {
@@ -65,7 +69,8 @@ function pisirici(liste) {
   }
   return `precision highp float;
 uniform float guc[${KASLAR.length}];
-varying vec3 vP; varying vec3 vN;
+varying vec3 vP; varying vec3 vN; varying float vMeme;
+uniform float kadin;
 float f, w, yuk, cukur, oluk;
 void parca(vec3 p, vec3 n, vec3 a, vec3 b, float ra, float rb, vec3 yon) {
   vec3 ab = b - a; float t = clamp(dot(p - a, ab) / dot(ab, ab), 0.0, 1.0);
@@ -78,6 +83,7 @@ void parca(vec3 p, vec3 n, vec3 a, vec3 b, float ra, float rb, vec3 yon) {
 }
 void kas(int i, float h) {
   float g = guc[i];
+  if (i == ${KASLAR.findIndex((x) => x[0] === "gogus")}) g *= 1.0 - kadin * vMeme; // memenin üstüne göğüs kası çizilmez
   oluk = max(oluk, g * w * (1.0 - min(f * 2.2, 1.0)) * step(0.025, abs(h)));
   if (h > 0.0) yuk = max(yuk, f * h * g); else { cukur = max(cukur, -f * h * g); oluk = max(oluk, f * g); }
 }
@@ -89,17 +95,19 @@ void main() {
 }`;
 }
 
-export function kasKur(cizer, temel, temelN, vi, uv, ix) {
+export function kasKur(cizer, temel, temelN, vi, uv, ix, meme) {
+  const kadin = { value: 0 };
   const guc = { value: new Float32Array(KASLAR.length) };
   const kose = (d) => { const o = new Float32Array(vi.length * 3); vi.forEach((k, i) => o.set(d.subarray(k * 3, k * 3 + 3), i * 3)); return new THREE.BufferAttribute(o, 3); };
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", kose(temel)); g.setAttribute("temelNormal", kose(temelN));
+  g.setAttribute("meme", new THREE.BufferAttribute(Float32Array.from(vi, (k) => meme[k]), 1));
   g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.setIndex(new THREE.BufferAttribute(ix, 1));
   const kayma = { value: new THREE.Vector2() };
   const mat = new THREE.ShaderMaterial({
-    uniforms: { guc, kayma }, side: THREE.DoubleSide, depthTest: false, depthWrite: false,
-    vertexShader: `attribute vec3 temelNormal; uniform vec2 kayma; varying vec3 vP; varying vec3 vN;
-      void main() { vP = position; vN = temelNormal; gl_Position = vec4(uv * 2.0 - 1.0 + kayma, 0.0, 1.0); }`,
+    uniforms: { guc, kayma, kadin }, side: THREE.DoubleSide, depthTest: false, depthWrite: false,
+    vertexShader: `attribute vec3 temelNormal; attribute float meme; uniform vec2 kayma; varying vec3 vP; varying vec3 vN; varying float vMeme;
+      void main() { vMeme = meme; vP = position; vN = temelNormal; gl_Position = vec4(uv * 2.0 - 1.0 + kayma, 0.0, 1.0); }`,
     fragmentShader: pisirici(kaslariYaz(noktalar(temel, vi, ix))),
   });
   const sahne = new THREE.Scene(), kamera = new THREE.Camera(), ag = new THREE.Mesh(g, mat);
@@ -118,9 +126,10 @@ export function kasKur(cizer, temel, temelN, vi, uv, ix) {
   }
   // Telefon arka plana alınıp WebGL bağlamı kaybolursa kas haritası silinir; yeniden çiz
   cizer.domElement.addEventListener("webglcontextrestored", () => requestAnimationFrame(pisir));
-  function ayarla(deger) {
+  function ayarla(deger, kadinMi) {
+    kadin.value = kadinMi ? 1 : 0;
     KASLAR.forEach(([k], i) => (guc.value[i] = deger(k)));
-    const yeni = guc.value.join();
+    const yeni = guc.value.join() + kadin.value;
     if (yeni !== eski && !bekliyor) { bekliyor = true; requestAnimationFrame(pisir); }
     eski = yeni;
   }
