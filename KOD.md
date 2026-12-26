@@ -32,6 +32,7 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 - karakter-atolyesi.html, js/atolye/atolye.js, model/atolye/ : MakeHuman karakter atölyesi (K2, oyundan bağımsız)
 - karakter-atolyesi-b.html, js/atolye/atolye_b.js, kas_b.js, olcum_b.js, model/atolye/b_hedef.* : K2.3-B denemesi (hazır biçim hedefleri, elle ölçüm)
 - karakter-atolyesi-b2.html, js/atolye/atolye_b2.js, teshis_panel_b2.js, model/atolye/b2_hedef.* : K2.3-B2 (yalnız hazır hedefler, eski kabartma yok; olcum_b.js ortak)
+- karakter-atolyesi-test.html, js/atolye/atolye_test.js, oto_test.js, zip.js : otomatik performans ve görüntü testi, ZIP çıktısı (B2 dosyalarını da kullanır: b2_hedef.*, teshis_panel_b2.js)
 - js/atolye/kas.js : kas belirginliği (arka planda hazırlanan alan, sürgü değişince tek GPU geçişiyle birleştirilir)
 - js/atolye/kas_isci.js : kas alanını arka planda hesaplayan Web Worker
 - js/atolye/kas_verisi.js : kas gruplarının yerleri (başlangıç-bitiş noktaları, kalınlık, yükseklik)

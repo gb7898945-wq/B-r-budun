@@ -30,6 +30,7 @@ Depodaki mevcut kodun üzerine devam edilir.
 - Her teslimde atölye bağlantısı da verilir: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi.html
 - K2.3-B deneme sayfası: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-b.html
 - K2.3-B2 sayfası: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-b2.html
+- Otomatik test sayfası: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-test.html
 - Yeni bir klasör açılırsa bağlantısı buraya eklenir.
 
 | Klasör | Yükleme bağlantısı |
@@ -80,7 +81,8 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - Karakter işi: 2.3.4.2 - 2.3.4.4 artık KARAKTER.md sırasıyla yürür.
 - Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, js/gunluk.js, js/kisi/gercek.js, js/kisi/yuz.js, js/kisi/bicim.js, js/yuz_paneli.js, veri/sozler.json (bkz. KOD.md)
 - Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). js/kisi/kilic.js kullanılmıyor (js/kilic.js'nin kopyası), silinebilir. Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
-- Son not (devir): K2.3-B2 (ATOLYE_K23B2_RAPOR.md), ONAY BEKLİYOR [~]: karakter-atolyesi-b2.html; eski kabartma yok, 8 bölge hazır hedefle. B telefonda olumlu başlangıç sayıldı, K2 onaylanmadı. Sıradaki: kullanıcı A16'da B2'yi dener; onaydan sonra B3 (boyun, kalça). Normal harita sonra. K3'e geçilmez.
+- Son not (devir): Otomatik test eklendi (ATOLYE_TEST_RAPOR.md), ONAY BEKLİYOR [~]: karakter-atolyesi-test.html. Sıradaki: kullanıcı A16'da "Tam test (ZIP)" çalıştırır, ZIP'i Claude ve ChatGPT'ye gönderir; B3 sonucuna göre. K3'e geçilmez.
+- Önceki not: K2.3-B2 (ATOLYE_K23B2_RAPOR.md), ONAY BEKLİYOR [~]: karakter-atolyesi-b2.html; eski kabartma yok, 8 bölge hazır hedefle. B telefonda olumlu başlangıç sayıldı, K2 onaylanmadı. Sıradaki: kullanıcı A16'da B2'yi dener; onaydan sonra B3 (boyun, kalça). Normal harita sonra. K3'e geçilmez.
 - Önceki not: K2.3-B denemesi yapıldı (ATOLYE_K23B_RAPOR.md), ONAY BEKLİYOR [~], telefonda denenmedi. Ayrı sayfa: karakter-atolyesi-b.html; çalışan atölye değişmedi. Sıradaki: kullanıcı A16'da dener, "Elle ölçüm" raporunu gönderir. Normal harita ve CC BY / BY-SA henüz yok. K3'e geçilmez.
 - Önceki not: K2.3-T Samsung A16'da denendi: 60 FPS, takılma yok; çalışan sürüm KORUNUR. Kas görünüşü beğenilmedi; değerlendirme KAS_DEGERLENDIRME.md. Kullanıcı ChatGPT ile karar verene kadar kod değişmez. K3'e geçilmez.
 - Önceki not: K2.3-T teşhis sistemi eklendi (ATOLYE_K23T_RAPOR.md), ONAY BEKLİYOR [~]. Test telefonu Samsung Galaxy A16. Sıradaki: kullanıcı "Otomatik test" + "Performans raporunu kopyala" sonucunu gönderir; darboğaz o rapora göre düzeltilir. K3'e geçilmez.
