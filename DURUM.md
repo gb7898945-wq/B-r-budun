@@ -78,7 +78,8 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - Karakter işi: 2.3.4.2 - 2.3.4.4 artık KARAKTER.md sırasıyla yürür.
 - Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, js/gunluk.js, js/kisi/gercek.js, js/kisi/yuz.js, js/kisi/bicim.js, js/yuz_paneli.js, veri/sozler.json (bkz. KOD.md)
 - Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). js/kisi/kilic.js kullanılmıyor (js/kilic.js'nin kopyası), silinebilir. Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
-- Son not (devir): K2.3 yapıldı (ATOLYE_K23_RAPOR.md), ONAY BEKLİYOR [~], telefonda denenmedi. K2.2 iyileştirmeleri kabul edildi ama K2 onaylanmadı; K3'e geçilmez. ChatGPT değerlendirmesi bekleniyor. Telefonda önce FPS ve sürgü bırakınca donma süresine bakılacak.
+- Son not (devir): K2.3-P performans düzeltmesi yapıldı (ATOLYE_K23P_RAPOR.md), ONAY BEKLİYOR [~], gerçek telefonda denenmedi. Kullanıcı telefonda deneyip "Ölçüm" sonucunu gönderecek. K2 onaylanmadı; K3'e geçilmez.
+- Önceki not: K2.3 (ATOLYE_K23_RAPOR.md). Telefonda kas sürgülerinde yaklaşık 1 dk donma görüldü; K2.3-P bunun için yapıldı.
 - Önceki not: K2.2 birleşik sürgü düzeltmeleri (ATOLYE_K22_RAPOR.md).
 - Önceki not: K2.1 kalite kontrolü (ATOLYE_K21_RAPOR.md).
 - Önceki not: Kas sistemi yeniden yazıldı (18 grup; js/atolye/kas.js + kas_verisi.js; harita sürgü değişince bir kez hesaplanır), ONAY BEKLİYOR [~], telefonda denenmedi.
