@@ -1,5 +1,6 @@
 import * as THREE from "three";
 // K2 deneysel B3 (atolye_b2.js kopyası): B3.0 oran_b3.js, B3.1 boyun. Yalnız hazır biçim hedefleri. Eski kabartma sistemi (kas.js) bu sayfada hiç yüklenmez.
+import { testKur } from "./b3_test.js?v=1";
 import { olcumKur } from "./olcum_b.js?v=1";
 import { halkalar, oranla } from "./oran_b3.js?v=1";
 import { giysiEkle } from "./giysi.js?v=5";
@@ -93,6 +94,7 @@ const ucgen = Uint16Array.from(ix, (i) => vi[i]);
 const gevset = gevsetKur(temel.length / 3, ucgen);
 const halka = {};
 let hesapSayisi = 0, zaman = 0, planli = false, sonAnahtar = "", sonD = {}, not = "", uyari = "", boyYazi = "";
+let toplamHesap = 0, hesapMs = 0; // yalnız tam test okur
 const bellek = new Map(); // son çözülen bedenler: aynı ayara dönülünce yeniden hesaplanmaz
 const BELLEK_SINIRI = 8;
 
@@ -164,13 +166,14 @@ function guncelle() {
   if (hazir) { // daha önce çözüldü
     P.set(hazir.P); hesapSayisi = 0; sonD = hazir.d; not = hazir.not; uyari = hazir.sonuc;
   } else {
+    const bas = performance.now();
     teshis.olc("şekillendirme", () => {
       if (!referans[cins]) { bicimle({}); referans[cins] = P.slice(); }
       halka[cins] ??= halkalar(referans[cins], ucgen);
       const d = etkinDegerler(cins, durum[cins], H.s);
       let oran = { d, sinirli: false };
       hesapSayisi = 0;
-      const say = (x) => { hesapSayisi++; bicimle(x); };
+      const say = (x) => { hesapSayisi++; toplamHesap++; bicimle(x); };
       if (ayar.oran) oran = oranla(cins, d, say, P, halka[cins]); else say(d);
       if (ayar.yumusat) gevset(P, referans[cins]);
       sonD = oran.d;
@@ -178,6 +181,7 @@ function guncelle() {
       const bc = (d["b.boyun"] ?? 0) * hazirCarpani("boyun", d.kilo ?? 0), bp = boyunCevrePayi(bc, sonD[BOYUN_CEVRE] ?? 0);
       if (bc - bp > 0.005) not += `Boyun çevresi "Boyun kalınlığı" ile dolu; kas sürgüsünün çevre payı ${bp.toFixed(2)}. `;
     });
+    hesapMs += performance.now() - bas;
     uyari = not + (ayar.cozucu ? "Kesişme denetleniyor…" : "Test: kesişme çözücü kapalı.");
     if (ayar.cozucu) zaman = setTimeout(() => cozdur(anahtar), 350); // sürgü durunca
   }
@@ -337,6 +341,40 @@ new ResizeObserver(() => {
 kaliteSec(kalite); boya(); guncelle(); panel(); bak(false);
 panelKur(teshis, teshisUyg, cizer, $("#sahne"));
 olcumKur($("#sahne"), kamera, cizer, () => `${cins === "e" ? "erkek" : "kadın"} · kalite ${teshisUyg.kaliteAdi()}`);
+// Tam testin atölyeye eriştiği yer (b3_test.js). Sürgüler gerçek girdi olayıyla oynatılır.
+const surguOyna = (k, v) => {
+  const i = $(`#panel input[data-k="${k}"]`);
+  if (!i) throw new Error(`Sürgü bulunamadı: ${k}`);
+  i.value = v; i.dispatchEvent(new Event("input"));
+};
+testKur({
+  kutu: $("#sahne"), teshis, cizer, sahne, P, surgu: surguOyna,
+  normaller: () => govde.geometry.attributes.normal.array,
+  ayarla(c, d) {
+    cins = c; durum[c] = {}; sekme = "Vücut"; Object.assign(ayar, { cozucu: true, yumusat: true, oran: true });
+    boya(); panel();
+    for (const [k, v] of Object.entries(d)) surguOyna(k, v);
+    bellek.clear(); sonAnahtar = ""; guncelle();
+  },
+  hazir: () => bellek.has(anahtarBul()),
+  degerler() {
+    const kilo = oku("kilo"), boyun = oku("b.boyun"), kalinlik = oku(BOYUN_CEVRE), kalinlikUygulanan = sonD[BOYUN_CEVRE] ?? 0;
+    const boyunUygulanan = boyun * hazirCarpani("boyun", kilo);
+    return { boyun, boyunUygulanan, cevrePayi: boyunCevrePayi(boyunUygulanan, kalinlikUygulanan), kalinlik, kalinlikUygulanan,
+      kilo, boy: oku("boy"), kasHacmi: oku("kas"), boyCm: parseInt(boyYazi.slice(5)),
+      kas: Object.fromEntries(BOLGE.slice(0, -1).map(([k]) => [k, oku(`b.${k}`)])),
+      kasUygulanan: Object.fromEntries(BOLGE.slice(0, -1).map(([k]) => [k, oku(`b.${k}`) * hazirCarpani(k, kilo)])) };
+  },
+  hesapSayisi: () => toplamHesap,
+  hesapMs(sifirla) { const t = hesapMs; if (sifirla) hesapMs = 0; return t; },
+  kalite: () => KALITE[kalite][0],
+  boyYuksekligi: () => new THREE.Box3().setFromBufferAttribute(govde.geometry.attributes.position).max.y * 0.1 + kisi.position.y,
+  boyutGeri() { const e = $("#sahne"); cizer.setSize(e.clientWidth, e.clientHeight); },
+  kamerayaBak(aci, uzak) { const y = 0.85; kamera.position.set(Math.sin(aci) * uzak, y, Math.cos(aci) * uzak); kamera.lookAt(0, y, 0); },
+  bak: () => bak(false),
+  sakla: () => ({ cins, sekme, ayar: { ...ayar }, durum: structuredClone(durum) }),
+  geri(x) { cins = x.cins; sekme = x.sekme; Object.assign(ayar, x.ayar); Object.assign(durum, x.durum); bellek.clear(); sonAnahtar = ""; boya(); guncelle(); panel(); bak(false); },
+});
 cizer.setAnimationLoop(() => {
   teshis.kare();
   teshis.ciz(() => cizer.render(sahne, kamera));
