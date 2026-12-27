@@ -55,3 +55,7 @@ Biçim: köşe numarası uint16, fark int16 (MPFB birimi x 1000).
 Meme boyutu (meme-kucuk / meme-buyuk): aynı depo, 30c159e, src/mpfb/data/targets/breast/female-young-averagemuscle-averageweight-{min,max}cup-averagefirmness.target.gz, CC0 1.0. Omuz ve boyun tarafındaki kaymalar söndürülmüştür (|x| 1.25-1.55, y 4.7-5.1).
 SHA-256 min: 70e67e082034a80cb6a88abac95d6e11d305f769c98f2d70374dea97fa98c604
 SHA-256 max: d891d82f4514e72f7d5691d8c83b934a195006ecd7b37954158b7b5fd9fb0804
+
+Popo boyutu (popo-kucuk / popo-buyuk): aynı depo, 30c159e, src/mpfb/data/targets/buttocks/buttocks-volume-{decr,incr}.target.gz, CC0 1.0.
+SHA-256 decr: e7752ede368fb2b16c2a61fb1a2c57d70493e8cd5689574e3dc2dc22bd74ca1f
+SHA-256 incr: 44d10afed96b0c29df25d7abe8c2e2f9eb50ad6c1906e2de7ab91612b39177e9
