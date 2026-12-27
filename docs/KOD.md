@@ -38,6 +38,7 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 - atolye/js/karin.js : B3 "Karın kası" sürgüsü; yalnız ışıkta kabartma, köşeler değişmez, kilo arttıkça kaybolur.
 - atolye/js/dengele.js : B3 sayfasında birlikte yükselen sürgüleri kısar (bölge payı 1.5, kol boyu)
 - karisim-atolye0.html, atolye/js/atolye_karisim0.js, kas_karisim.js : B3 hacmi + eski kas bağlantı yerleşimi (kas_isci.js, kas_verisi.js ortak)
+- karakter-atolyesi.html : ana atölye; atolye/js/atolye_karisim0.js yükler. Eski atölye (atolye.js, kas.js): deney/karakter-atolyesi-eski.html
 - atolye/js/b3_test.js : B3 sayfasının tam testi (B2 sayfasını gizli çerçevede okur; zip.js kullanır)
 - atolye/js/b3_boyun_test.js : B3 hedefli boyun testi (b3_test.js yükler)
 - atolye/js/kas.js : kas belirginliği (arka planda hazırlanan alan, sürgü değişince tek GPU geçişiyle birleştirilir)
