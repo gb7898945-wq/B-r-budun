@@ -51,8 +51,8 @@ Mevcut model hedefe YETMEZ.
 
 ## Sıra
 - K1 [x] Analiz
-- K2 [~] karakter-atolyesi.html (ayrı sayfa, oyuna dokunmaz): MakeHuman erkek/kadın ağı, birkaç kaydırıcı, FPS (onay bekliyor)
-- K3 [ ] Bip01 iskeletine bağlama, dur/yuru/kos (karar noktası)
+- K2 [x] karakter-atolyesi.html (ayrı sayfa, oyuna dokunmaz): MakeHuman erkek/kadın ağı, birkaç kaydırıcı, FPS (28.12 onaylandı)
+- K3 [~] Bip01 iskeletine bağlama, dur/yuru/kos (karar noktası): karakter-atolyesi-k3.html, onay bekliyor
 - K4 [ ] Bütün yüz kaydırıcıları
 - K5 [ ] Vücut, boy, kilo, yaş; eklemler ölçüyle taşınır
 - K6 [ ] Cilt dokusu, normal harita, ten ve göz rengi
