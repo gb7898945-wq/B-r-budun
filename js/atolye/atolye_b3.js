@@ -15,8 +15,8 @@ try {
   tampon = await (await fetch(yol + "veri.bin?v=2")).arrayBuffer();
   BH = await (await fetch(yol + "b2_hedef.json?v=1")).json();
   btampon = await (await fetch(yol + "b2_hedef.bin?v=1")).arrayBuffer();
-  CH = await (await fetch(yol + "b3_hedef.json?v=2")).json();
-  ctampon = await (await fetch(yol + "b3_hedef.bin?v=2")).arrayBuffer();
+  CH = await (await fetch(yol + "b3_hedef.json?v=3")).json();
+  ctampon = await (await fetch(yol + "b3_hedef.bin?v=3")).arrayBuffer();
 } catch (e) { $("#fps").textContent = "Model yüklenemedi (dosyayı sunucudan/GitHub Pages'ten aç)."; throw e; }
 const al = (T, [o, n]) => new T(tampon, o, n);
 const temel = al(Float32Array, H.v), P = new Float32Array(temel), N = new Float32Array(temel.length);
@@ -83,6 +83,14 @@ function boyunEkle(b) {
     for (let k = 0; k < i.length; k++) for (let e = 0; e < 3; e++) P[i[k] * 3 + e] += f[k * 3 + e] * 0.5 * b * pay / 1000;
   }
 }
+// Meme boyutu (yalnız kadın): -1 küçük kap, +1 büyük kap hedefi (MPFB2); başka ölçülere bağlı değildir
+function memeEkle(m) {
+  if (!m) return;
+  const [v, d] = CH[m < 0 ? "meme-kucuk" : "meme-buyuk"];
+  const i = new Uint16Array(ctampon, ...v), f = new Int16Array(ctampon, ...d), c = (m > 0 ? 0.65 * m : -m) / 1000; // tam büyük kap top gibi durdu: +1 = hedefin %65'i
+  for (let k = 0; k < i.length; k++) for (let e = 0; e < 3; e++) P[i[k] * 3 + e] += f[k * 3 + e] * c;
+}
+
 function hazirEkle(g, c) {
   if (!c) return;
   const [v, d] = BH[`${g}-incr`];
@@ -157,6 +165,7 @@ function bicimle(d) {
     const c = oku(`b.${g}`) * hazirCarpani(g, oku("kilo"));
     if (g === "boyun") boyunEkle(c); else hazirEkle(g, c);
   }
+  if (cins === "k") memeEkle(oku("meme"));
 }
 
 function guncelle() {
@@ -329,6 +338,7 @@ function panel() {
   }
   p.insertAdjacentHTML("beforeend", "<b>Biçim</b>");
   if (sekme === "Vücut") surgu("Boyun Biçimi", "b.boyun", 0, 0);
+  if (sekme === "Vücut" && cins === "k") surgu("Meme boyutu", "meme", -1, 0);
   for (const [g, ad, k] of H.s) if (g === sekme) { const [az, cok] = (cins === "e" ? ERKEK_SINIR[k] : null) ?? SINIR[k] ?? [-1, 1]; surgu(ad, k, az, 0, "range", cok); }
   p.insertAdjacentHTML("beforeend", "<br><b>Kalite</b><br>");
   for (const [k, [ad]] of Object.entries(KALITE)) dugme(ad, () => { kaliteSec(k); panel(); }, kalite === k);
