@@ -3,7 +3,7 @@
 ## Oyun
 3D, tek oyunculu, açık dünya Göktürk oyunu. Hafızasını kaybetmiş bir er, fırtınada Asena'nın yol göstermesiyle bir obaya sığınır. three.js, bilgisayar ve telefon tarayıcısı. Depo: https://github.com/gb7898945-wq/B-r-budun
 Depodaki mevcut kodun üzerine devam edilir.
-Çalışma ortamı: yalnız telefon, Claude ücretsiz planı (TEKNIK.md T3, T3b).
+Çalışma ortamı: yalnız telefon, Claude ücretsiz planı (docs/TEKNIK.md T3, T3b).
 **Önemli:** Kullanıcının fiziksel klavyesi ve bilgisayarı yok; kod yazma, GitHub'a yükleme ve oyunu deneme dahil her şey telefon tarayıcısından yapılır. Oyunun hedef kitlesi bilgisayar ve telefon olabilir, ama geliştirme ve test tamamen telefon + dokunmatik ekran ile yürür. Klavye gerektiren bir görev (ör. 1.2.2) yazıldığında, kullanıcının o anda telefonda test edebileceği bir yol (geçici dokunmatik düğme vb.) da birlikte verilir; yalnızca kod yazılıp "bilgisayarda dene" denmez.
 
 ## Sohbet düzeni (yapay zekâ bunu kendiliğinden uygular)
@@ -22,7 +22,7 @@ Depodaki mevcut kodun üzerine devam edilir.
 **Bitirirken (kullanıcı istemeden)**
 5. Değişen her dosyayı tam ver: kodlar ve md'ler. Kodu sohbete açık yazma, indirilebilir dosya olarak sun. Hangi klasöre yükleneceğini yaz.
 6. DURUM.md'yi güncelle: tik, sıradaki görev, dosyalar, hata, son not.
-7. Yeni dosya açıldıysa KOD.md'ye, yeni karar çıktıysa ilgili md'ye ekle.
+7. Yeni dosya açıldıysa docs/KOD.md'ye, yeni karar çıktıysa ilgili md'ye ekle.
 8. Kullanıcı "kapat" derse (hakkı azaldıysa) yarım işi "Son not"a yaz ve güncel DURUM.md'yi ver.
 
 ## Teslimde bağlantılar (her zaman)
@@ -36,7 +36,9 @@ Depodaki mevcut kodun üzerine devam edilir.
 
 | Klasör | Yükleme bağlantısı |
 |---|---|
-| Ana sayfa (index.html, karakter-atolyesi.html, md dosyaları) | https://github.com/gb7898945-wq/B-r-budun/upload/main |
+| Ana sayfa (index.html, karakter-atolyesi*.html, DURUM.md, README.md) | https://github.com/gb7898945-wq/B-r-budun/upload/main |
+| docs/ (proje belgeleri) | https://github.com/gb7898945-wq/B-r-budun/upload/main/docs |
+| docs/raporlar/ (atölye raporları) | https://github.com/gb7898945-wq/B-r-budun/upload/main/docs/raporlar |
 | js | https://github.com/gb7898945-wq/B-r-budun/upload/main/js |
 | js/atolye | https://github.com/gb7898945-wq/B-r-budun/upload/main/js/atolye |
 | js/kisi | https://github.com/gb7898945-wq/B-r-budun/upload/main/js/kisi |
@@ -47,7 +49,7 @@ Depodaki mevcut kodun üzerine devam edilir.
 ## Hangi görevde hangi dosya (yalnız bunları iste)
 | Görev | İste |
 |---|---|
-| Her kod görevi | KURALLAR.md, KOD.md, ilgili kod dosyası |
+| Her kod görevi | docs/KURALLAR.md, docs/KOD.md, ilgili kod dosyası |
 | Görsel, hız, model, etkileşim | YONTEM ilgili başlık |
 | 1.1 | GORSEL G1, G4, G5 |
 | 1.2 | GORSEL G2, G3; MEKANIK M1 |
@@ -71,37 +73,37 @@ Depodaki mevcut kodun üzerine devam edilir.
 Dosyayı parça parça okuyabiliyorsan önce yalnız başlıklara bak, sonra tablodaki bölümü (ör. G3, M1) oku. Okuyamıyorsan yalnız gereken dosyayı iste.
 
 ## Görevi anlama
-Kodlamadan önce en fazla 5 maddeyle "bitince ne görülecek" yaz. Dosyalarda yazmayan bir görsel ya da mekanik ayrıntı gerekiyorsa en fazla 3 soru sor; cevabı GORSEL.md veya MEKANIK.md'ye ekle.
+Kodlamadan önce en fazla 5 maddeyle "bitince ne görülecek" yaz. Dosyalarda yazmayan bir görsel ya da mekanik ayrıntı gerekiyorsa en fazla 3 soru sor; cevabı docs/GORSEL.md veya docs/MEKANIK.md'ye ekle.
 
 Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev gerektiriyorsa iste.
 
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- SIRADAKİ GÖREV: KARAKTER.md K2 (kullanıcı yönü onaylayınca). 2.3.4.2 parmakla döndürme de telefonda onay bekliyor.
-- Karakter işi: 2.3.4.2 - 2.3.4.4 artık KARAKTER.md sırasıyla yürür.
-- Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, js/gunluk.js, js/kisi/gercek.js, js/kisi/yuz.js, js/kisi/bicim.js, js/yuz_paneli.js, veri/sozler.json (bkz. KOD.md)
+- SIRADAKİ GÖREV: docs/KARAKTER.md K2 (kullanıcı yönü onaylayınca). 2.3.4.2 parmakla döndürme de telefonda onay bekliyor.
+- Karakter işi: 2.3.4.2 - 2.3.4.4 artık docs/KARAKTER.md sırasıyla yürür.
+- Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, js/gunluk.js, js/kisi/gercek.js, js/kisi/yuz.js, js/kisi/bicim.js, js/yuz_paneli.js, veri/sozler.json (bkz. docs/KOD.md)
 - Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). js/kisi/kilic.js kullanılmıyor (js/kilic.js'nin kopyası), silinebilir. Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
 - Son not (27.12): B3 sayfasına "Karın kası" sürgüsü eklendi (kadın ve erkek). ONAY BEKLİYOR [~], A16'da denenmedi.
 - Önceki not (27.12): B3 sayfasına yalnız kadında "Popo boyutu" sürgüsü eklendi. ONAY BEKLİYOR [~], A16'da denenmedi.
 - Önceki not (27.12): B4 kas sertliği / lif denemesi İPTAL edildi ve silindi. B3 sayfasına yalnız kadında "Meme boyutu" sürgüsü eklendi. ONAY BEKLİYOR [~], A16'da denenmedi.
-- Önceki not (27.12, B3 Boyun Biçimi %50): neck-scale-depth-incr ve neck-scale-horiz-decr (MPFB2 30c159e, CC0) b3_hedef'e eklendi; sürgü "Boyun Biçimi", Tüm kaslar dışında; çevre payı sınırı kalktı. ONAY BEKLİYOR [~], A16'da denenmedi. Dosyalar GitHub'da (f2d5840); birleşik geometri testi tekrarlandı, D/H lisans kaydı ve KOD.md güncellendi.
+- Önceki not (27.12, B3 Boyun Biçimi %50): neck-scale-depth-incr ve neck-scale-horiz-decr (MPFB2 30c159e, CC0) b3_hedef'e eklendi; sürgü "Boyun Biçimi", Tüm kaslar dışında; çevre payı sınırı kalktı. ONAY BEKLİYOR [~], A16'da denenmedi. Dosyalar GitHub'da (f2d5840); birleşik geometri testi tekrarlandı, D/H lisans kaydı ve docs/KOD.md güncellendi.
 - Önceki not (27.12, B3 boyun testi 2. aşama): B3 sayfasına "BOYUN TESTİ (2. aşama)" düğmesi eklendi (js/atolye/b3_boyun_test.js; kalınlık -1/0/1 x boyun 0/1, erkek-kadın, ZIP), ONAY BEKLİYOR [~]. Bilgisayar tarayıcısında 36 görüntü, tekrar 12/12 aynı, boyun sürgüsü 6/6 durumda geometriyi değiştirdi; A16'da denenmedi. Kalınlık 1 iken boyun yalnız enseyi ekliyor (önden neredeyse görünmüyor). B3 geometrisi değişmedi.
 - Önceki not (27.12, B3 tam test): B3 sayfasına "TAM TESTİ BAŞLAT" düğmesi eklendi (js/atolye/b3_test.js; geometri, 32 WebGL görüntüsü, performans, ZIP), ONAY BEKLİYOR [~]. Bilgisayar tarayıcısında (yazılımsal ekran kartı, kısaltılmış süre) tamamlandı: B2-B3 boyun 0 farkı 20/20 durumda 0, 32/32 görüntü dolu. A16'da denenmedi. Sıradaki: kullanıcı A16'da testi çalıştırır, ZIP'i değerlendirmeye gönderir. B3, anatomik hedefler, oran.js, oran_b3.js, B2 değişmedi; trapez (B3.2) ve K3'e geçilmedi.
-- Önceki not (26.12, B3): B3.0 + B3.1 yapıldı (ATOLYE_B3_RAPOR.md), ONAY BEKLİYOR [~]: karakter-atolyesi-b3.html, telefonda denenmedi. Sıradaki: kullanıcı yalnız B3 özelliklerini dener (tam ZIP testi istenmez). Trapez B3.2 (özel geometrik hedef, yuvarlak parça/yapıştırma yok), kadın oranları B5. K3'e geçilmez.
-- Önceki not (26.12, inceleme): A16 "Tam test (ZIP)" tamamlandı, tekrar istenmez. Rapor: ATOLYE_B2_INCELEME.md. Kod değişmedi. Sıradaki: kullanıcı ChatGPT ile değerlendirir; öneri B3.0 + B3.1 ayrı sayfada. K2 onaylanmadı, K3'e geçilmez.
-- Önceki not: Otomatik test eklendi (ATOLYE_TEST_RAPOR.md), ONAY BEKLİYOR [~]: karakter-atolyesi-test.html. Sıradaki: kullanıcı A16'da "Tam test (ZIP)" çalıştırır, ZIP'i Claude ve ChatGPT'ye gönderir; B3 sonucuna göre. K3'e geçilmez.
-- Önceki not: K2.3-B2 (ATOLYE_K23B2_RAPOR.md), ONAY BEKLİYOR [~]: karakter-atolyesi-b2.html; eski kabartma yok, 8 bölge hazır hedefle. B telefonda olumlu başlangıç sayıldı, K2 onaylanmadı. Sıradaki: kullanıcı A16'da B2'yi dener; onaydan sonra B3 (boyun, kalça). Normal harita sonra. K3'e geçilmez.
-- Önceki not: K2.3-B denemesi yapıldı (ATOLYE_K23B_RAPOR.md), ONAY BEKLİYOR [~], telefonda denenmedi. Ayrı sayfa: karakter-atolyesi-b.html; çalışan atölye değişmedi. Sıradaki: kullanıcı A16'da dener, "Elle ölçüm" raporunu gönderir. Normal harita ve CC BY / BY-SA henüz yok. K3'e geçilmez.
-- Önceki not: K2.3-T Samsung A16'da denendi: 60 FPS, takılma yok; çalışan sürüm KORUNUR. Kas görünüşü beğenilmedi; değerlendirme KAS_DEGERLENDIRME.md. Kullanıcı ChatGPT ile karar verene kadar kod değişmez. K3'e geçilmez.
-- Önceki not: K2.3-T teşhis sistemi eklendi (ATOLYE_K23T_RAPOR.md), ONAY BEKLİYOR [~]. Test telefonu Samsung Galaxy A16. Sıradaki: kullanıcı "Otomatik test" + "Performans raporunu kopyala" sonucunu gönderir; darboğaz o rapora göre düzeltilir. K3'e geçilmez.
-- Önceki not: K2.3-P performans düzeltmesi yapıldı (ATOLYE_K23P_RAPOR.md), ONAY BEKLİYOR [~], gerçek telefonda denenmedi. Kullanıcı telefonda deneyip "Ölçüm" sonucunu gönderecek. K2 onaylanmadı; K3'e geçilmez.
-- Önceki not: K2.3 (ATOLYE_K23_RAPOR.md). Telefonda kas sürgülerinde yaklaşık 1 dk donma görüldü; K2.3-P bunun için yapıldı.
-- Önceki not: K2.2 birleşik sürgü düzeltmeleri (ATOLYE_K22_RAPOR.md).
-- Önceki not: K2.1 kalite kontrolü (ATOLYE_K21_RAPOR.md).
+- Önceki not (26.12, B3): B3.0 + B3.1 yapıldı (docs/raporlar/ATOLYE_B3_RAPOR.md), ONAY BEKLİYOR [~]: karakter-atolyesi-b3.html, telefonda denenmedi. Sıradaki: kullanıcı yalnız B3 özelliklerini dener (tam ZIP testi istenmez). Trapez B3.2 (özel geometrik hedef, yuvarlak parça/yapıştırma yok), kadın oranları B5. K3'e geçilmez.
+- Önceki not (26.12, inceleme): A16 "Tam test (ZIP)" tamamlandı, tekrar istenmez. Rapor: docs/raporlar/ATOLYE_B2_INCELEME.md. Kod değişmedi. Sıradaki: kullanıcı ChatGPT ile değerlendirir; öneri B3.0 + B3.1 ayrı sayfada. K2 onaylanmadı, K3'e geçilmez.
+- Önceki not: Otomatik test eklendi (docs/raporlar/ATOLYE_TEST_RAPOR.md), ONAY BEKLİYOR [~]: karakter-atolyesi-test.html. Sıradaki: kullanıcı A16'da "Tam test (ZIP)" çalıştırır, ZIP'i Claude ve ChatGPT'ye gönderir; B3 sonucuna göre. K3'e geçilmez.
+- Önceki not: K2.3-B2 (docs/raporlar/ATOLYE_K23B2_RAPOR.md), ONAY BEKLİYOR [~]: karakter-atolyesi-b2.html; eski kabartma yok, 8 bölge hazır hedefle. B telefonda olumlu başlangıç sayıldı, K2 onaylanmadı. Sıradaki: kullanıcı A16'da B2'yi dener; onaydan sonra B3 (boyun, kalça). Normal harita sonra. K3'e geçilmez.
+- Önceki not: K2.3-B denemesi yapıldı (docs/raporlar/ATOLYE_K23B_RAPOR.md), ONAY BEKLİYOR [~], telefonda denenmedi. Ayrı sayfa: karakter-atolyesi-b.html; çalışan atölye değişmedi. Sıradaki: kullanıcı A16'da dener, "Elle ölçüm" raporunu gönderir. Normal harita ve CC BY / BY-SA henüz yok. K3'e geçilmez.
+- Önceki not: K2.3-T Samsung A16'da denendi: 60 FPS, takılma yok; çalışan sürüm KORUNUR. Kas görünüşü beğenilmedi; değerlendirme docs/raporlar/KAS_DEGERLENDIRME.md. Kullanıcı ChatGPT ile karar verene kadar kod değişmez. K3'e geçilmez.
+- Önceki not: K2.3-T teşhis sistemi eklendi (docs/raporlar/ATOLYE_K23T_RAPOR.md), ONAY BEKLİYOR [~]. Test telefonu Samsung Galaxy A16. Sıradaki: kullanıcı "Otomatik test" + "Performans raporunu kopyala" sonucunu gönderir; darboğaz o rapora göre düzeltilir. K3'e geçilmez.
+- Önceki not: K2.3-P performans düzeltmesi yapıldı (docs/raporlar/ATOLYE_K23P_RAPOR.md), ONAY BEKLİYOR [~], gerçek telefonda denenmedi. Kullanıcı telefonda deneyip "Ölçüm" sonucunu gönderecek. K2 onaylanmadı; K3'e geçilmez.
+- Önceki not: K2.3 (docs/raporlar/ATOLYE_K23_RAPOR.md). Telefonda kas sürgülerinde yaklaşık 1 dk donma görüldü; K2.3-P bunun için yapıldı.
+- Önceki not: K2.2 birleşik sürgü düzeltmeleri (docs/raporlar/ATOLYE_K22_RAPOR.md).
+- Önceki not: K2.1 kalite kontrolü (docs/raporlar/ATOLYE_K21_RAPOR.md).
 - Önceki not: Kas sistemi yeniden yazıldı (18 grup; js/atolye/kas.js + kas_verisi.js; harita sürgü değişince bir kez hesaplanır), ONAY BEKLİYOR [~], telefonda denenmedi.
 - Önceki not (26.12): K2 geri bildirimi uygulandı, ONAY BEKLİYOR [~] (telefonda denenmedi): parmakla kamera (js/atolye/kamera.js), 12 bölgede kas belirginliği (js/atolye/kas.js), göz kısıklığı. Telefonda FPS'e bakılacak. Kullanıcı onaylamadan K3'e geçilmez.
-- Önceki not (K2): K2 yapıldı, ONAY BEKLİYOR [~]: karakter-atolyesi.html + js/atolye + model/atolye (ayrıntı ATOLYE_RAPOR.md). Telefonda denenmedi. Kullanıcı değerlendirmeden K3'e geçilmez.
+- Önceki not (K2): K2 yapıldı, ONAY BEKLİYOR [~]: karakter-atolyesi.html + js/atolye + model/atolye (ayrıntı docs/raporlar/ATOLYE_RAPOR.md). Telefonda denenmedi. Kullanıcı değerlendirmeden K3'e geçilmez.
 - Önceki not (yüz): 2.3.4.2 sürüyor. Kullanıcının seçtiği 6 sayı (40, 25, 45, 35, 60, 20) varsayılan yapıldı. Yüz panelinde Önden/Çapraz/Yandan düğmeleri kaldırıldı; üstte parmak sürüklenince kamera başın çevresinde döner (arkası dahil, yukarı/aşağı da). "Özgün yüz" hepsini 0 yapar. Bilgisayar ortamındaki tarayıcıda dokunma taklidiyle denendi, telefonda denenmedi.
   - Sıradaki: kullanıcı telefonda dener. Sonra aşağıdaki "Kalan (yüz)" işleri (yandan bakınca örgü düz şerit gibi görünüyor).
   - Kalan (yüz): boyun kalınlaştırma (gövde ağıyla birlikte), saç/sakal/bıyık/kaş tel tutamları (hair cards), 3D sarılı örgü, küpe yeri ve kalınlığı, kulak şekli.
