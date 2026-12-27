@@ -47,10 +47,15 @@ const malzeme = kas.malzeme;
 // Hangi B3 sürgüsü hangi kas grubunun bağlantı çizgisini açar
 const BAG = { trapez: "sirt", omuz: "omuz", gogus: "gogus", karin: "karin", sira: "karin", bel: "karin", sirt: "sirt", kalca: "uyluk",
   pazi: "ustkol", arka: "ustkol", onkol: "onkol", ustb: "uyluk", arkab: "uyluk", altb: "baldir" };
+const UST = { boyun: 1.8, trapez: 1.5, yuzk: 1.4 }; // bu gruplar alçak tanımlı, pay yükseltildi
 function kasUygula() {
   const d = dengele(etkinDegerler(cins, durum[cins], H.s)), guc = oku("baglanti", 0.7);
   const ortu = 1 - 0.7 * Math.max(0, d.kilo ?? 0);
-  kas.ayarla((k) => (BAG[k] ? Math.min(1, (d[`b.${BAG[k]}`] ?? 0) + 0.5 * Math.max(0, d.kas ?? 0)) * guc * ortu * (cins === "k" ? KADIN_CARPAN[k] : 1) : 0), cins === "k");
+  kas.ayarla((k) => {
+    let s = BAG[k] ? Math.min(1, (d[`b.${BAG[k]}`] ?? 0) + 0.5 * Math.max(0, d.kas ?? 0)) : 0;
+    if (k in UST) s = Math.max(s, oku(`kas_${k}`, 0.5) * UST[k]); // boyun, trapez, yüz: kendi sürgüsü
+    return s * guc * ortu * (cins === "k" ? KADIN_CARPAN[k] : 1);
+  }, cins === "k");
 }
 const BOLGE = [["omuz", "Omuz"], ["gogus", "Göğüs"], ["sirt", "Sırt"], ["karin", "Karın sıkılığı"],
   ["ustkol", "Üst kol"], ["onkol", "Ön kol"], ["uyluk", "Uyluk"], ["baldir", "Baldır"], ["boyun", "Boyun Biçimi"]];
@@ -369,6 +374,9 @@ function panel() {
   }
   p.insertAdjacentHTML("beforeend", "<b>Biçim</b>");
   if (sekme === "Vücut") surgu("Kas bağlantısı", "baglanti", 0, 0.7);
+  if (sekme === "Vücut") surgu("Boyun kasları", "kas_boyun", 0, 0.5);
+  if (sekme === "Vücut") surgu("Omuz üstü (trapez)", "kas_trapez", 0, 0.5);
+  if (sekme === "Yüz") surgu("Yüz kasları", "kas_yuzk", 0, 0.5);
   if (sekme === "Vücut") surgu("Boyun Biçimi", "b.boyun", 0, 0);
   if (sekme === "Vücut") surgu("Karın kası", "karinKasi", 0, 0);
   if (sekme === "Vücut" && cins === "k") surgu("Meme boyutu", "meme", -1, 0);
