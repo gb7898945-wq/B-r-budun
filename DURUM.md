@@ -81,8 +81,9 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- Son not (27.12, Karışım atölye 0): boyun, trapez ve yüz kası sürgüleri eklendi; trapez sürgüsü artık omuz-boyun arasına hacim de veriyor. [~] ONAY BEKLİYOR, A16'da denenmedi.
-- Son not (27.12, Karışım atölye 0): ayrı sayfa karisim-atolye0.html; B3 hacmi + eski atölyenin kas bağlantı yerleşimi (lif yok, oluk soluk). [~] ONAY BEKLİYOR, A16'da denenmedi.
+- Son not (28.12): Karışım atölye 0'a eski atölyedeki El ve Ayak kasları taşındı. [~] ONAY BEKLİYOR, A16'da denenmedi. Sıradaki karar: Karışım ana atölye adresinde açılsın mı.
+- Son not (27.12, Karışım atölye 0): boyun, trapez ve yüz kası sürgüleri eklendi; trapez sürgüsü artık omuz-boyun arasına hacim de veriyor. [x] ONAYLANDI (28.12).
+- Son not (27.12, Karışım atölye 0): ayrı sayfa karisim-atolye0.html; B3 hacmi + eski atölyenin kas bağlantı yerleşimi (lif yok, oluk soluk). [x] ONAYLANDI (28.12).
 - [x] ONAYLANDI (27.12): B3 sürgü dengeleme.
 - Son not (27.12, sürgü dengeleme): B3 sayfasında birlikte yükselen sürgüler otomatik kısılıyor (atolye/js/dengele.js). Tek sürgü kısılmaz. [x] onaylandı.
 - [x] ONAYLANDI (27.12): B3 Boyun Biçimi, Meme boyutu, Popo boyutu, Karın kası; depo temizliği (sayfalar telefonda açılıyor).
