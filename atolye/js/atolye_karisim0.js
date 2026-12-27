@@ -420,3 +420,6 @@ cizer.setAnimationLoop(() => {
   teshis.kare();
   teshis.ciz(() => cizer.render(sahne, kamera));
 });
+
+// K3 sayfası (k3.js) bedeni buradan okur
+export const k3Kopru = { temel, P, vi, govde, gozler, kisi, $ };
