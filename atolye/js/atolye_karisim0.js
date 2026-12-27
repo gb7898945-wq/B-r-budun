@@ -115,6 +115,20 @@ function memeEkle(m) {
   for (let k = 0; k < i.length; k++) for (let e = 0; e < 3; e++) P[i[k] * 3 + e] += f[k * 3 + e] * c;
 }
 
+// Üst trapez hacmi: boyun yanından omuz ucuna yumuşak yükselti (yapıştırma parça yok, var olan yüzey itilir)
+function trapezEkle(m) {
+  if (!m) return;
+  const c = m * 0.25 * (cins === "k" ? 0.5 : 1), yum = THREE.MathUtils.smoothstep;
+  for (let i = 0; i < temel.length; i += 3) {
+    const x = Math.abs(temel[i]), y = temel[i + 1];
+    if (x > 1.9 || y < 5.2 || y > 7) continue;
+    const u = (x - 0.25) / 1.65; if (u <= 0) continue;
+    const ny = temelN[i + 1] / (Math.hypot(temelN[i], temelN[i + 1], temelN[i + 2]) || 1);
+    const w = Math.sin(Math.PI * Math.pow(u, 0.8)) ** 1.6 * yum(ny, -0.1, 0.7) * yum(y, 5.2, 5.7) * (1 - yum(y, 6.5, 7));
+    P[i] += Math.sign(temel[i]) * c * w * 0.15; P[i + 1] += c * w; P[i + 2] -= c * w * 0.2;
+  }
+}
+
 // Popo boyutu (yalnız kadın): -1..1, MPFB2 buttocks-volume hedefleri. Bel/kalça oran hesabından SONRA eklenir.
 function popoEkle(m) {
   if (!m) return;
@@ -175,7 +189,7 @@ function yazilar() {
 
 // Bedeni etkileyen ayarların özeti (ten rengi bedeni değiştirmez)
 const anahtarBul = () => cins + JSON.stringify(Object.entries(durum[cins])
-  .filter(([k, v]) => k !== "ten" && v !== (k === "koken" ? 0.5 : 0)).sort());
+  .filter(([k, v]) => k !== "ten" && (k.startsWith("kas_") || v !== (k === "koken" ? 0.5 : 0))).sort());
 // Sürgü olayları kare başına bir hesaba indirilir
 function planla() {
   if (planli) return;
@@ -221,6 +235,7 @@ function guncelle() {
       if (ayar.oran) oran = oranla(cins, d, say, P, halka[cins]); else say(d);
       if (ayar.yumusat) gevset(P, referans[cins]);
       if (cins === "k") popoEkle(d.popo ?? 0);
+      trapezEkle(durum[cins].kas_trapez ?? 0.5);
       sonD = oran.d;
       not = oran.sinirli ? `Bel/kalça oranı sınırı devrede (${oran.oran.toFixed(2)}). ` : "";
     });
