@@ -81,6 +81,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
+- Son not (27.12, Karışım atölye 0): boyun, trapez ve yüz kası sürgüleri eklendi. [~] ONAY BEKLİYOR, A16'da denenmedi.
 - Son not (27.12, Karışım atölye 0): ayrı sayfa karisim-atolye0.html; B3 hacmi + eski atölyenin kas bağlantı yerleşimi (lif yok, oluk soluk). [~] ONAY BEKLİYOR, A16'da denenmedi.
 - [x] ONAYLANDI (27.12): B3 sürgü dengeleme.
 - Son not (27.12, sürgü dengeleme): B3 sayfasında birlikte yükselen sürgüler otomatik kısılıyor (atolye/js/dengele.js). Tek sürgü kısılmaz. [x] onaylandı.
