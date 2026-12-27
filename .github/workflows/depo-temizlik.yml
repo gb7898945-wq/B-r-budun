@@ -1,0 +1,91 @@
+name: Depo temizligi 1
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  temizlik:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Yedek etiketi ve temizlik
+        shell: bash
+        run: |
+          set -euo pipefail
+          TABAN=05f5a6a46441529c0e99dc7625f1ff9e93083ac6
+          ETIKET=yedek-temizlik-oncesi
+          # incelenen surumden sonra yalniz bu dosya eklenmis olmali
+          FARK=$(git diff --name-only $TABAN HEAD)
+          [ "$FARK" = ".github/workflows/depo-temizlik.yml" ] || { echo "DUR: depo degismis: $FARK"; exit 1; }
+          if ! git rev-parse -q --verify "refs/tags/$ETIKET" >/dev/null; then
+            git tag "$ETIKET" $TABAN
+            git push origin "refs/tags/$ETIKET"
+          fi
+          [ "$(git ls-remote origin "refs/tags/$ETIKET" | cut -f1)" = "$TABAN" ] || { echo "DUR: yedek etiketi dogrulanamadi"; exit 1; }
+          echo "Yedek etiketi dogrulandi: $ETIKET -> $TABAN"
+          cat > /tmp/temizle.py <<'PY'
+          import os, re, subprocess
+          def git(*a): return subprocess.check_output(["git", *a], text=True)
+          def oku(p): return open(p, encoding="utf-8", newline="").read()
+          def yaz(p, s): open(p, "w", encoding="utf-8", newline="").write(s)
+          def degis(p, a, b):
+              s = oku(p); assert s.count(a) == 1, (p, a); yaz(p, s.replace(a, b))
+
+          # 1) eski kök kopyası gerçekten kullanılmıyor mu?
+          for f in git("ls-files", "*.html", "*.js").split():
+              if f == "atolye_b3.js": continue
+              for m in re.findall(r'["\'`]([^"\'`\n]*atolye_b3\.js)', oku(f)):
+                  yol = os.path.normpath(os.path.join(os.path.dirname(f), m))
+                  assert yol != "atolye_b3.js", f"{f} kökteki kopyayı kullanıyor"
+          git("rm", "-q", "atolye_b3.js")
+
+          # 2) belgeleri taşı
+          kok = [f for f in git("ls-files", "*.md").split() if "/" not in f and f not in ("DURUM.md", "README.md")]
+          yeni = {f: ("docs/raporlar/" if f.startswith("ATOLYE_") or f == "KAS_DEGERLENDIRME.md" else "docs/") + f for f in kok}
+          os.makedirs("docs/raporlar", exist_ok=True)
+          for e, y in yeni.items(): git("mv", e, y)
+
+          # 3) belge adlarını yeni yollarıyla yaz (depo köküne göre)
+          desen = re.compile(r"(?<![\w/.-])(" + "|".join(re.escape(f[:-3]) for f in yeni) + r")\.md\b")
+          for p in ["DURUM.md", *yeni.values()]:
+              s = oku(p); t = desen.sub(lambda m: yeni[m.group(1) + ".md"], s)
+              if t != s: yaz(p, t)
+
+          U = "https://github.com/gb7898945-wq/B-r-budun/upload/main"
+          degis("DURUM.md", f"| Ana sayfa (index.html, karakter-atolyesi.html, md dosyaları) | {U} |",
+                f"| Ana sayfa (index.html, karakter-atolyesi*.html, DURUM.md, README.md) | {U} |\n| docs/ (proje belgeleri) | {U}/docs |\n| docs/raporlar/ (atölye raporları) | {U}/docs/raporlar |")
+          degis("docs/KURALLAR.md", "- index.html ve md dosyaları ana sayfada",
+                "- index.html, DURUM.md ve README.md ana sayfada\n- docs/ proje belgeleri, docs/raporlar/ atölye raporları")
+          degis("docs/KOD.md", "İlgili:", "Belge yeri: docs/ (raporlar docs/raporlar/); DURUM.md ana sayfada.\nİlgili:")
+
+          yaz("README.md", """# Börü Budun
+
+          Göktürk döneminde geçen, tarayıcıda çalışan 3B tek oyunculu oyun (three.js).
+
+          - Oyun: `index.html` (kod `js/`, veri `veri/`, model `model/`)
+          - Karakter atölyesi: `karakter-atolyesi*.html` (kod `js/atolye/`, veri `model/atolye/`)
+          - Çalışmaya başlarken: [DURUM.md](DURUM.md)
+          - Belgeler: [docs/](docs/), atölye raporları: [docs/raporlar/](docs/raporlar/)
+          - Lisanslar: [model/KAYNAK.md](model/KAYNAK.md), [model/atolye/LISANS_CC0.md](model/atolye/LISANS_CC0.md)
+          """)
+          git("add", "-A", "DURUM.md", "README.md", "docs")
+
+          # 4) kontrol: anılan her belge var mı, kod/veri değişmedi mi?
+          eksik = []
+          for p in ["DURUM.md", "README.md", *yeni.values()]:
+              for m in re.findall(r"(?<![\w.:/-])((?:[\w-]+/)*[\w-]+\.md)\b", oku(p)):
+                  if not os.path.exists(m): eksik.append((p, m))
+          print("Bulunamayan belge adları:", eksik or "yok")
+          assert not [x for x in eksik if os.path.basename(x[1]) in yeni], "taşınan belgeye eski yol kaldı"
+          for l in git("diff", "--cached", "--name-status", "-M", "HEAD").splitlines():
+              k, *d = l.split("\t")
+              assert all(x.endswith(".md") for x in d) or (k == "D" and d == ["atolye_b3.js"]), l
+          print(git("diff", "--cached", "--stat", "-M", "HEAD"))
+          PY
+          python3 /tmp/temizle.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Depo temizligi 1: eski atolye_b3.js kopyasi kaldirildi, belgeler docs/ altina tasindi"
+          git push origin HEAD:main
+          echo "Temizlik commit kimligi: $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
