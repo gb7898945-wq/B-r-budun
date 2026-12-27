@@ -3,7 +3,7 @@
 // Kas belirginliği. Kas yerleşimi (alan) arka planda BİR KEZ hesaplanır (kas_isci.js); sürgü değişince
 // yükseklik haritası tek ve ucuz bir GPU geçişiyle birleştirilir. Her karede yalnız bu harita okunur.
 import * as THREE from "three";
-import { KASLAR as TUM, KEMIK, kaslariYaz } from "./kas_verisi.js?v=3";
+import { KASLAR as TUM, KEMIK, kaslariYaz } from "../atolye/js/kas_verisi.js?v=3";
 export const KASLAR = TUM.filter(([k]) => k !== "yuzk");
 export const HAZIR = ["gogus", "karin", "omuz", "sirt"];
 
@@ -128,7 +128,7 @@ export function kasKur(cizer, temel, temelN, vi, uv, ix, meme, teshis) {
   function alanHazirla() {
     if (isci || !boy || alanU.kimlik.value) return;
     const hata = (e) => { console.error(e.message ?? e); isci?.terminate(); isci = null; bildir("Kas haritası hazırlanamadı; bir kas sürgüsüne yeniden dokun."); };
-    try { isci = new Worker(new URL("./kas_isci.js?v=1", import.meta.url), { type: "module" }); } catch (e) { return hata(e); }
+    try { isci = new Worker(new URL("../atolye/js/kas_isci.js?v=1", import.meta.url), { type: "module" }); } catch (e) { return hata(e); }
     bildir("Kas haritası arka planda hazırlanıyor…");
     isci.onerror = hata;
     isci.onmessage = ({ data }) => {

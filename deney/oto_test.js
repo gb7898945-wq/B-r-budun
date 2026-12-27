@@ -1,6 +1,6 @@
 // Tam otomatik test: ÖNCE performans, SONRA görüntü; sonuç tek ZIP (PNG + rapor.md + rapor.json).
 import * as THREE from "three";
-import { zipYap } from "./zip.js?v=1";
+import { zipYap } from "../atolye/js/zip.js?v=1";
 
 const HIZ = new URLSearchParams(location.search).has("hizli") ? 0.15 : 1; // yalnız geliştirme denemesi
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));

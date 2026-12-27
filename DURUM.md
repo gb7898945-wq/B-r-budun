@@ -84,7 +84,8 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - Karakter işi: 2.3.4.2 - 2.3.4.4 artık docs/KARAKTER.md sırasıyla yürür.
 - Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, js/gunluk.js, js/kisi/gercek.js, js/kisi/yuz.js, js/kisi/bicim.js, js/yuz_paneli.js, veri/sozler.json (bkz. docs/KOD.md)
 - Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). js/kisi/kilic.js kullanılmıyor (js/kilic.js'nin kopyası), silinebilir. Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
-- Son not (27.12, depo temizligi 2): atölye kodu atolye/js/, verisi atolye/model/ altına taşındı; sayfa adresleri aynı. ONAY BEKLİYOR [~]: sayfalar telefonda denenmedi.
+- Son not (27.12, depo temizligi 3): eski denemeler (B atolyesi, test sayfasi, insan denemesi) deney/ altina tasindi. ONAY BEKLIYOR [~]: telefonda denenmedi.
+- Önceki not (27.12, depo temizligi 2): atölye kodu atolye/js/, verisi atolye/model/ altına taşındı; sayfa adresleri aynı. ONAY BEKLİYOR [~]: sayfalar telefonda denenmedi.
 - Önceki not (27.12): B3 sayfasına "Karın kası" sürgüsü eklendi (kadın ve erkek). ONAY BEKLİYOR [~], A16'da denenmedi.
 - Önceki not (27.12): B3 sayfasına yalnız kadında "Popo boyutu" sürgüsü eklendi. ONAY BEKLİYOR [~], A16'da denenmedi.
 - Önceki not (27.12): B4 kas sertliği / lif denemesi İPTAL edildi ve silindi. B3 sayfasına yalnız kadında "Meme boyutu" sürgüsü eklendi. ONAY BEKLİYOR [~], A16'da denenmedi.
