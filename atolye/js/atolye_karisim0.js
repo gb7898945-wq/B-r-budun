@@ -391,3 +391,7 @@ const surguOyna = (k, v) => {
   if (!i) throw new Error(`Sürgü bulunamadı: ${k}`);
   i.value = v; i.dispatchEvent(new Event("input"));
 };
+cizer.setAnimationLoop(() => {
+  teshis.kare();
+  teshis.ciz(() => cizer.render(sahne, kamera));
+});
