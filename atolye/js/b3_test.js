@@ -33,14 +33,14 @@ function fark(a, b) {
 // Gerçek B2 sayfasını gizli çerçevede çalıştırır: kaynak okunur, sonuna yalnız okuma kancası eklenir (dosya değişmez)
 async function b2Ac() {
   const tam = (p) => new URL(p, location.href).href, metin = async (p) => { const r = await fetch(tam(p)); if (!r.ok) throw new Error(`${p} okunamadı`); return r.text(); };
-  const modul = tam("js/atolye/atolye_b2.js");
-  const kod = (await metin("js/atolye/atolye_b2.js"))
+  const modul = tam("atolye/js/atolye_b2.js");
+  const kod = (await metin("atolye/js/atolye_b2.js"))
     .replace(/from "\.\/([^"]+)"/g, (_, d) => `from "${new URL(d, modul).href}"`).replaceAll("import.meta.url", JSON.stringify(modul)) +
     `\nwindow.__b2 = { async hesapla(c, d) { cins = c; durum[c] = { ...d }; iptal(); bellek.clear(); sonAnahtar = ""; guncelle();
       const t = performance.now(); while (!bellek.has(anahtarBul())) { if (performance.now() - t > 40000) throw new Error("B2 zaman aşımı"); await new Promise((r) => setTimeout(r, 40)); }
       return P.slice(); } };`;
   const url = URL.createObjectURL(new Blob([kod], { type: "text/javascript" }));
-  const html = (await metin("karakter-atolyesi-b2.html")).replace(/src="js\/atolye\/atolye_b2\.js[^"]*"/, `src="${url}"`);
+  const html = (await metin("karakter-atolyesi-b2.html")).replace(/src="atolye\/js\/atolye_b2\.js[^"]*"/, `src="${url}"`);
   const f = Object.assign(document.createElement("iframe"), { srcdoc: html });
   f.style.cssText = "position:fixed;left:-500px;width:200px;height:300px";
   document.body.append(f);

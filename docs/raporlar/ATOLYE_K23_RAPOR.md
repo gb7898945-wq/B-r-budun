@@ -3,8 +3,8 @@
 Telefonda DENENMEDİ. Ana oyun dosyaları ve model/ verisi değişmedi. K2 onaylanmadı, K3'e geçilmedi.
 
 ## Yapılanlar
-1. Kesişme çözücü (js/atolye/kesisme.js): sürgü durunca kesişen üçgenleri bulur, o bölgeyi yumuşatır ya da hafifçe içeri çeker.
-2. Bel/kalça çevre oranı sınırı (js/atolye/oran.js): erkek 0,74-0,98, kadın 0,65-0,85. Aşılırsa bel, kalça, V, karın, uyluk sürgüleri kısılır.
+1. Kesişme çözücü (atolye/js/kesisme.js): sürgü durunca kesişen üçgenleri bulur, o bölgeyi yumuşatır ya da hafifçe içeri çeker.
+2. Bel/kalça çevre oranı sınırı (atolye/js/oran.js): erkek 0,74-0,98, kadın 0,65-0,85. Aşılırsa bel, kalça, V, karın, uyluk sürgüleri kısılır.
    Nötr beden: erkek 0,76, kadın 0,69. Aralık sanatsal seçimdir, antropometri tablosundan alınmadı.
 3. Kas: kadında grup başına daha düşük şiddet (kas.js, KADIN_CARPAN). İki cinsiyette kilo artınca kas en çok %50 soluklaşır.
 4. Kadında göğüs kası kabartması meme bölgesinde kapatılır.

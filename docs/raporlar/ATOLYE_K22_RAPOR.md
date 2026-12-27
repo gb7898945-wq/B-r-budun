@@ -4,8 +4,8 @@ Telefonda DENENMEDİ. Ana oyun dosyaları ve model/ verisi değişmedi. Yeni öz
 
 ## Yapılanlar
 1. Kadın ayak parmakları: 158 köşeye en çok 0,4-0,8 mm düzeltme.
-2. Köken uçları (ve kadın göğsü, çene; erkek göğsü, az kas): küçük hazır düzeltmeler (js/atolye/duzeltme_verisi.js).
-3. Birleşik etki sınırı (js/atolye/duzeltme.js). Toplam sınırı aşınca ilgili sürgüler aynı oranda kısılır:
+2. Köken uçları (ve kadın göğsü, çene; erkek göğsü, az kas): küçük hazır düzeltmeler (atolye/js/duzeltme_verisi.js).
+3. Birleşik etki sınırı (atolye/js/duzeltme.js). Toplam sınırı aşınca ilgili sürgüler aynı oranda kısılır:
    yüz sürgüleri toplamı 2; vücut eksi yön 2, artı yön 6 (kilo ve kas hacmi dahil).
    Kısa boy yaş etkisini, yaş göz kısıklığını en çok %40 azaltır.
 4. Ters dönen yüzey, sürgü bırakıldıkça yerel olarak yumuşatılır (en çok 10 tur).

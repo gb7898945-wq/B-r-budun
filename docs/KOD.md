@@ -30,22 +30,22 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 | js/kisi/bicim.js | Yüz biçimi (köşe ve normal; UV aynı), gerilme ölçümü | three |
 | js/yuz_paneli.js | "Yüz" düğmesi, kaydırıcılar, parmakla dönen yüz kamerası | three, js/kisi/bicim.js |
 
-- karakter-atolyesi.html, js/atolye/atolye.js, model/atolye/ : MakeHuman karakter atölyesi (K2, oyundan bağımsız)
-- karakter-atolyesi-b.html, js/atolye/atolye_b.js, kas_b.js, olcum_b.js, model/atolye/b_hedef.* : K2.3-B denemesi (hazır biçim hedefleri, elle ölçüm)
-- karakter-atolyesi-b2.html, js/atolye/atolye_b2.js, teshis_panel_b2.js, model/atolye/b2_hedef.* : K2.3-B2 (yalnız hazır hedefler, eski kabartma yok; olcum_b.js ortak)
-- karakter-atolyesi-test.html, js/atolye/atolye_test.js, oto_test.js, zip.js : otomatik performans ve görüntü testi, ZIP çıktısı (B2 dosyalarını da kullanır: b2_hedef.*, teshis_panel_b2.js)
-- karakter-atolyesi-b3.html, js/atolye/atolye_b3.js, oran_b3.js, model/atolye/b3_hedef.* : K2 deneysel B3 (bel/kalça araması düzeltmesi, "Boyun Biçimi" sürgüsü: s = 0.50·m·b·(1 - 0.5·max(0,kilo)), s·(0.8·D + 1.0·H + 0.4·E), m: erkek 1, kadın 0.6; K+/K− "Boyun kalınlığı"; kaynak ve lisans model/atolye/LISANS_CC0.md; diğer veriler B2 ile ortak). "Meme boyutu" sürgüsü yalnız kadında (-1..1, b3_hedef meme-kucuk / meme-buyuk); "Popo boyutu" yalnız kadında (popo-kucuk / popo-buyuk)
-- js/atolye/karin.js : B3 "Karın kası" sürgüsü; yalnız ışıkta kabartma, köşeler değişmez, kilo arttıkça kaybolur.
-- js/atolye/b3_test.js : B3 sayfasının tam testi (B2 sayfasını gizli çerçevede okur; zip.js kullanır)
-- js/atolye/b3_boyun_test.js : B3 hedefli boyun testi (b3_test.js yükler)
-- js/atolye/kas.js : kas belirginliği (arka planda hazırlanan alan, sürgü değişince tek GPU geçişiyle birleştirilir)
-- js/atolye/kas_isci.js : kas alanını arka planda hesaplayan Web Worker
-- js/atolye/kas_verisi.js : kas gruplarının yerleri (başlangıç-bitiş noktaları, kalınlık, yükseklik)
-- js/atolye/duzeltme.js, duzeltme_verisi.js : birleşik sürgü sınırı, kesişme düzeltmeleri, ters yüzey gevşetme
-- js/atolye/kesisme.js : sürgü durunca kesişme çözücü
-- js/atolye/kesisme_isci.js : çözücüyü arka planda çalıştıran Web Worker
-- js/atolye/teshis.js : FPS, takılma ve işlem süresi ölçümü
-- js/atolye/teshis_panel.js : teşhis ekranı, rapor kopyalama, test anahtarları, otomatik test
-- js/atolye/oran.js : bel/kalça oranı sınırı
-- js/atolye/giysi.js : atölyedeki iç giysinin piksel başına boyanması
-- js/atolye/kamera.js : atölyede parmakla döndürme, yakınlaşma, çift dokunuş
+- karakter-atolyesi.html, atolye/js/atolye.js, atolye/model/ : MakeHuman karakter atölyesi (K2, oyundan bağımsız)
+- karakter-atolyesi-b.html, atolye/js/atolye_b.js, kas_b.js, olcum_b.js, atolye/model/b_hedef.* : K2.3-B denemesi (hazır biçim hedefleri, elle ölçüm)
+- karakter-atolyesi-b2.html, atolye/js/atolye_b2.js, teshis_panel_b2.js, atolye/model/b2_hedef.* : K2.3-B2 (yalnız hazır hedefler, eski kabartma yok; olcum_b.js ortak)
+- karakter-atolyesi-test.html, atolye/js/atolye_test.js, oto_test.js, zip.js : otomatik performans ve görüntü testi, ZIP çıktısı (B2 dosyalarını da kullanır: b2_hedef.*, teshis_panel_b2.js)
+- karakter-atolyesi-b3.html, atolye/js/atolye_b3.js, oran_b3.js, atolye/model/b3_hedef.* : K2 deneysel B3 (bel/kalça araması düzeltmesi, "Boyun Biçimi" sürgüsü: s = 0.50·m·b·(1 - 0.5·max(0,kilo)), s·(0.8·D + 1.0·H + 0.4·E), m: erkek 1, kadın 0.6; K+/K− "Boyun kalınlığı"; kaynak ve lisans atolye/model/LISANS_CC0.md; diğer veriler B2 ile ortak). "Meme boyutu" sürgüsü yalnız kadında (-1..1, b3_hedef meme-kucuk / meme-buyuk); "Popo boyutu" yalnız kadında (popo-kucuk / popo-buyuk)
+- atolye/js/karin.js : B3 "Karın kası" sürgüsü; yalnız ışıkta kabartma, köşeler değişmez, kilo arttıkça kaybolur.
+- atolye/js/b3_test.js : B3 sayfasının tam testi (B2 sayfasını gizli çerçevede okur; zip.js kullanır)
+- atolye/js/b3_boyun_test.js : B3 hedefli boyun testi (b3_test.js yükler)
+- atolye/js/kas.js : kas belirginliği (arka planda hazırlanan alan, sürgü değişince tek GPU geçişiyle birleştirilir)
+- atolye/js/kas_isci.js : kas alanını arka planda hesaplayan Web Worker
+- atolye/js/kas_verisi.js : kas gruplarının yerleri (başlangıç-bitiş noktaları, kalınlık, yükseklik)
+- atolye/js/duzeltme.js, duzeltme_verisi.js : birleşik sürgü sınırı, kesişme düzeltmeleri, ters yüzey gevşetme
+- atolye/js/kesisme.js : sürgü durunca kesişme çözücü
+- atolye/js/kesisme_isci.js : çözücüyü arka planda çalıştıran Web Worker
+- atolye/js/teshis.js : FPS, takılma ve işlem süresi ölçümü
+- atolye/js/teshis_panel.js : teşhis ekranı, rapor kopyalama, test anahtarları, otomatik test
+- atolye/js/oran.js : bel/kalça oranı sınırı
+- atolye/js/giysi.js : atölyedeki iç giysinin piksel başına boyanması
+- atolye/js/kamera.js : atölyede parmakla döndürme, yakınlaşma, çift dokunuş

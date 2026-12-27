@@ -6,7 +6,7 @@ Ayrı sayfa: karakter-atolyesi-b.html. Çalışan sürüm (karakter-atolyesi.htm
 Güçlü ama doğal beden; belirginlik ayrı sürgü. Yalnız B (A yok, normal haritası henüz yok). CC0 öncelikli; CC BY / BY-SA için önce yükümlülük ve gerekçe raporlanır (bu denemede kullanılmadı).
 
 ## Yapılan
-- Göğüs, sırt (kanat), omuz, karın: MPFB2 hazır hedefleri (CC0), model/atolye/b_hedef.* (19 KB). Ağla eşleşme, depodaki karın hedefiyle karşılaştırılarak doğrulandı.
+- Göğüs, sırt (kanat), omuz, karın: MPFB2 hazır hedefleri (CC0), atolye/model/b_hedef.* (19 KB). Ağla eşleşme, depodaki karın hedefiyle karşılaştırılarak doğrulandı.
 - Bu dört bölgede eski kabartma yok. Lif halkaları, koyu oluklar, "Yüz kasları" sürgüsü ve yüz kabartması kaldırıldı. Yüz biçim sürgüleri duruyor.
 - "Güçlü doğal" düğmesi: kas hacmi 0,4, dört bölge 0,5.
 - "Elle ölçüm": yakın / tam boy ayrı; kamera döndürme, sürgü sürükleme, kas düğmeleri.

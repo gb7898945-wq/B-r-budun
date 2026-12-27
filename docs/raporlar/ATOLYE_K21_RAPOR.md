@@ -22,7 +22,7 @@ Taban: GitHub c84a08a. Telefonda DENENMEDİ. Ana oyun dosyaları değişmedi.
    - Çene çıkıntısı en çok 0.6 (yumru)
    - Göz kıvrımı en az -0.5 (iç köşede büzülme)
    - Baldır en çok 0.6 (balon görünümü)
-3. İç giysinin tırtıklı kenarı: artık piksel başına hesaplanıyor (js/atolye/giysi.js).
+3. İç giysinin tırtıklı kenarı: artık piksel başına hesaplanıyor (atolye/js/giysi.js).
 4. WebGL bağlamı kaybolunca (taklit edildi) kas haritası siliniyordu: yeniden çiziliyor.
 
 ## Düzeltilmeyen, bilinen sorunlar

@@ -8,10 +8,10 @@ Gerçek telefonda DENENMEDİ. Ana oyun dosyaları ve model/ verisi değişmedi. 
 - Sekme değiştirmek de bedeni ve çözücüyü yeniden çalıştırıyordu.
 
 ## Yapılanlar
-1. Kas alanı (hangi noktaya hangi kas ne kadar etki eder) arka planda bir kez hesaplanır (js/atolye/kas_isci.js). Sürgü yalnız şiddetleri değiştirir: 9 ağır geçiş yerine 1 hafif geçiş.
+1. Kas alanı (hangi noktaya hangi kas ne kadar etki eder) arka planda bir kez hesaplanır (atolye/js/kas_isci.js). Sürgü yalnız şiddetleri değiştirir: 9 ağır geçiş yerine 1 hafif geçiş.
 2. Kas sürgüsü bedeni ve çözücüyü çalıştırmaz. Sekme değiştirmek hiçbir şey hesaplamaz.
 3. Beden sürgüsü olayları kare başına bir hesaba indirildi.
-4. Kesişme çözücü Web Worker'da (js/atolye/kesisme_isci.js). Yeni beden işleminde süren hesap iptal edilir, eski sonuç kullanılmaz.
+4. Kesişme çözücü Web Worker'da (atolye/js/kesisme_isci.js). Yeni beden işleminde süren hesap iptal edilir, eski sonuç kullanılmaz.
 5. Aynı ayara dönülünce hesaplanmaz (son 8 beden saklanır).
 6. Kalite: Düşük / Orta / Yüksek. Panelin altında "Ölçüm" bölümü ve "Ölçümü kopyala" düğmesi.
 

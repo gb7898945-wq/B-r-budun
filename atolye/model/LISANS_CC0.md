@@ -40,7 +40,7 @@ For these and/or other purposes and motivations, and without any expectation of 
 
     d. Affirmer understands and acknowledges that Creative Commons is not a party to this document and has no duty or obligation with respect to this CC0 or use of the Work.
 
-## B3 hedef kaynakları (model/atolye/b3_hedef.*)
+## B3 hedef kaynakları (atolye/model/b3_hedef.*)
 
 Kaynak: https://github.com/makehumancommunity/mpfb2 (src/mpfb/data/targets/neck/). Lisans: CC0 1.0 (depodaki LICENSE.md, C bölümü: varlıklar).
 

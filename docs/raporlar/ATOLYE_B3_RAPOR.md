@@ -6,9 +6,9 @@ Sayfa: karakter-atolyesi-b3.html. Telefonda DENENMEDİ, ONAY BEKLİYOR [~]. K2 o
 | Dosya | Durum |
 |---|---|
 | karakter-atolyesi-b3.html | yeni |
-| js/atolye/atolye_b3.js | yeni (atolye_b2.js kopyası) |
-| js/atolye/oran_b3.js | yeni; yalnız B3 kullanır |
-| model/atolye/b3_hedef.json, b3_hedef.bin | yeni (MPFB2 neck-back-scale-depth-incr, CC0) |
+| atolye/js/atolye_b3.js | yeni (atolye_b2.js kopyası) |
+| atolye/js/oran_b3.js | yeni; yalnız B3 kullanır |
+| atolye/model/b3_hedef.json, b3_hedef.bin | yeni (MPFB2 neck-back-scale-depth-incr, CC0) |
 | DURUM.md, docs/KOD.md | yalnız kayıt |
 B2, eski atölye, test sayfası ve ortak kod dosyaları değişmedi.
 
