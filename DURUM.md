@@ -31,6 +31,7 @@ Depodaki mevcut kodun üzerine devam edilir.
 - K2.3-B deneme sayfası: https://gb7898945-wq.github.io/B-r-budun/deney/karakter-atolyesi-b.html
 - K2.3-B2 sayfası: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-b2.html
 - B3 deneme sayfası: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-b3.html
+- K3 hareket sayfası: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
 - Eski atölye (yedek): https://gb7898945-wq.github.io/B-r-budun/deney/karakter-atolyesi-eski.html
 - Karışım atölye 0: https://gb7898945-wq.github.io/B-r-budun/karisim-atolye0.html
 - Otomatik test sayfası: https://gb7898945-wq.github.io/B-r-budun/deney/karakter-atolyesi-test.html
@@ -83,14 +84,15 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- Son not (28.12, ana atölye): karakter-atolyesi.html artık Karışım kodunu (atolye/js/atolye_karisim0.js) açıyor; eski atölye deney/karakter-atolyesi-eski.html. [~] ONAY BEKLİYOR, A16'da denenmedi.
+- Son not (28.12, K3): K2 onaylandı, kas sistemi şimdilik yeterli (kas işine dönülmez). karakter-atolyesi-k3.html: atölye bedeni iskelete bağlı, er.glb Bip01 dur/yuru/kos hareketi aktarılıyor (atolye/js/k3.js). [~] ONAY BEKLİYOR, A16'da denenmedi.
+- Son not (28.12, ana atölye): karakter-atolyesi.html artık Karışım kodunu (atolye/js/atolye_karisim0.js) açıyor; eski atölye deney/karakter-atolyesi-eski.html. [x] ONAYLANDI (28.12).
 - Son not (28.12): Karışım atölye 0'a eski atölyedeki El ve Ayak kasları taşındı. [x] ONAYLANDI (28.12).
 - Son not (27.12, Karışım atölye 0): boyun, trapez ve yüz kası sürgüleri eklendi; trapez sürgüsü artık omuz-boyun arasına hacim de veriyor. [x] ONAYLANDI (28.12).
 - Son not (27.12, Karışım atölye 0): ayrı sayfa karisim-atolye0.html; B3 hacmi + eski atölyenin kas bağlantı yerleşimi (lif yok, oluk soluk). [x] ONAYLANDI (28.12).
 - [x] ONAYLANDI (27.12): B3 sürgü dengeleme.
 - Son not (27.12, sürgü dengeleme): B3 sayfasında birlikte yükselen sürgüler otomatik kısılıyor (atolye/js/dengele.js). Tek sürgü kısılmaz. [x] onaylandı.
 - [x] ONAYLANDI (27.12): B3 Boyun Biçimi, Meme boyutu, Popo boyutu, Karın kası; depo temizliği (sayfalar telefonda açılıyor).
-- SIRADAKİ GÖREV: docs/KARAKTER.md K2 (kullanıcı yönü onaylayınca). 2.3.4.2 parmakla döndürme de telefonda onay bekliyor.
+- SIRADAKİ GÖREV: docs/KARAKTER.md K3 telefonda onay. 2.3.4.2 parmakla döndürme de telefonda onay bekliyor.
 - Karakter işi: 2.3.4.2 - 2.3.4.4 artık docs/KARAKTER.md sırasıyla yürür.
 - Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, js/gunluk.js, js/kisi/gercek.js, js/kisi/yuz.js, js/kisi/bicim.js, js/yuz_paneli.js, veri/sozler.json (bkz. docs/KOD.md)
 - Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). js/kisi/kilic.js kullanılmıyor (js/kilic.js'nin kopyası), silinebilir. Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
