@@ -2,6 +2,7 @@ import * as THREE from "three";
 // K2 deneysel B3 (atolye_b2.js kopyası): B3.0 oran_b3.js, B3.1 boyun. Yalnız hazır biçim hedefleri. Eski kabartma sistemi (kas.js) bu sayfada hiç yüklenmez.
 import { testKur } from "./b3_test.js?v=2";
 import { olcumKur } from "./olcum_b.js?v=1";
+import { karinKur } from "./karin.js?v=1";
 import { halkalar, oranla } from "./oran_b3.js?v=1";
 import { giysiEkle } from "./giysi.js?v=5";
 import { teshisKur } from "./teshis.js?v=1";
@@ -58,6 +59,7 @@ const govde = ag(vi.length, al(Float32Array, H.uv), ix, malzeme);
 govde.geometry.setAttribute("color", new THREE.BufferAttribute(new Float32Array(vi.length * 3), 3));
 govde.geometry.setAttribute("temelKonum", new THREE.BufferAttribute(new Float32Array(vi.length * 3), 3));
 vi.forEach((k, i) => govde.geometry.attributes.temelKonum.array.set(temel.subarray(k * 3, k * 3 + 3), i * 3));
+const karinAyarla = karinKur(malzeme);
 const giy = giysiEkle(malzeme, H.y);
 const doku = new THREE.TextureLoader().load(yol + "goz.png"); doku.colorSpace = THREE.SRGBColorSpace;
 const gozler = ag(gvi.length, al(Float32Array, H.guv), al(Uint16Array, H.gix),
@@ -177,6 +179,7 @@ function bicimle(d) {
 }
 
 function guncelle() {
+  karinAyarla(oku("karinKasi"), oku("kilo"), cins);
   const anahtar = anahtarBul();
   if (anahtar === sonAnahtar) return;
   sonAnahtar = anahtar; iptal();
@@ -347,6 +350,7 @@ function panel() {
   }
   p.insertAdjacentHTML("beforeend", "<b>Biçim</b>");
   if (sekme === "Vücut") surgu("Boyun Biçimi", "b.boyun", 0, 0);
+  if (sekme === "Vücut") surgu("Karın kası", "karinKasi", 0, 0);
   if (sekme === "Vücut" && cins === "k") surgu("Meme boyutu", "meme", -1, 0);
   if (sekme === "Vücut" && cins === "k") surgu("Popo boyutu", "popo", -1, 0);
   for (const [g, ad, k] of H.s) if (g === sekme) { const [az, cok] = (cins === "e" ? ERKEK_SINIR[k] : null) ?? SINIR[k] ?? [-1, 1]; surgu(ad, k, az, 0, "range", cok); }
