@@ -31,6 +31,7 @@ Depodaki mevcut kodun üzerine devam edilir.
 - K2.3-B deneme sayfası: https://gb7898945-wq.github.io/B-r-budun/deney/karakter-atolyesi-b.html
 - K2.3-B2 sayfası: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-b2.html
 - B3 deneme sayfası: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-b3.html
+- Eski atölye (yedek): https://gb7898945-wq.github.io/B-r-budun/deney/karakter-atolyesi-eski.html
 - Karışım atölye 0: https://gb7898945-wq.github.io/B-r-budun/karisim-atolye0.html
 - Otomatik test sayfası: https://gb7898945-wq.github.io/B-r-budun/deney/karakter-atolyesi-test.html
 - Yeni bir klasör açılırsa bağlantısı buraya eklenir.
@@ -38,6 +39,7 @@ Depodaki mevcut kodun üzerine devam edilir.
 | Klasör | Yükleme bağlantısı |
 |---|---|
 | Ana sayfa (index.html, karakter-atolyesi*.html, DURUM.md, README.md) | https://github.com/gb7898945-wq/B-r-budun/upload/main |
+| deney | https://github.com/gb7898945-wq/B-r-budun/upload/main/deney |
 | docs/ (proje belgeleri) | https://github.com/gb7898945-wq/B-r-budun/upload/main/docs |
 | docs/raporlar/ (atölye raporları) | https://github.com/gb7898945-wq/B-r-budun/upload/main/docs/raporlar |
 | js | https://github.com/gb7898945-wq/B-r-budun/upload/main/js |
@@ -81,7 +83,8 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- Son not (28.12): Karışım atölye 0'a eski atölyedeki El ve Ayak kasları taşındı. [~] ONAY BEKLİYOR, A16'da denenmedi. Sıradaki karar: Karışım ana atölye adresinde açılsın mı.
+- Son not (28.12, ana atölye): karakter-atolyesi.html artık Karışım kodunu (atolye/js/atolye_karisim0.js) açıyor; eski atölye deney/karakter-atolyesi-eski.html. [~] ONAY BEKLİYOR, A16'da denenmedi.
+- Son not (28.12): Karışım atölye 0'a eski atölyedeki El ve Ayak kasları taşındı. [x] ONAYLANDI (28.12).
 - Son not (27.12, Karışım atölye 0): boyun, trapez ve yüz kası sürgüleri eklendi; trapez sürgüsü artık omuz-boyun arasına hacim de veriyor. [x] ONAYLANDI (28.12).
 - Son not (27.12, Karışım atölye 0): ayrı sayfa karisim-atolye0.html; B3 hacmi + eski atölyenin kas bağlantı yerleşimi (lif yok, oluk soluk). [x] ONAYLANDI (28.12).
 - [x] ONAYLANDI (27.12): B3 sürgü dengeleme.
