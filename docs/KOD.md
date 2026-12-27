@@ -37,6 +37,7 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 - karakter-atolyesi-b3.html, atolye/js/atolye_b3.js, oran_b3.js, atolye/model/b3_hedef.* : K2 deneysel B3 (bel/kalça araması düzeltmesi, "Boyun Biçimi" sürgüsü: s = 0.50·m·b·(1 - 0.5·max(0,kilo)), s·(0.8·D + 1.0·H + 0.4·E), m: erkek 1, kadın 0.6; K+/K− "Boyun kalınlığı"; kaynak ve lisans atolye/model/LISANS_CC0.md; diğer veriler B2 ile ortak). "Meme boyutu" sürgüsü yalnız kadında (-1..1, b3_hedef meme-kucuk / meme-buyuk); "Popo boyutu" yalnız kadında (popo-kucuk / popo-buyuk)
 - atolye/js/karin.js : B3 "Karın kası" sürgüsü; yalnız ışıkta kabartma, köşeler değişmez, kilo arttıkça kaybolur.
 - atolye/js/dengele.js : B3 sayfasında birlikte yükselen sürgüleri kısar (bölge payı 1.5, kol boyu)
+- karisim-atolye0.html, atolye/js/atolye_karisim0.js, kas_karisim.js : B3 hacmi + eski kas bağlantı yerleşimi (kas_isci.js, kas_verisi.js ortak)
 - atolye/js/b3_test.js : B3 sayfasının tam testi (B2 sayfasını gizli çerçevede okur; zip.js kullanır)
 - atolye/js/b3_boyun_test.js : B3 hedefli boyun testi (b3_test.js yükler)
 - atolye/js/kas.js : kas belirginliği (arka planda hazırlanan alan, sürgü değişince tek GPU geçişiyle birleştirilir)
