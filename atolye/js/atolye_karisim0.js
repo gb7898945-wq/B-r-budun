@@ -47,7 +47,7 @@ const malzeme = kas.malzeme;
 // Hangi B3 sürgüsü hangi kas grubunun bağlantı çizgisini açar
 const BAG = { trapez: "sirt", omuz: "omuz", gogus: "gogus", karin: "karin", sira: "karin", bel: "karin", sirt: "sirt", kalca: "uyluk",
   pazi: "ustkol", arka: "ustkol", onkol: "onkol", ustb: "uyluk", arkab: "uyluk", altb: "baldir" };
-const UST = { boyun: 1.8, trapez: 1.5, yuzk: 1.4 }; // bu gruplar alçak tanımlı, pay yükseltildi
+const UST = { boyun: 1.8, trapez: 1.5, yuzk: 1.4, el: 1.4, ayak: 1.4 }; // bu gruplar alçak tanımlı, pay yükseltildi
 function kasUygula() {
   const d = dengele(etkinDegerler(cins, durum[cins], H.s)), guc = oku("baglanti", 0.7);
   const ortu = 1 - 0.7 * Math.max(0, d.kilo ?? 0);
@@ -391,6 +391,8 @@ function panel() {
   if (sekme === "Vücut") surgu("Kas bağlantısı", "baglanti", 0, 0.7);
   if (sekme === "Vücut") surgu("Boyun kasları", "kas_boyun", 0, 0.5);
   if (sekme === "Vücut") surgu("Omuz üstü (trapez)", "kas_trapez", 0, 0.5);
+  if (sekme === "Vücut") surgu("El kasları", "kas_el", 0, 0.5);
+  if (sekme === "Vücut") surgu("Ayak kasları", "kas_ayak", 0, 0.5);
   if (sekme === "Yüz") surgu("Yüz kasları", "kas_yuzk", 0, 0.5);
   if (sekme === "Vücut") surgu("Boyun Biçimi", "b.boyun", 0, 0);
   if (sekme === "Vücut") surgu("Karın kası", "karinKasi", 0, 0);
