@@ -39,3 +39,15 @@ For these and/or other purposes and motivations, and without any expectation of 
     c. Affirmer disclaims responsibility for clearing rights of other persons that may apply to the Work or any use thereof, including without limitation any person's Copyright and Related Rights in the Work. Further, Affirmer disclaims responsibility for obtaining any necessary consents, permissions or other rights required for any use of the Work.
 
     d. Affirmer understands and acknowledges that Creative Commons is not a party to this document and has no duty or obligation with respect to this CC0 or use of the Work.
+
+## B3 hedef kaynakları (model/atolye/b3_hedef.*)
+
+Kaynak: https://github.com/makehumancommunity/mpfb2 (src/mpfb/data/targets/neck/). Lisans: CC0 1.0 (depodaki LICENSE.md, C bölümü: varlıklar).
+
+| Hedef | Sürüm | SHA-256 (.target.gz) |
+|---|---|---|
+| neck-scale-depth-incr (D) | 30c159e | c80de7e4c766b51a0a20f732f9153114686c4fe79adb4846d0aec00f7ea16883 |
+| neck-scale-horiz-decr (H) | 30c159e | 64a6cff62244705a3ea3f005889dfb56641e8ed43389e2e1cb0b8bed0660dc53 |
+| neck-back-scale-depth-incr (E, `boyun-arka-incr`) | 30c159e ile aynı veri | - |
+
+Biçim: köşe numarası uint16, fark int16 (MPFB birimi x 1000).
