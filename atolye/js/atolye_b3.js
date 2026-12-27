@@ -2,6 +2,7 @@ import * as THREE from "three";
 // K2 deneysel B3 (atolye_b2.js kopyası): B3.0 oran_b3.js, B3.1 boyun. Yalnız hazır biçim hedefleri. Eski kabartma sistemi (kas.js) bu sayfada hiç yüklenmez.
 import { testKur } from "./b3_test.js?v=2";
 import { olcumKur } from "./olcum_b.js?v=1";
+import { dengele } from "./dengele.js?v=1";
 import { karinKur } from "./karin.js?v=1";
 import { halkalar, oranla } from "./oran_b3.js?v=1";
 import { giysiEkle } from "./giysi.js?v=5";
@@ -191,7 +192,7 @@ function guncelle() {
     teshis.olc("şekillendirme", () => {
       if (!referans[cins]) { bicimle({}); referans[cins] = P.slice(); }
       halka[cins] ??= halkalar(referans[cins], ucgen);
-      const d = etkinDegerler(cins, durum[cins], H.s);
+      const d = dengele(etkinDegerler(cins, durum[cins], H.s));
       let oran = { d, sinirli: false };
       hesapSayisi = 0;
       const say = (x) => { hesapSayisi++; toplamHesap++; bicimle(x); };
@@ -214,7 +215,7 @@ function degerleriYaz(d) {
   for (const o of document.querySelectorAll("#panel output")) {
     const k = o.dataset.k, v = +o.dataset.v, ham = durum[cins][k] ?? v;
     let e = d[k] ?? ham;
-    if (k.startsWith("b.")) e = ham * hazirCarpani(k.slice(2), oku("kilo"));
+    if (k.startsWith("b.")) e *= hazirCarpani(k.slice(2), oku("kilo"));
     o.textContent = (+e).toFixed(2);
     o.className = Math.abs(e - ham) > 0.005 ? "kisik" : "";
   }
@@ -387,7 +388,7 @@ testKur({
     return { boyun, boyunUygulanan, kalinlik, kalinlikUygulanan,
       kilo, boy: oku("boy"), kasHacmi: oku("kas"), boyCm: parseInt(boyYazi.slice(5)),
       kas: Object.fromEntries(BOLGE.slice(0, -1).map(([k]) => [k, oku(`b.${k}`)])),
-      kasUygulanan: Object.fromEntries(BOLGE.slice(0, -1).map(([k]) => [k, oku(`b.${k}`) * hazirCarpani(k, kilo)])) };
+      kasUygulanan: Object.fromEntries(BOLGE.slice(0, -1).map(([k]) => [k, (sonD[`b.${k}`] ?? oku(`b.${k}`)) * hazirCarpani(k, kilo)])) };
   },
   hesapSayisi: () => toplamHesap,
   hesapMs(sifirla) { const t = hesapMs; if (sifirla) hesapMs = 0; return t; },
