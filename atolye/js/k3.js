@@ -34,6 +34,13 @@ const pelvisY = yer(bul("Pelvis")).y, bacak = yer(bul("L_Thigh")).y - yer(bul("L
 
 // Omurga ve boyun: kaynağın dinlenme duruşundan sapma aktarılır (baş öne düşmesin)
 const dinlenme = KEMIKLER.map(([, , , , , k, c]) => (c ? yer(bul(c)).sub(yer(bul(k))).normalize() : null));
+// Kaynağın dinlenme dönüşü: hareket, bundan sapma olarak (burulma dahil) aktarılır
+const donus = (o) => o.getWorldQuaternion(new THREE.Quaternion());
+const tersDinlenme = KEMIKLER.map(([, , , , , k]) => donus(bul(k)).invert());
+const pelvisX = yer(bul("Pelvis")).x;
+// Zemin: yere basan ayağın hızıyla kayar, ayak patinaj yapmaz
+const zemin = new THREE.GridHelper(80, 40, 0x999080, 0x77705f);
+let oncekiZ = null;
 // Sürgülerle değişen bedende eklem yeri: yakındaki köşelerin ortalama kayması kadar taşınır
 function tasi(p) {
   const y = [];
@@ -50,6 +57,7 @@ function birak() {
   if (!ag) return;
   karistirici.stopAllAction(); eylem = null;
   gozYeri.add(gozler); gozler.position.set(0, 0, 0); gozler.quaternion.identity();
+  zemin.removeFromParent(); oncekiZ = null;
   ag.removeFromParent(); ag = null; govde.visible = true;
 }
 function bagla() {
@@ -82,6 +90,12 @@ function bagla() {
   ag.bind(new THREE.Skeleton(kemik));
   kemik[4].add(gozler); gozler.position.copy(bilgi[4].a).negate();
   govde.visible = false;
+  // Kol ve bacak: bedenin dinlenme duruşu kaynağınkine hizalanır (A duruşu farkı)
+  bilgi.forEach((b, i) => {
+    b.A = new THREE.Quaternion();
+    if (i > 4 && b.c) b.A.setFromUnitVectors(b.b.clone().sub(b.a).normalize(), dinlenme[i]);
+  });
+  zemin.position.set(0, Math.min(bilgi[10].a.y, bilgi[16].a.y) - 0.75, 0); kisi.add(zemin);
 }
 
 function oyna(i) {
@@ -96,15 +110,19 @@ const saat = new THREE.Clock(), d = V(0, 0, 0), h = V(0, 0, 0);
   if (!ag) return;
   karistirici.update(dt); kaynak.updateMatrixWorld(true);
   bilgi.forEach((b, i) => {
-    if (b.k && b.c) {
-      d.copy(yer(b.c)).sub(yer(b.k)).normalize(); h.copy(b.b).sub(b.a).normalize();
-      if (i < 4) h.copy(dinlenme[i]);
-      b.G.setFromUnitVectors(h, d);
-    } else b.G.copy(bilgi[b.ust].G);
+    if (b.k) b.G.copy(donus(b.k)).multiply(tersDinlenme[i]).multiply(b.A);
+    else b.G.copy(bilgi[b.ust].G);
     kemik[i].quaternion.copy(b.ust >= 0 ? bilgi[b.ust].G.clone().invert().multiply(b.G) : b.G);
   });
   const boy = (bilgi[8].a.y - bilgi[10].a.y) / bacak; // beden bacağı / kaynak bacağı
-  kemik[0].position.y = bilgi[0].a.y + (yer(bul("Pelvis")).y - pelvisY) * boy;
+  const kalca = yer(bul("Pelvis"));
+  kemik[0].position.y = bilgi[0].a.y + (kalca.y - pelvisY) * boy;
+  kemik[0].position.x = bilgi[0].a.x + (kalca.x - pelvisX) * boy;
+  ag.updateMatrixWorld(true);
+  const ayak = [10, 16].map((i) => ag.worldToLocal(kemik[i].getWorldPosition(V(0, 0, 0))));
+  const n = ayak[0].y < ayak[1].y ? 0 : 1;
+  if (oncekiZ && oncekiZ.n === n) zemin.position.z = (zemin.position.z + Math.min(0, ayak[n].z - oncekiZ.z)) % 2;
+  oncekiZ = { n, z: ayak[n].z };
 })();
 
 const cubuk = document.createElement("div");
