@@ -1,0 +1,74 @@
+name: Depo temizligi 3
+on: workflow_dispatch
+permissions:
+  contents: write
+  pages: write
+jobs:
+  arsiv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Yedek etiketi ve arsivleme
+        shell: bash
+        run: |
+          set -euo pipefail
+          TABAN=3c55ee74b50b2227b2975059c64bd9964aa8cce6
+          ETIKET=yedek-temizlik-3-oncesi
+          FARK=$(git diff --name-only $TABAN HEAD -- . ':(exclude).github')
+          [ -z "$FARK" ] || { echo "DUR: depo degismis: $FARK"; exit 1; }
+          if ! git rev-parse -q --verify "refs/tags/$ETIKET" >/dev/null; then
+            git tag "$ETIKET" $TABAN
+            git push origin "refs/tags/$ETIKET"
+          fi
+          [ "$(git ls-remote origin "refs/tags/$ETIKET" | cut -f1)" = "$TABAN" ] || { echo "DUR: yedek etiketi dogrulanamadi"; exit 1; }
+          cat > /tmp/arsiv.py <<'PY'
+          import os, re, subprocess
+          def git(*a): return subprocess.check_output(["git", *a], text=True)
+          def oku(p): return open(p, encoding="utf-8", newline="").read()
+          def yaz(p, s): open(p, "w", encoding="utf-8", newline="").write(s)
+          SAYFA = ["karakter-atolyesi-b.html", "karakter-atolyesi-test.html", "insan-deneme.html"]
+          KOD = ["atolye_b.js", "kas_b.js", "atolye_test.js", "oto_test.js"]
+          eski = SAYFA + ["atolye/js/" + k for k in KOD] + ["atolye/model/b_hedef.json", "atolye/model/b_hedef.bin"]
+          yeni = {e: "deney/" + os.path.basename(e) for e in eski}
+          os.makedirs("deney", exist_ok=True)
+          for e, y in yeni.items(): git("mv", e, y)
+          # sayfalar: yollar yine depo kokune gore cozulsun
+          for p in SAYFA:
+              s = oku("deney/" + p)
+              s, n = re.subn(r'<meta charset=[^>]*>', lambda m: m.group(0) + '<base href="../">', s, count=1)
+              assert n == 1, p
+              for k in KOD: s = s.replace("atolye/js/" + k, "deney/" + k)
+              yaz("deney/" + p, s)
+          # kod: ortak dosyalar atolye/js'te kaldi
+          for k in KOD:
+              s = oku("deney/" + k)
+              s = re.sub(r'"\./([\w]+\.js)', lambda m: m.group(0) if m.group(1) in KOD else '"../atolye/js/' + m.group(1), s)
+              s = s.replace('yol + "b_hedef', '"deney/b_hedef')
+              for f in re.findall(r'"((?:\./|\.\./)[\w./]+\.js)', s):
+                  assert os.path.exists(os.path.normpath(os.path.join("deney", f))), (k, f)
+              yaz("deney/" + k, s)
+          for p in git("ls-files", "*.md").split():
+              s = oku(p); t = s
+              for e, y in yeni.items():
+                  if "/" in e: t = t.replace(e, y)
+              t = t.replace("atolye/model/b_hedef", "deney/b_hedef")
+              if p == "README.md": t = t.replace("- Lisanslar:", "- Eski denemeler: `deney/`\n- Lisanslar:")
+              if p == "DURUM.md":
+                  i = t.index("- Son not (")
+                  t = t[:i] + "- Son not (27.12, depo temizligi 3): eski denemeler (B atolyesi, test sayfasi, insan denemesi) deney/ altina tasindi. ONAY BEKLIYOR [~]: telefonda denenmedi.\n" + t[i:].replace("- Son not (", "- \u00d6nceki not (", 1)
+              if t != s: yaz(p, t)
+          git("add", "-A", "--", "deney", "atolye", "*.md")
+          print(git("diff", "--cached", "--shortstat", "-M", "HEAD"))
+          PY
+          python3 /tmp/arsiv.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Depo temizligi 3: eski denemeler deney/ altina tasindi"
+          git push origin HEAD:main
+          echo "Commit kimligi: $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Siteyi yeniden yayinla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "UYARI - site yeniden yayinlanamadi" | tee -a "$GITHUB_STEP_SUMMARY"
