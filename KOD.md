@@ -34,6 +34,7 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 - karakter-atolyesi-b2.html, js/atolye/atolye_b2.js, teshis_panel_b2.js, model/atolye/b2_hedef.* : K2.3-B2 (yalnız hazır hedefler, eski kabartma yok; olcum_b.js ortak)
 - karakter-atolyesi-test.html, js/atolye/atolye_test.js, oto_test.js, zip.js : otomatik performans ve görüntü testi, ZIP çıktısı (B2 dosyalarını da kullanır: b2_hedef.*, teshis_panel_b2.js)
 - karakter-atolyesi-b3.html, js/atolye/atolye_b3.js, oran_b3.js, model/atolye/b3_hedef.* : K2 deneysel B3 (bel/kalça araması düzeltmesi, "Boyun Biçimi" sürgüsü: s = 0.50·m·b·(1 - 0.5·max(0,kilo)), s·(0.8·D + 1.0·H + 0.4·E), m: erkek 1, kadın 0.6; K+/K− "Boyun kalınlığı"; kaynak ve lisans model/atolye/LISANS_CC0.md; diğer veriler B2 ile ortak)
+- karakter-atolyesi-b4.html, js/atolye/atolye_b4.js, kas_detay.js : DENEY. Göğüs, omuz, pazı için yalnız yüzey ışığı (sertlik ve lif ayrı ayar); köşeler değişmez. Ana sisteme onaysız taşınmaz.
 - js/atolye/b3_test.js : B3 sayfasının tam testi (B2 sayfasını gizli çerçevede okur; zip.js kullanır)
 - js/atolye/b3_boyun_test.js : B3 hedefli boyun testi (b3_test.js yükler)
 - js/atolye/kas.js : kas belirginliği (arka planda hazırlanan alan, sürgü değişince tek GPU geçişiyle birleştirilir)
