@@ -31,6 +31,7 @@ Depodaki mevcut kodun üzerine devam edilir.
 - K2.3-B deneme sayfası: https://gb7898945-wq.github.io/B-r-budun/deney/karakter-atolyesi-b.html
 - K2.3-B2 sayfası: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-b2.html
 - B3 deneme sayfası: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-b3.html
+- Karışım atölye 0: https://gb7898945-wq.github.io/B-r-budun/karisim-atolye0.html
 - Otomatik test sayfası: https://gb7898945-wq.github.io/B-r-budun/deney/karakter-atolyesi-test.html
 - Yeni bir klasör açılırsa bağlantısı buraya eklenir.
 
@@ -80,7 +81,9 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- Son not (27.12, sürgü dengeleme): B3 sayfasında birlikte yükselen sürgüler otomatik kısılıyor (atolye/js/dengele.js). Tek sürgü kısılmaz. [~] ONAY BEKLİYOR, A16'da denenmedi.
+- Son not (27.12, Karışım atölye 0): ayrı sayfa karisim-atolye0.html; B3 hacmi + eski atölyenin kas bağlantı yerleşimi (lif yok, oluk soluk). [~] ONAY BEKLİYOR, A16'da denenmedi.
+- [x] ONAYLANDI (27.12): B3 sürgü dengeleme.
+- Son not (27.12, sürgü dengeleme): B3 sayfasında birlikte yükselen sürgüler otomatik kısılıyor (atolye/js/dengele.js). Tek sürgü kısılmaz. [x] onaylandı.
 - [x] ONAYLANDI (27.12): B3 Boyun Biçimi, Meme boyutu, Popo boyutu, Karın kası; depo temizliği (sayfalar telefonda açılıyor).
 - SIRADAKİ GÖREV: docs/KARAKTER.md K2 (kullanıcı yönü onaylayınca). 2.3.4.2 parmakla döndürme de telefonda onay bekliyor.
 - Karakter işi: 2.3.4.2 - 2.3.4.4 artık docs/KARAKTER.md sırasıyla yürür.
