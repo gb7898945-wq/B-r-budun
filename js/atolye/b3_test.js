@@ -89,7 +89,7 @@ export function testKur(a) {
     c.fillStyle = "#fff"; c.font = "bold 30px system-ui";
     c.fillText(`${cad === "erkek" ? "ERKEK" : "KADIN"} | B3.1 | ${kod}. ${ad} | ${yon === "on" ? "ÖN" : yon.toUpperCase()} | #${sira}`, 14, 36);
     c.font = "21px system-ui";
-    [`Boyun: ${f(v.boyun)} (uygulanan ${f(v.boyunUygulanan)}; çevre payı ${f(v.cevrePayi)}) · Boyun kalınlığı: ${f(v.kalinlik)} (uygulanan ${f(v.kalinlikUygulanan)})`,
+    [`Boyun: ${f(v.boyun)} (uygulanan ${f(v.boyunUygulanan)}) · Boyun kalınlığı: ${f(v.kalinlik)} (uygulanan ${f(v.kalinlikUygulanan)})`,
       `Kaslar sürgü: ${KASLAR.map((k) => `${k} ${f(v.kas[k])}`).join(" · ")}`,
       `Kaslar uygulanan: ${KASLAR.map((k) => f(v.kasUygulanan[k])).join(" / ")}`,
       `Kilo: ${f(v.kilo)} · Boy sürgüsü: ${f(v.boy)} · Boy: ${v.boyCm} cm · Kas hacmi: ${f(v.kasHacmi)} · ${SURUM}`]

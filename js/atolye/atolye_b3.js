@@ -1,6 +1,6 @@
 import * as THREE from "three";
 // K2 deneysel B3 (atolye_b2.js kopyası): B3.0 oran_b3.js, B3.1 boyun. Yalnız hazır biçim hedefleri. Eski kabartma sistemi (kas.js) bu sayfada hiç yüklenmez.
-import { testKur } from "./b3_test.js?v=1";
+import { testKur } from "./b3_test.js?v=2";
 import { olcumKur } from "./olcum_b.js?v=1";
 import { halkalar, oranla } from "./oran_b3.js?v=1";
 import { giysiEkle } from "./giysi.js?v=5";
@@ -15,8 +15,8 @@ try {
   tampon = await (await fetch(yol + "veri.bin?v=2")).arrayBuffer();
   BH = await (await fetch(yol + "b2_hedef.json?v=1")).json();
   btampon = await (await fetch(yol + "b2_hedef.bin?v=1")).arrayBuffer();
-  CH = await (await fetch(yol + "b3_hedef.json?v=1")).json();
-  ctampon = await (await fetch(yol + "b3_hedef.bin?v=1")).arrayBuffer();
+  CH = await (await fetch(yol + "b3_hedef.json?v=2")).json();
+  ctampon = await (await fetch(yol + "b3_hedef.bin?v=2")).arrayBuffer();
 } catch (e) { $("#fps").textContent = "Model yüklenemedi (dosyayı sunucudan/GitHub Pages'ten aç)."; throw e; }
 const al = (T, [o, n]) => new T(tampon, o, n);
 const temel = al(Float32Array, H.v), P = new Float32Array(temel), N = new Float32Array(temel.length);
@@ -35,9 +35,10 @@ const teshis = teshisKur(cizer);
 const ayar = { cozucu: true, yumusat: true, oran: true, keskin: true }; // test anahtarları (kaydedilmez)
 const malzeme = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62 });
 const BOLGE = [["omuz", "Omuz"], ["gogus", "Göğüs"], ["sirt", "Sırt"], ["karin", "Karın sıkılığı"],
-  ["ustkol", "Üst kol"], ["onkol", "Ön kol"], ["uyluk", "Uyluk"], ["baldir", "Baldır"], ["boyun", "Boyun"]];
+  ["ustkol", "Üst kol"], ["onkol", "Ön kol"], ["uyluk", "Uyluk"], ["baldir", "Baldır"], ["boyun", "Boyun Biçimi"]];
 const BOYUN_CEVRE = "measure-neck-circ|decr"; // mevcut "Boyun kalınlığı" sürgüsü
-const BOYUN_ARKA = 0.4; // ense hedefinin payı: 1'de sırta geçişte köşe oluşuyordu
+// Boyun Biçimi: s * (0.8*D + 1.0*H + 0.4*E); ense (E) 1'de sırta geçişte köşe oluşturuyordu
+const BOYUN_HEDEF = [["neck-scale-depth-incr", 0.8], ["neck-scale-horiz-decr", 1.0], ["boyun-arka-incr", 0.4]];
 cizer.setPixelRatio(Math.min(devicePixelRatio, 2)); $("#sahne").append(cizer.domElement);
 sahne.background = new THREE.Color(0x55524b);
 sahne.add(new THREE.HemisphereLight(0xfff4e6, 0x4a4038, 0.95));
@@ -73,14 +74,14 @@ function ekle(ad, c) {
 // Hazır biçim hedefleri (MPFB2, CC0). Kadında daha düşük pay; kilo arttıkça kas örtülür.
 const KADIN_HAZIR = { gogus: 0.35, karin: 0.7, omuz: 0.6, sirt: 0.5, ustkol: 0.6, onkol: 0.6, uyluk: 0.7, baldir: 0.5, boyun: 0.6 };
 const hazirCarpani = (g, kilo) => (cins === "k" ? KADIN_HAZIR[g] : g === "baldir" ? 0.65 : 1) * (1 - 0.5 * Math.max(0, kilo));
-// Boyun: çevre hedefi mevcut sürgüyle ortak olduğundan ikisinin toplamı 1'i geçmez
-const boyunCevrePayi = (c, mevcut) => Math.min(c, Math.max(0, 1 - Math.max(0, mevcut)));
-function boyunEkle(c, mevcut) {
-  if (!c) return;
-  ekle(BOYUN_CEVRE + "+", boyunCevrePayi(c, mevcut));
-  const [v, d] = CH["boyun-arka-incr"];
-  const i = new Uint16Array(ctampon, ...v), f = new Int16Array(ctampon, ...d);
-  for (let k = 0; k < i.length; k++) for (let e = 0; e < 3; e++) P[i[k] * 3 + e] += f[k * 3 + e] * c * BOYUN_ARKA / 1000;
+// b: sürgü × cinsiyet × kilo payı (hazirCarpani); s = 0.50 * m * b * (1 - 0.5 * max(0, kilo))
+function boyunEkle(b) {
+  if (!b) return;
+  for (const [ad, pay] of BOYUN_HEDEF) {
+    const [v, d] = CH[ad];
+    const i = new Uint16Array(ctampon, ...v), f = new Int16Array(ctampon, ...d);
+    for (let k = 0; k < i.length; k++) for (let e = 0; e < 3; e++) P[i[k] * 3 + e] += f[k * 3 + e] * 0.5 * b * pay / 1000;
+  }
 }
 function hazirEkle(g, c) {
   if (!c) return;
@@ -154,7 +155,7 @@ function bicimle(d) {
   duzeltmeEkle(P, cins, d);
   for (const [g] of BOLGE) {
     const c = oku(`b.${g}`) * hazirCarpani(g, oku("kilo"));
-    if (g === "boyun") boyunEkle(c, oku(BOYUN_CEVRE)); else hazirEkle(g, c);
+    if (g === "boyun") boyunEkle(c); else hazirEkle(g, c);
   }
 }
 
@@ -178,8 +179,6 @@ function guncelle() {
       if (ayar.yumusat) gevset(P, referans[cins]);
       sonD = oran.d;
       not = oran.sinirli ? `Bel/kalça oranı sınırı devrede (${oran.oran.toFixed(2)}). ` : "";
-      const bc = (d["b.boyun"] ?? 0) * hazirCarpani("boyun", d.kilo ?? 0), bp = boyunCevrePayi(bc, sonD[BOYUN_CEVRE] ?? 0);
-      if (bc - bp > 0.005) not += `Boyun çevresi "Boyun kalınlığı" ile dolu; kas sürgüsünün çevre payı ${bp.toFixed(2)}. `;
     });
     hesapMs += performance.now() - bas;
     uyari = not + (ayar.cozucu ? "Kesişme denetleniyor…" : "Test: kesişme çözücü kapalı.");
@@ -290,7 +289,7 @@ const teshisUyg = {
   kasAyarla(v) { tumKas(v); planla(); },
   surgu(k, v) { durum[cins][k] = v; planla(); },
 };
-const tumKas = (v) => { for (const [k] of BOLGE) durum[cins][`b.${k}`] = v; };
+const tumKas = (v) => { for (const [k] of BOLGE.slice(0, -1)) durum[cins][`b.${k}`] = v; };
 let sekme = "Vücut";
 function panel() {
   const p = $("#panel"); p.innerHTML = "";
@@ -326,9 +325,10 @@ function panel() {
     p.insertAdjacentHTML("beforeend", "<b>Kas belirginliği</b><br>");
     dugme("Tüm kaslar", () => { tumKas(1); uygulaHepsi(); }); dugme("Kasları kapat", () => { tumKas(0); uygulaHepsi(); });
     dugme("Güçlü doğal", () => { tumKas(0); durum[cins].kas = 0.4; tumKas(0.5); uygulaHepsi(); });
-    for (const [k, ad] of BOLGE) surgu(ad, `b.${k}`, 0, 0);
+    for (const [k, ad] of BOLGE.slice(0, -1)) surgu(ad, `b.${k}`, 0, 0);
   }
   p.insertAdjacentHTML("beforeend", "<b>Biçim</b>");
+  if (sekme === "Vücut") surgu("Boyun Biçimi", "b.boyun", 0, 0);
   for (const [g, ad, k] of H.s) if (g === sekme) { const [az, cok] = (cins === "e" ? ERKEK_SINIR[k] : null) ?? SINIR[k] ?? [-1, 1]; surgu(ad, k, az, 0, "range", cok); }
   p.insertAdjacentHTML("beforeend", "<br><b>Kalite</b><br>");
   for (const [k, [ad]] of Object.entries(KALITE)) dugme(ad, () => { kaliteSec(k); panel(); }, kalite === k);
@@ -360,7 +360,7 @@ testKur({
   degerler() {
     const kilo = oku("kilo"), boyun = oku("b.boyun"), kalinlik = oku(BOYUN_CEVRE), kalinlikUygulanan = sonD[BOYUN_CEVRE] ?? 0;
     const boyunUygulanan = boyun * hazirCarpani("boyun", kilo);
-    return { boyun, boyunUygulanan, cevrePayi: boyunCevrePayi(boyunUygulanan, kalinlikUygulanan), kalinlik, kalinlikUygulanan,
+    return { boyun, boyunUygulanan, kalinlik, kalinlikUygulanan,
       kilo, boy: oku("boy"), kasHacmi: oku("kas"), boyCm: parseInt(boyYazi.slice(5)),
       kas: Object.fromEntries(BOLGE.slice(0, -1).map(([k]) => [k, oku(`b.${k}`)])),
       kasUygulanan: Object.fromEntries(BOLGE.slice(0, -1).map(([k]) => [k, oku(`b.${k}`) * hazirCarpani(k, kilo)])) };
