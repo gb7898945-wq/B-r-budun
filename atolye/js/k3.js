@@ -2,8 +2,9 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { HAREKET, silahlar, durus } from "./k3_dovus.js?v=1";
-import { k3Kopru } from "./atolye_karisim0.js?v=6";
-const { temel, P, vi, govde, gozler, kisi, $ } = k3Kopru;
+import { teshisKur, teshisPaneli } from "./k3_teshis.js?v=1";
+import { k3Kopru } from "./atolye_karisim0.js?v=7";
+const { temel, P, vi, govde, gozler, kisi, $, cizer, sahne } = k3Kopru;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // [ad, üst, eklem, uç, yarıçap, kaynak kemik, kaynak çocuk]
@@ -136,9 +137,13 @@ function vur(ad) {
 const saat = new THREE.Clock(), d = V(0, 0, 0), h = V(0, 0, 0);
 // Ayağın yere değen iki noktası (topuk ve parmak ucu), ağ uzayında yükseklik
 const tabanlar = (i) => [V(0, tabanY, -0.35), V(0.15, tabanY, 1.3)].map((p) => ag.worldToLocal(kemik[i].localToWorld(p)).y);
+let cekimde = false; // teşhis çekimi sırasında zaman elle ilerletilir
 (function dongu() {
   requestAnimationFrame(dongu);
   const dt = Math.min(saat.getDelta(), 0.05);
+  if (!cekimde) adim(dt);
+})();
+function adim(dt) {
   if (!ag) return;
   karistirici.update(dt); kaynak.updateMatrixWorld(true);
   bilgi.forEach((b, i) => {
@@ -190,7 +195,7 @@ const tabanlar = (i) => [V(0, tabanY, -0.35), V(0.15, tabanY, 1.3)].map((p) => a
     ip(silah.yayIpi, ust, son.cek ? sag : sol.clone().add(V(0, 0, -1)), alt);
   }
   if (var_.includes("kiris")) ip(silah.kiris, sol, sol.clone().add(sag).multiplyScalar(0.5), sag);
-})();
+}
 
 const cubuk = document.createElement("div");
 cubuk.style.cssText = "position:absolute;left:2px;right:2px;bottom:2px;display:flex;flex-wrap:wrap;justify-content:center;font-size:12px";
@@ -201,3 +206,14 @@ $("#sahne").append(cubuk);
 // Sürgü oynayınca düzenleme görünümüne dönülür
 $("#panel").addEventListener("input", birak, true);
 $("#panel").addEventListener("click", birak, true);
+
+const cek = teshisKur({
+  cizer, sahne, kisi, hareketler: HAREKET, adim,
+  baslat(ne) { cekimde = true; birak(); if (typeof ne === "number") oyna(ne); else { oyna(0); adim(1); vur(ne); } },
+  ayakYeri: () => { ag.updateMatrixWorld(true); return kemik[10].getWorldPosition(V(0, 0, 0)).add(kemik[16].getWorldPosition(V(0, 0, 0))).multiplyScalar(0.5); },
+  bitir() { birak(); cekimde = false; },
+});
+const td = document.createElement("button");
+td.textContent = "📷 Teşhis görüntüsü"; td.style.cssText = "padding:6px 8px;margin:1px";
+td.onclick = () => teshisPaneli(cek);
+cubuk.append(td);

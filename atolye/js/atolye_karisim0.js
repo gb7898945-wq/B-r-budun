@@ -422,4 +422,4 @@ cizer.setAnimationLoop(() => {
 });
 
 // K3 sayfası (k3.js) bedeni buradan okur
-export const k3Kopru = { temel, P, vi, govde, gozler, kisi, $ };
+export const k3Kopru = { temel, P, vi, govde, gozler, kisi, $, cizer, sahne };
