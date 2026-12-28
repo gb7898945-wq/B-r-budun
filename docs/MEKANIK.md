@@ -41,8 +41,7 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 - Temel yol takas (koyun, at, kürk, keçe, demir). Değerli ödeme ipek. Sikke (Kaiyuan Tongbao, Soğd, gümüş) çoğunlukla tüccarlarla.
 
 ## M9. Zaman ve kayıt
-- 1 gün 30 dakika, mevsim 10 gün, yıl 40 gün. Uyuyunca zaman ilerler. Zorluk seçeneği yok.
-- AÇIK ÇELİŞKİ (gün süresi): burada 30 dk; M5, js/gunluk.js ve onaylı 2.3.3 ise 24 dk. Kullanıcı karar verecek.
+- 1 gün 24 gerçek dakika, mevsim 10 gün, yıl 40 gün. Uyuyunca zaman ilerler. Zorluk seçeneği yok.
 - Otomatik tek kayıt: visibilitychange ve pagehide, önemli olaylar, uyku, 30 saniyede bir. Eski kayda dönülmez.
 
 ## M10. Töre, baskın, hayvan yakalama

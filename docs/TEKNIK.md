@@ -37,7 +37,7 @@ Tek kaynak: DURUM.md "Belge haritası".
 | Telefon ses kaydedici | Ses kaydı |
 | GitHub (tarayıcı) | Dosya yükleme, yayın |
 
-Blender, MakeHuman, gltf-transform gibi araçlar plana alınmaz. Model küçültme gerekirse kodla ya da küçük hazır dosyayla çözülür.
+Blender yalnız Claude'un kendi çalışma ortamında, ekransız (Python `bpy` paketi) kullanılabilir; kullanıcıdan istenmez (28.12 denendi, GLB çıktısı alındı; yeni oturumda yeniden kurulur). MakeHuman uygulaması ve gltf-transform plana alınmaz; MakeHuman'ın hazır ağ verisi kullanılır (docs/KARAKTER.md). Model küçültme gerekirse kodla, Blender'la ya da küçük hazır dosyayla çözülür.
 
 ## T3b. Claude ücretsiz planıyla çalışma
 - Mesaj hakkı sınırlıdır: her seferinde tek görev; onay gelince aynı sohbette sıradakine geçilir (docs/KURALLAR.md "Onay protokolü").

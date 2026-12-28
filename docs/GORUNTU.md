@@ -32,7 +32,7 @@ Tüm sayılar ve renk kodları (ö): telefonda denenir.
 - Tekrarı kırmak için iki ölçekte doku ve renk oynatma.
 
 ## R6. Ağaç, ot, taş, su
-- Ağaç (çam, kayın, söğüt): EZ-Tree veya Blender; 3-4 çeşit, rastgele boy ve yön. Hazır ağaç ağır olabilir: yakın (ö: 3-5 bin üçgen), orta, uzak (düz resim).
+- Ağaç (çam, kayın, söğüt): EZ-Tree veya Blender (Claude kendi ortamında çalıştırır, docs/TEKNIK.md); 3-4 çeşit, rastgele boy ve yön. Hazır ağaç ağır olabilir: yakın (ö: 3-5 bin üçgen), orta, uzak (düz resim).
 - Rüzgâr: vertex shader; gövde az, dal orta, yaprak çok sallanır. Hepsi ortak rüzgâr değerini kullanır.
 - Ot: InstancedMesh demetleri, yalnız yakında; geçen kişi otu yana yatırır.
 - Taş: birkaç model, döndürülüp ölçeklenir.

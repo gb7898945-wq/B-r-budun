@@ -44,7 +44,7 @@ Mevcut model hedefe YETMEZ.
 | Üçgen (gövde) | yaklaşık 26.800 | 7440 |
 | Lisans | Varlıklar CC0 (github.com/makehumancommunity/mpfb2, LICENSE.ASSETS.md) | MIT |
 
-## Teknik karar (öneri, K2 sonunda kesinleşir)
+## Teknik karar (kesin, K2 onayıyla, 28.12)
 - Biçim: MakeHuman ağı + yalnız değişen köşeleri tutan hedef dosyaları. Kaydırıcı değişince işlemcide BİR KEZ uygulanır; her karede maliyet yok. GPU morph target yalnız gerekirse mimik için.
 - Hareket: mevcut Bip01 iskeleti ve dur/yuru/kos korunur.
 - K2 başarısız olursa: Rocketbox erkek + kadın + elle deformasyon.

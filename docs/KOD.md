@@ -59,4 +59,3 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 - atolye/js/giysi.js : atölyedeki iç giysinin piksel başına boyanması
 - atolye/js/kamera.js : atölyede parmakla döndürme, yakınlaşma, çift dokunuş
 - deney/insan-deneme.html : gerçek insan modeli denemesi
-- Ana klasördeki k3.js, k3_dovus.js : atolye/js/ altındakilerden farklı kopyalar; K3 sayfası atolye/js/k3.js yükler. Silme kararı kullanıcıda.
