@@ -1,7 +1,8 @@
 // K3: atölyedeki bedeni iskelete bağlar; er.glb'nin Bip01 dur/yuru/kos hareketini yön olarak aktarır.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { HAREKET, silahlar, durus } from "./k3_dovus.js?v=1";
+import { HAREKET, silahlar, durus, silahKoy } from "./k3_dovus.js?v=2";
+import { elKur } from "./k3_el.js?v=1";
 import { teshisKur, teshisPaneli } from "./k3_teshis.js?v=1";
 import { k3Kopru } from "./atolye_karisim0.js?v=7";
 const { temel, P, vi, govde, gozler, kisi, $, cizer, sahne } = k3Kopru;
@@ -54,6 +55,7 @@ function tasi(p) {
 }
 
 const EKLEM = [5, 11].flatMap((n) => [[n, n + 1, 0.55], [n + 1, n + 2, 0.3], [n + 3, n + 4, 0.6], [n + 4, n + 5, 0.35]]);
+let eller = [], elOran = [-1, -1], parmak = []; // el kıvırma ve ayak parmağı
 let tabanY = -0.75; // bilekten tabana (dm)
 let ag = null, kemik = [], bilgi = [], eylem = null;
 const HIZ = [0, 1.5, 4.2]; // dur, yürü, koş (m/sn)
@@ -99,13 +101,30 @@ function bagla() {
   });
   g.setAttribute("skinIndex", new THREE.BufferAttribute(no, 4));
   g.setAttribute("skinWeight", new THREE.BufferAttribute(ag4, 4));
-  ag = new THREE.SkinnedMesh(g, govde.material); ag.frustumCulled = false;
+  // Ayak parmağı: parmak kökünden öndeki köşeler ayrı kemiğe bağlanır
+  const ayakUcu = [10, 16].map((f) => V(...KEMIKLER[f][2]));
+  vi.forEach((k, i) => {
+    const z = temel[k * 3 + 2];
+    [10, 16].forEach((f, n) => {
+      if (no[i * 4] !== f && no[i * 4 + 1] !== f) return;
+      const s = THREE.MathUtils.smoothstep(z - ayakUcu[n].z, 0.75, 1.1);
+      if (s > 0) { no.set([KEMIKLER.length + n, f, 0, 0], i * 4); ag4.set([s, 1 - s, 0, 0], i * 4); }
+    });
+  });
+  const g2 = g.clone();
+  ag = new THREE.SkinnedMesh(g2, govde.material); ag.frustumCulled = false;
   bilgi.forEach((b, i) => {
     kemik[i].position.copy(b.a); if (b.ust >= 0) kemik[i].position.sub(bilgi[b.ust].a);
     (b.ust >= 0 ? kemik[b.ust] : ag).add(kemik[i]);
   });
+  parmak = [10, 16].map((f) => { const b = new THREE.Bone(); b.position.set(0, -0.5, 0.9); kemik[f].add(b); return b; });
   kisi.add(ag); kisi.updateMatrixWorld(true);
-  ag.bind(new THREE.Skeleton(kemik));
+  ag.bind(new THREE.Skeleton([...kemik, ...parmak]));
+  eller = [13, 7].map((e) => {
+    const kose = []; for (let i = 0; i < vi.length; i++) if (no[i * 4] === e && ag4[i * 4] > 0.6) kose.push(i);
+    return elKur(g2.attributes.position, g2.attributes.normal, kose, bilgi[e].a);
+  });
+  elOran = [-1, -1];
   kemik[4].add(gozler); gozler.position.copy(bilgi[4].a).negate();
   govde.visible = false;
   // Kol ve bacak: bedenin dinlenme duruşu kaynağınkine hizalanır (A duruşu farkı)
@@ -136,7 +155,7 @@ function vur(ad) {
 
 const saat = new THREE.Clock(), d = V(0, 0, 0), h = V(0, 0, 0);
 // Ayağın yere değen iki noktası (topuk ve parmak ucu), ağ uzayında yükseklik
-const tabanlar = (i) => [V(0, tabanY, -0.35), V(0.15, tabanY, 1.3)].map((p) => ag.worldToLocal(kemik[i].localToWorld(p)).y);
+const tabanlar = (i) => [V(0, tabanY, -0.35), V(0.15, tabanY, 0.9)].map((p) => ag.worldToLocal(kemik[i].localToWorld(p)).y);
 let cekimde = false; // teşhis çekimi sırasında zaman elle ilerletilir
 (function dongu() {
   requestAnimationFrame(dongu);
@@ -180,21 +199,23 @@ function adim(dt) {
   if (oncekiZ && oncekiZ.n === n) zemin.position.z = (zemin.position.z + Math.min(0, ayak[n].z - oncekiZ.z)) % 2;
   oncekiZ = { n, z: ayak[n].z };
   window.k3Olcum = Math.min(...[10, 16].flatMap(tabanlar)) - zemin.position.y; // ölçüm: taban-zemin (dm)
-  // Silahlar el konumuna yerleşir
+  // Parmaklar: gevşek el ya da yumruk
+  eller.forEach((uygula, n) => {
+    const hedef = hamle ? hamle.el[n] : 0.12 + 0.25 * THREE.MathUtils.clamp((hiz - 1.5) / 2, 0, 1);
+    const yeni = elOran[n] < 0 ? hedef : elOran[n] + (hedef - elOran[n]) * Math.min(1, dt * 10);
+    if (Math.abs(yeni - elOran[n]) > 0.004) { uygula(ag.geometry.attributes.position, ag.geometry.attributes.normal, yeni); elOran[n] = yeni; }
+  });
+  // Topuk kalkarken parmaklar yerde düz kalır
+  [10, 16].forEach((f, n) => {
+    const ileri = V(0, 0, 1).applyQuaternion(bilgi[f].G), kokY = ag.worldToLocal(parmak[n].getWorldPosition(V(0, 0, 0))).y - zemin.position.y;
+    const egim = Math.asin(THREE.MathUtils.clamp(-ileri.y, -1, 1));
+    parmak[n].quaternion.setFromAxisAngle(V(1, 0, 0), -THREE.MathUtils.clamp(egim, 0, 0.9) * (1 - THREE.MathUtils.smoothstep(kokY, 0.4, 1.2)));
+  });
   silahYok();
   if (!son) return;
-  const nokta = (i, p) => ag.worldToLocal(kemik[i].localToWorld(p ?? V(0, 0, 0)));
-  const elUcu = (i) => nokta(i, bilgi[i].b.clone().sub(bilgi[i].a).multiplyScalar(0.6));
-  const sag = elUcu(13), sol = elUcu(7), var_ = hamle.silah;
-  if (var_.includes("kilic")) { silah.kilic.visible = true; silah.kilic.position.copy(sag); silah.kilic.quaternion.setFromUnitVectors(V(0, 1, 0), son.k); }
-  if (var_.includes("kalkan")) { silah.kalkan.visible = true; silah.kalkan.position.copy(nokta(6).lerp(nokta(7), 0.6)); silah.kalkan.position.z += 0.5; }
-  const ip = (o, a, b, c) => { o.visible = true; const p = o.geometry.attributes.position; [a, b, c].forEach((v, i) => p.setXYZ(i, v.x, v.y, v.z)); p.needsUpdate = true; };
-  if (var_.includes("yay")) {
-    silah.yay.visible = true; silah.yay.position.copy(sol);
-    const ust = sol.clone().add(V(0, 5, -1)), alt = sol.clone().add(V(0, -5, -1));
-    ip(silah.yayIpi, ust, son.cek ? sag : sol.clone().add(V(0, 0, -1)), alt);
-  }
-  if (var_.includes("kiris")) ip(silah.kiris, sol, sol.clone().add(sag).multiplyScalar(0.5), sag);
+  ag.updateMatrixWorld(true);
+  const elUcu = (i) => ag.worldToLocal(kemik[i].localToWorld(bilgi[i].b.clone().sub(bilgi[i].a).multiplyScalar(0.5)));
+  silahKoy(silah, hamle, hamleT, son, elUcu(13), elUcu(7));
 }
 
 const cubuk = document.createElement("div");
