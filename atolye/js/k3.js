@@ -1,6 +1,7 @@
 // K3: atölyedeki bedeni iskelete bağlar; er.glb'nin Bip01 dur/yuru/kos hareketini yön olarak aktarır.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { HAREKET, silahlar, durus } from "./k3_dovus.js?v=1";
 import { k3Kopru } from "./atolye_karisim0.js?v=6";
 const { temel, P, vi, govde, gozler, kisi, $ } = k3Kopru;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -52,12 +53,17 @@ function tasi(p) {
 }
 
 let ag = null, kemik = [], bilgi = [], eylem = null;
+const HIZ = [0, 1.5, 4.2]; // dur, yürü, koş (m/sn)
+let hiz = 0, hedefHiz = 0, aci = 0, aciHizi = 0; // salınım yayı
+let hamle = null, hamleT = 0, karisim = 0;
+const silah = silahlar(), silahYok = () => Object.values(silah).forEach((o) => (o.visible = false));
 const gozYeri = gozler.parent;
 function birak() {
   if (!ag) return;
   karistirici.stopAllAction(); eylem = null;
   gozYeri.add(gozler); gozler.position.set(0, 0, 0); gozler.quaternion.identity();
   zemin.removeFromParent(); oncekiZ = null;
+  hamle = null; karisim = 0; hiz = hedefHiz = aci = aciHizi = 0; Object.values(silah).forEach((o) => o.removeFromParent());
   ag.removeFromParent(); ag = null; govde.visible = true;
 }
 function bagla() {
@@ -96,24 +102,49 @@ function bagla() {
     if (i > 4 && b.c) b.A.setFromUnitVectors(b.b.clone().sub(b.a).normalize(), dinlenme[i]);
   });
   zemin.position.set(0, Math.min(bilgi[10].a.y, bilgi[16].a.y) - 0.75, 0); kisi.add(zemin);
+  ag.add(...Object.values(silah)); silahYok();
 }
 
+// Hareketler arası yumuşak geçiş; bağlama yalnız ilk seferde
 function oyna(i) {
-  bagla();
-  eylem = karistirici.clipAction(klipler[i].animations[0]); eylem.reset().play();
+  if (!ag) bagla();
+  hamle = null; hedefHiz = HIZ[i];
+  const yeni = karistirici.clipAction(klipler[i].animations[0]);
+  if (yeni === eylem) return;
+  yeni.reset().play();
+  if (eylem) eylem.crossFadeTo(yeni, 0.55, true);
+  eylem = yeni;
+}
+function vur(ad) {
+  if (!ag) oyna(0); else if (hedefHiz) oyna(0);
+  hamle = HAREKET[ad]; hamleT = 0;
 }
 
 const saat = new THREE.Clock(), d = V(0, 0, 0), h = V(0, 0, 0);
 (function dongu() {
   requestAnimationFrame(dongu);
-  const dt = saat.getDelta();
+  const dt = Math.min(saat.getDelta(), 0.05);
   if (!ag) return;
   karistirici.update(dt); kaynak.updateMatrixWorld(true);
   bilgi.forEach((b, i) => {
     if (b.k) b.G.copy(donus(b.k)).multiply(tersDinlenme[i]).multiply(b.A);
     else b.G.copy(bilgi[b.ust].G);
-    kemik[i].quaternion.copy(b.ust >= 0 ? bilgi[b.ust].G.clone().invert().multiply(b.G) : b.G);
   });
+  // Kalkışta geride kalan, duruşta öne savrulup sönen gövde salınımı
+  const onceki = hiz; hiz += (hedefHiz - hiz) * Math.min(1, dt * 4);
+  aciHizi += (-60 * aci - 5 * aciHizi) * dt + (onceki - hiz) * 0.55;
+  aci = THREE.MathUtils.clamp(aci + aciHizi * dt, -0.3, 0.3);
+  const sal = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), aci);
+  // Dövüş duruşu: hareket bitince yumuşakça durma hareketine döner
+  if (hamle) { hamleT += dt; if (hamleT > hamle.a[hamle.a.length - 1][0] + 0.3) hamle = null; }
+  karisim += ((hamle ? 1 : 0) - karisim) * Math.min(1, dt * 9);
+  const son = hamle && durus(hamle, hamleT, bilgi);
+  bilgi.forEach((b, i) => {
+    if (son) b.son = son.G[i];
+    if (b.son && karisim > 0.01) b.G.slerp(b.son, karisim);
+    if (i > 0 && !(i >= 8 && i <= 10) && i < 14) b.G.premultiply(sal);
+  });
+  bilgi.forEach((b, i) => kemik[i].quaternion.copy(b.ust >= 0 ? bilgi[b.ust].G.clone().invert().multiply(b.G) : b.G));
   const boy = (bilgi[8].a.y - bilgi[10].a.y) / bacak; // beden bacağı / kaynak bacağı
   const kalca = yer(bul("Pelvis"));
   kemik[0].position.y = bilgi[0].a.y + (kalca.y - pelvisY) * boy;
@@ -123,12 +154,27 @@ const saat = new THREE.Clock(), d = V(0, 0, 0), h = V(0, 0, 0);
   const n = ayak[0].y < ayak[1].y ? 0 : 1;
   if (oncekiZ && oncekiZ.n === n) zemin.position.z = (zemin.position.z + Math.min(0, ayak[n].z - oncekiZ.z)) % 2;
   oncekiZ = { n, z: ayak[n].z };
+  // Silahlar el konumuna yerleşir
+  silahYok();
+  if (!son) return;
+  const nokta = (i, p) => ag.worldToLocal(kemik[i].localToWorld(p ?? V(0, 0, 0)));
+  const elUcu = (i) => nokta(i, bilgi[i].b.clone().sub(bilgi[i].a).multiplyScalar(0.6));
+  const sag = elUcu(13), sol = elUcu(7), var_ = hamle.silah;
+  if (var_.includes("kilic")) { silah.kilic.visible = true; silah.kilic.position.copy(sag); silah.kilic.quaternion.setFromUnitVectors(V(0, 1, 0), son.k); }
+  if (var_.includes("kalkan")) { silah.kalkan.visible = true; silah.kalkan.position.copy(nokta(6).lerp(nokta(7), 0.6)); silah.kalkan.position.z += 0.5; }
+  const ip = (o, a, b, c) => { o.visible = true; const p = o.geometry.attributes.position; [a, b, c].forEach((v, i) => p.setXYZ(i, v.x, v.y, v.z)); p.needsUpdate = true; };
+  if (var_.includes("yay")) {
+    silah.yay.visible = true; silah.yay.position.copy(sol);
+    const ust = sol.clone().add(V(0, 5, -1)), alt = sol.clone().add(V(0, -5, -1));
+    ip(silah.yayIpi, ust, son.cek ? sag : sol.clone().add(V(0, 0, -1)), alt);
+  }
+  if (var_.includes("kiris")) ip(silah.kiris, sol, sol.clone().add(sag).multiplyScalar(0.5), sag);
 })();
 
 const cubuk = document.createElement("div");
-cubuk.style.cssText = "position:absolute;left:4px;right:4px;bottom:4px;display:flex;justify-content:center";
-for (const [ad, f] of [["Düzenle", birak], ["Dur", () => oyna(0)], ["Yürü", () => oyna(1)], ["Koş", () => oyna(2)]]) {
-  const b = document.createElement("button"); b.textContent = ad; b.onclick = f; cubuk.append(b);
+cubuk.style.cssText = "position:absolute;left:2px;right:2px;bottom:2px;display:flex;flex-wrap:wrap;justify-content:center;font-size:12px";
+for (const [ad, f] of [["Düzenle", birak], ["Dur", () => oyna(0)], ["Yürü", () => oyna(1)], ["Koş", () => oyna(2)], ...Object.keys(HAREKET).map((k) => [k, () => vur(k)])]) {
+  const b = document.createElement("button"); b.textContent = ad; b.onclick = f; b.style.cssText = "padding:6px 8px;margin:1px"; cubuk.append(b);
 }
 $("#sahne").append(cubuk);
 // Sürgü oynayınca düzenleme görünümüne dönülür
