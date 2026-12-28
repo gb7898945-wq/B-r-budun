@@ -43,6 +43,7 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 - atolye/js/k3_dovus.js : K3 dövüş hareketleri (anahtar duruşlar) ve basit silah modelleri
 - atolye/js/k3_teshis.js : K3 otomatik hareket çekimi ve paylaşımı
 - atolye/js/k3_el.js : K3 parmak kıvırma (gevşek el / yumruk)
+- atolye/js/k3_film.js : K3 film şeridi (12 kare, el ve kılıç yolu), esneme haritası, yakın çekim
 - atolye/js/b3_test.js : B3 sayfasının tam testi (B2 sayfasını gizli çerçevede okur; zip.js kullanır)
 - atolye/js/b3_boyun_test.js : B3 hedefli boyun testi (b3_test.js yükler)
 - atolye/js/kas.js : kas belirginliği (arka planda hazırlanan alan, sürgü değişince tek GPU geçişiyle birleştirilir)
