@@ -1,5 +1,5 @@
 # KURALLAR (çalışma ve kullanıcı onayı)
-İlgili: docs/YONTEM.md, docs/KOD.md, docs/KARAKTER.md, docs/TEKNIK.md
+İlgili: docs/YONTEM.md, docs/KOD.md, docs/KARAKTER.md, docs/TEKNIK.md, docs/KARARLAR.md
 Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
 
 ## Onay protokolü
@@ -9,6 +9,14 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 4. Onay gelince yalnız tik için DURUM.md verilmez: aynı cevapta sıradaki görev yapılır. O teslimdeki DURUM.md'de onaylanan `[x]`, yeni yapılan `[~]` olur.
 5. "çalıştı" denmeden `[x]` konmaz, sıradakine geçilmez.
 6. Sohbet yarıda kesildiyse: tiki olmayan sıradaki görev bitmemiş sayılır; ilgili dosyalar istenir, eksik kontrol edilip tamamlanır.
+
+## Ders kaydı (docs/KARARLAR.md)
+- "Beğenilmedi" yalnız kullanıcının teslimden sonraki geri bildirimiyle yazılır. Kimin söylediği belirsizse böyle yazılmaz.
+- Kanıtlanmış hata, beğenilmeyen tasarım, kullanıcı tercihi, başarısız deney ve geçersiz eski karar ayrı türlerdir.
+- "Şimdilik yeterli" kabul edilmiş durumdur, ret değildir.
+- Neden bilinmiyorsa "bilinmiyor" yazılır.
+- Bir ret her durumda yasak sayılmaz; bağlamı yazılır. Fikir değişirse eski kayıt silinmez, "değişti" diye işaretlenip yeni karar eklenir.
+- Yalnız gelecekte hatayı önleyecek kayıt eklenir.
 
 ## Çalışma
 - Kısa, Türkçe, adım adım anlat. Gerekenleri tek mesajda iste; görmediğin içeriği tahmin etme.
