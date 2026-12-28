@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { HAREKET, silahlar, yaylar, durus, silahKoy } from "./k3_dovus.js?v=10";
-import { kolAgirlik, parmakKur } from "./k3_parmak.js?v=6";
+import { kolAgirlik, parmakKur } from "./k3_parmak.js?v=7";
 import { teshisKur, teshisPaneli } from "./k3_teshis.js?v=1";
 import { filmKur, filmPaneli } from "./k3_film.js?v=1";
 import { k3Kopru } from "./atolye_karisim0.js?v=7";

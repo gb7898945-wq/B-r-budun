@@ -74,10 +74,10 @@ export function parmakKur(yan, elKemik, bilek, tasi, P) {
     return Math.min(en, 0.35);
   };
   // Sap avuçta ÇAPRAZ yatar: işaret parmağının kökünden serçe tarafındaki avuç topuğuna
-  const iz = [J[0][0].clone().multiplyScalar(0.86), J[3][0].clone().multiplyScalar(0.55)];
+  const iz = [J[0][0].clone().multiplyScalar(0.86), J[3][0].clone().multiplyScalar(0.72)];
   const iz_d = iz.map(derinlik);
   const sapYeri = (r) => {
-    const [a, b] = iz.map((n, i) => n.clone().addScaledVector(avuc, iz_d[i] + r * 0.85)); // et biraz ezilir
+    const [a, b] = iz.map((n, i) => n.clone().addScaledVector(avuc, iz_d[i] + r * 0.62)); // sap avuç etine gömülür
     return { tutus: a.clone().add(b).multiplyScalar(0.5), bas: a.sub(b).normalize() };
   };
   const { tutus, bas } = sapYeri(SAP);
@@ -93,18 +93,40 @@ export function parmakKur(yan, elKemik, bilek, tasi, P) {
   const eksen = (j, m) => yon(j, m).cross(avuc).normalize();
   const bukulu = (j, acilar) => acilar.map((a, m) => new THREE.Quaternion().setFromAxisAngle(eksen(j, m), a));
 
-  // Silindir sarma: önce kök boğum değene kadar, sonra orta, sonra uç kapanır
+  // Parmak derisi (kemiğe göre gruplu): değme, eklem çizgisinden değil gerçek deriden ölçülür
+  const ten = [0, 1, 2, 3].map((j) => veri.yan[yan].parmak[j].agirlik.map((l) => {
+    const v = l.filter(([, w]) => w > 0.5);
+    return v.filter((_, i) => i % Math.ceil(v.length / 70) === 0).map(([k]) => new THREE.Vector3().fromArray(P, k * 3).sub(bilek));
+  }));
+  // Sıkı silindir sarma: üç boğumun hepsi sapa bastırır (et SIKI oranında ezilir), arada boşluk kalmaz
+  const SIKI = 0.8;
   function sar(j, r, mer, yn) {
-    const q = bosQ(), en = [1.6, 1.85, 1.3];
-    const uzak = (p) => { const d = p.clone().sub(mer); return d.addScaledVector(yn, -d.dot(yn)).length(); };
-    for (let m = 0; m < 3; m++) for (let a = 0.03; a <= en[m]; a += 0.03) {
-      const eski = q[m].clone(); q[m].setFromAxisAngle(eksen(j, m), a);
-      const e = zincir(j, q);
-      let deg = false;
-      for (let n = m; n < 3; n++) for (const s of [0.4, 0.6, 0.8, 1]) if (uzak(e[n].clone().lerp(e[n + 1], s)) < r + ET * 0.9) deg = true;
-      if (deg) { q[m].copy(eski); break; }
-    }
-    return q;
+    const R = J[j], p = new THREE.Vector3();
+    const bedel = (a) => {
+      const q = bukulu(j, a); let c = 0;
+      ten[j].forEach((l, m) => {
+        let en = 9;
+        for (const v of l) {
+          p.copy(v); for (let n = m; n >= 0; n--) p.sub(R[n]).applyQuaternion(q[n]).add(R[n]);
+          p.sub(mer); p.addScaledVector(yn, -p.dot(yn));
+          en = Math.min(en, p.length());
+        }
+        const f = en - r * SIKI;
+        c += f > 0 ? f * f : 12 * f * f;
+      });
+      return c;
+    };
+    const a = [0.9, 1.2, 0.7], sinir = [1.7, 1.9, 1.4];
+    let en = bedel(a);
+    for (let adim = 0.3; adim > 0.01; adim *= 0.6)
+      for (let tur = 0, iyi = true; iyi && tur < 20; tur++) {
+        iyi = false;
+        for (let m = 0; m < 3; m++) for (const s of [adim, -adim]) {
+          const eski = a[m]; a[m] = THREE.MathUtils.clamp(eski + s, 0, sinir[m]);
+          const c = bedel(a); if (c < en - 1e-7) { en = c; iyi = true; } else a[m] = eski;
+        }
+      }
+    return bukulu(j, a);
   }
 
   // Başparmak: uç (ve istenirse ara eklemler) hedefe gider; engel noktalarına batmaz
@@ -144,7 +166,7 @@ export function parmakKur(yan, elKemik, bilek, tasi, P) {
     const isaret = zincir(0, q[0]);
     const boy = (p) => p.clone().sub(mer).dot(yn);
     const orta = isaret[1].clone().add(isaret[2]).multiplyScalar(0.5); // başparmak işaret parmağının üstüne biner
-    const uc = orta.clone().addScaledVector(yn, ET * 1.8).addScaledVector(avuc, ET * 0.5);
+    const uc = orta.clone().addScaledVector(yn, ET * 1.3).addScaledVector(avuc, ET * 0.1);
     q.push(basAra([null, null, uc], (p) => {
       const d = p.clone().sub(mer); d.addScaledVector(yn, -d.dot(yn));
       return 20 * Math.max(0, r + 0.7 * ET - d.length()) ** 2 + (boy(p) < boy(orta) ? 6 * Math.max(0, 1.6 * ET - p.distanceTo(orta)) ** 2 : 0);
