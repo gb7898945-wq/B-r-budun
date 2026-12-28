@@ -22,7 +22,7 @@ export const HAREKET = {
     // Ara duruş: .45 -> .62 arası kılıç yönü (k) neredeyse ters dönüyordu (düz çizgiyle birleşince ortada yön çöküyor, bilek ters savruluyor);
     // buraya o iki ucun küresel ara değeri (slerp) eklendi, diğer alanlar da iki ucun ortalaması.
     [.535, d({ r: [-2.1, 6.35, 2.9], l: [2.8, .8, .6], lp: [.75, -.7, -.5], rp: [0, -.5, -.35], y: -10, e: 8.5, k: [-.07, .99, .09] }), "h"],
-    [.62, d({ r: [-.6, 4.4, 6.6], l: [3, .9, .3], lp: LP, y: 12, e: 12, k: [.15, .3, .94] }), "h"], [.85, d({ r: [2, 1.6, 4.2], l: [3, .9, -.2], lp: LP, y: 36, e: 18, k: [.75, -.45, .48] }), "y"], [1.5, VG]] },
+    [.62, d({ r: [-.6, 4.4, 6.6], l: [3, .9, .3], lp: LP, y: 12, e: 12, k: [.15, .3, .94] }), "h"], [.85, d({ r: [2, 1.6, 4.2], l: [3, .9, -.2], lp: LP, y: 36, e: 18, k: [.1, -.45, .89] }), "y"], [1.5, VG]] },
   "Kılıç savun": { silah: ["kilic"], el: [1, .5], a: [[0, G], [.25, BLOK], [1.3, BLOK], [1.8, G]] },
   "Ok at": { silah: ["yay", "ok"], el: [.75, 1], a: [[0, G], [.45, d({ l: [.15, 6.1, 5.6], r: [-.1, 6.1, 3.8], y: -55 })], [1.0, CEK], [1.8, CEK], [1.9, d({ r: [-1.3, 6.4, -.2] }, CEK)], [2.6, G]] },
   "Kalkan savun": { silah: ["kalkan", "kilic"], el: [1, 1], a: [[0, G], [.25, KALKAN], [1.4, KALKAN], [1.9, G]] },
@@ -98,6 +98,17 @@ export function durus(h, p, bilgi) {
     t_.addScaledVector(ileri, -t_.dot(ileri) * .7).normalize();
     ileri.addScaledVector(t_, -ileri.dot(t_)).normalize();
     G[bas + 2] = cerceve(ileri, t_).multiply(cerceve(el.ileri, el.bas).invert());
+    // Kılıç vur: el, ön kola göre bileğin dönebileceğinden fazla dönemez (ters dönme olmaz); kılıç elle birlikte gider
+    if (yan === "r" && h === HAREKET["Kılıç vur"]) {
+      const a = d1.clone().normalize(), bagil = G[bas + 1].clone().invert().multiply(G[bas + 2]);
+      if (bagil.w < 0) bagil.set(-bagil.x, -bagil.y, -bagil.z, -bagil.w);
+      const s = a.dot(V([bagil.x, bagil.y, bagil.z])), tw = new THREE.Quaternion(a.x * s, a.y * s, a.z * s, bagil.w).normalize();
+      const sapma = bagil.clone().multiply(tw.clone().invert()), aci = 2 * Math.atan2(s, bagil.w);
+      const ORTA = 1.0, PAY = 1.15; // rahat duruş ve iki yana en çok dönüş (rad)
+      const fazla = Math.atan2(Math.sin(aci - ORTA), Math.cos(aci - ORTA));
+      tw.setFromAxisAngle(a, ORTA + PAY * Math.tanh(fazla / PAY));
+      G[bas + 2] = G[bas + 1].clone().multiply(sapma).multiply(tw);
+    }
     // bilek burulmasın: dönüşün bir kısmını ön kol üstlenir
     const eksen = on.clone().normalize(), fk = G[bas + 2].clone().multiply(G[bas + 1].clone().invert());
     if (fk.w < 0) fk.set(-fk.x, -fk.y, -fk.z, -fk.w);
