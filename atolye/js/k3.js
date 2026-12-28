@@ -55,7 +55,7 @@ function tasi(p) {
   return V(...o);
 }
 
-const EKLEM = [5, 11].flatMap((n) => [[n, n + 1, 0.55], [n + 1, n + 2, 0.3], [n + 3, n + 4, 0.6], [n + 4, n + 5, 0.35]]);
+const EKLEM = [5, 11].flatMap((n) => [[n, n + 1, 0.55], [n + 1, n + 2, 0.3], [n + 3, n + 4, 0.8], [n + 4, n + 5, 0.35]]);
 let eller = [], elOran = [-1, -1], parmak = []; // el kıvırma ve ayak parmağı
 let tabanY = -0.75; // bilekten tabana (dm)
 let ag = null, kemik = [], bilgi = [], eylem = null;
