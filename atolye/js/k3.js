@@ -1,7 +1,7 @@
 // K3: atölyedeki bedeni iskelete bağlar; er.glb'nin Bip01 dur/yuru/kos hareketini yön olarak aktarır.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { HAREKET, silahlar, durus, silahKoy } from "./k3_dovus.js?v=4";
+import { HAREKET, silahlar, yaylar, durus, silahKoy } from "./k3_dovus.js?v=5";
 import { elKur } from "./k3_el.js?v=3";
 import { teshisKur, teshisPaneli } from "./k3_teshis.js?v=1";
 import { k3Kopru } from "./atolye_karisim0.js?v=7";
@@ -60,7 +60,9 @@ let tabanY = -0.75; // bilekten tabana (dm)
 let ag = null, kemik = [], bilgi = [], eylem = null;
 const HIZ = [0, 1.5, 4.2]; // dur, yürü, koş (m/sn)
 let hiz = 0, hedefHiz = 0, aci = 0, aciHizi = 0; // salınım yayı
-let hamle = null, hamleT = 0, karisim = 0;
+let hamle = null, hamleT = 0, karisim = 0, son = null;
+let kolAci = 0, kolHizi = 0; // kollar ve baş gövdeyi geriden izler
+const yay = yaylar();
 const silah = silahlar(), silahYok = () => Object.values(silah).forEach((o) => (o.visible = false));
 const gozYeri = gozler.parent;
 function birak() {
@@ -68,7 +70,7 @@ function birak() {
   karistirici.stopAllAction(); eylem = null;
   gozYeri.add(gozler); gozler.position.set(0, 0, 0); gozler.quaternion.identity();
   zemin.removeFromParent(); oncekiZ = null;
-  hamle = null; karisim = 0; hiz = hedefHiz = aci = aciHizi = 0; Object.values(silah).forEach((o) => o.removeFromParent());
+  hamle = son = null; yay.sifirla(); karisim = 0; hiz = hedefHiz = aci = aciHizi = kolAci = kolHizi = 0; Object.values(silah).forEach((o) => o.removeFromParent());
   ag.removeFromParent(); ag = null; govde.visible = true;
 }
 function bagla() {
@@ -151,11 +153,12 @@ function oyna(i) {
 }
 function vur(ad) {
   if (!ag) oyna(0); else if (hedefHiz) oyna(0);
+  if (karisim < 0.01) yay.sifirla(); // süren hareketten geçişte hız korunur
   hamle = HAREKET[ad]; hamleT = 0;
 }
 
 const saat = new THREE.Clock(), d = V(0, 0, 0), h = V(0, 0, 0);
-const Y = V(0, 1, 0), Z = V(0, 0, 1), acUst = new THREE.Quaternion(), acOn = new THREE.Quaternion();
+const X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1), acUst = new THREE.Quaternion(), acOn = new THREE.Quaternion();
 // Ayağın yere değen iki noktası (topuk ve parmak ucu), ağ uzayında yükseklik
 const tabanlar = (i) => [V(0, tabanY, -0.35), V(0.15, tabanY, 0.9)].map((p) => ag.worldToLocal(kemik[i].localToWorld(p)).y);
 let cekimde = false; // teşhis çekimi sırasında zaman elle ilerletilir
@@ -185,12 +188,18 @@ function adim(dt) {
   // Dövüş duruşu: hareket bitince yumuşakça durma hareketine döner
   if (hamle) { hamleT += dt; if (hamleT > hamle.a[hamle.a.length - 1][0] + 0.3) hamle = null; }
   karisim += ((hamle ? 1 : 0) - karisim) * Math.min(1, dt * 9);
-  const son = hamle && durus(hamle, hamleT, bilgi);
+  if (hamle) son = durus(hamle, yay.adim(hamle, hamleT, dt), bilgi);
+  else if (karisim <= 0.01) son = null;
   bilgi.forEach((b, i) => {
     if (son) b.son = son.G[i];
     if (b.son && karisim > 0.01) b.G.slerp(b.son, karisim);
     if (i > 0 && !(i >= 8 && i <= 10) && i < 14) b.G.premultiply(sal);
   });
+  // Takip hareketi: hız değişince ön kol ve el üst koldan, o da gövdeden geç kalır
+  kolHizi += ((aci - kolAci) * 45 - kolHizi * 4.5) * dt; kolAci += kolHizi * dt;
+  const gecikme = THREE.MathUtils.clamp(kolAci - aci, -0.25, 0.25);
+  for (const [i, pay] of [[4, -0.4], [5, 0.9], [6, 1.6], [7, 2], [11, 0.9], [12, 1.6], [13, 2]])
+    bilgi[i].G.premultiply(acUst.setFromAxisAngle(X, gecikme * pay * (1 - karisim)));
   bilgi.forEach((b, i) => kemik[i].quaternion.copy(b.ust >= 0 ? bilgi[b.ust].G.clone().invert().multiply(b.G) : b.G));
   const boy = (bilgi[8].a.y - bilgi[10].a.y) / bacak; // beden bacağı / kaynak bacağı
   const kalca = yer(bul("Pelvis"));
@@ -220,7 +229,7 @@ function adim(dt) {
     parmak[n].quaternion.setFromAxisAngle(V(1, 0, 0), -THREE.MathUtils.clamp(egim, 0, 0.9) * (1 - THREE.MathUtils.smoothstep(kokY, 0.4, 1.2)));
   });
   silahYok();
-  if (!son) return;
+  if (!hamle) return;
   ag.updateMatrixWorld(true);
   const elUcu = (i) => ag.worldToLocal(kemik[i].localToWorld(bilgi[i].el.tutus.clone())); // silah avuçta
   silahKoy(silah, hamle, hamleT, son, elUcu(13), elUcu(7));

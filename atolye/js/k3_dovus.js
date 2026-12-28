@@ -15,12 +15,12 @@ const TAK = d({ r: [-1.8, 4.6, 4.0], l: [1.8, 4.6, 4.0], e: 10 }, UZAN);
 const SIK = d({ r: [-1.8, 3.9, 2.5], l: [1.8, 3.9, 2.5], rp: [-1, -.7, -.5], lp: [1, -.7, -.5], e: -14 }, UZAN);
 // el: [sağ, sol] yumruk oranı
 export const HAREKET = {
-  "Kılıç vur": { silah: ["kilic"], el: [1, .5], a: [[0, G], [.45, d({ r: [-2.3, 7.6, -.3], rp: [-1, -.2, -.5], y: -32, k: [-.2, .45, -.87] })], [.62, d({ r: [-.6, 4.4, 5.8], l: [2.3, 3.6, .9], y: 12, e: 12, k: [.15, .3, .94] })], [.85, d({ r: [1.4, 2.4, 3.2], l: [2.5, 3.5, .2], y: 36, e: 18, k: [.75, -.45, .48] })], [1.5, G]] },
+  "Kılıç vur": { silah: ["kilic"], el: [1, .5], a: [[0, G], [.45, d({ r: [-2.3, 7.6, -.3], rp: [-1, -.2, -.5], y: -32, k: [-.2, .45, -.87] })], [.62, d({ r: [-.6, 4.4, 6.6], l: [2.3, 3.6, .9], y: 12, e: 12, k: [.15, .3, .94] }), "h"], [.85, d({ r: [1.4, 2.4, 3.2], l: [2.5, 3.5, .2], y: 36, e: 18, k: [.75, -.45, .48] }), "y"], [1.5, G]] },
   "Kılıç savun": { silah: ["kilic"], el: [1, .5], a: [[0, G], [.25, BLOK], [1.3, BLOK], [1.8, G]] },
   "Ok at": { silah: ["yay", "ok"], el: [.75, 1], a: [[0, G], [.45, d({ l: [.15, 6.1, 5.6], r: [-.1, 6.1, 3.8], y: -55 })], [1.0, CEK], [1.8, CEK], [1.9, d({ r: [-1.3, 6.4, -.2] }, CEK)], [2.6, G]] },
   "Kalkan savun": { silah: ["kalkan", "kilic"], el: [1, 1], a: [[0, G], [.25, KALKAN], [1.4, KALKAN], [1.9, G]] },
-  "Kalkan vur": { silah: ["kalkan", "kilic"], el: [1, 1], a: [[0, G], [.3, d({ l: [1.2, 3.3, 2.8], y: 18 }, KALKAN)], [.48, d({ l: [.3, 4, 5.6], y: -28, e: 20 }, KALKAN)], [.75, d({ l: [.3, 4, 5.6], y: -28, e: 20 }, KALKAN)], [1.3, G]] },
-  "Yumruk": { silah: [], el: [1, 1], a: [[0, EL], [.25, EL], [.38, d({ l: [.3, 5.4, 6.4], lt: [-1, 0, 0], y: -28 }, EL)], [.6, EL], [.8, d({ y: -18 }, EL)], [.95, d({ r: [-.2, 5.4, 6.4], rt: [1, 0, 0], y: 34, e: 14 }, EL)], [1.4, EL]] },
+  "Kalkan vur": { silah: ["kalkan", "kilic"], el: [1, 1], a: [[0, G], [.3, d({ l: [1.2, 3.3, 2.8], y: 18 }, KALKAN)], [.48, d({ l: [.3, 4, 5.6], y: -28, e: 20 }, KALKAN), "h"], [.75, d({ l: [.3, 4, 5.6], y: -28, e: 20 }, KALKAN)], [1.3, G]] },
+  "Yumruk": { silah: [], el: [1, 1], a: [[0, EL], [.25, EL], [.38, d({ l: [.3, 5.4, 6.4], lt: [-1, 0, 0], y: -28 }, EL), "h"], [.6, EL], [.8, d({ y: -18 }, EL)], [.95, d({ r: [-.2, 5.4, 6.4], rt: [1, 0, 0], y: 34, e: 14 }, EL), "h"], [1.4, EL]] },
   "El savun": { silah: [], el: [1, 1], a: [[0, EL], [.25, SAVUN], [1.3, SAVUN], [1.8, EL]] },
   "Kiriş boğma": { silah: ["yay", "ilmek"], el: [1, 1], a: [[0, G], [.6, UZAN], [1.0, TAK], [1.45, SIK], [2.6, d({ e: -20 }, SIK)], [3.2, G]] },
 };
@@ -31,11 +31,39 @@ function cerceve(ileri, bas) {
   const x = ileri.clone().normalize(), y = bas.clone().addScaledVector(x, -bas.dot(x)).normalize();
   return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, x.clone().cross(y)));
 }
-// t anındaki duruş: kemik sırasına göre dünya dönüşleri
-export function durus(h, t, bilgi) {
+// t anındaki anahtar duruş değeri. Üçüncü alan: "h" hızlanarak varır, "y" yavaşlayarak varır
+function anahtar(h, t, ad) {
   const a = h.a; let i = 0; while (i < a.length - 2 && t > a[i + 1][0]) i++;
-  const [t0, p] = a[i], [t1, q] = a[i + 1], s = THREE.MathUtils.smoothstep(t, t0, t1);
-  const yaw = THREE.MathUtils.degToRad(p.y + (q.y - p.y) * s), egim = THREE.MathUtils.degToRad(p.e + (q.e - p.e) * s);
+  const [t0, p] = a[i], [t1, q, tur] = a[i + 1], u = THREE.MathUtils.clamp((t - t0) / (t1 - t0), 0, 1);
+  const s = tur === "h" ? u * u : tur === "y" ? 1 - (1 - u) * (1 - u) : u * u * (3 - 2 * u);
+  return Array.isArray(p[ad]) ? karis(p[ad], q[ad], s) : p[ad] + (q[ad] - p[ad]) * s;
+}
+// Atalet: her parça hedefini yay gibi izler, geç varır, biraz aşıp oturur.
+// [ad, sertlik, sönüm, öncülük sn]: gövde önden gider, kol arkadan, silah en son
+const YAYLAR = [["y", 22, .7, .07], ["e", 18, .7, .05], ["r", 34, .55, .04], ["l", 34, .55, .04], ["rp", 16, .8, 0], ["lp", 16, .8, 0],
+  ["k", 18, .5, -.03], ["rt", 16, .8, 0], ["lt", 16, .8, 0]];
+export function yaylar() {
+  let d = null;
+  return {
+    sifirla() { d = null; },
+    adim(h, t, dt) {
+      if (!d) { d = {}; for (const [ad] of YAYLAR) { const x = anahtar(h, 0, ad); d[ad] = { x, v: x.isVector3 ? new THREE.Vector3() : 0 }; } }
+      const n = Math.max(1, Math.ceil(dt * 120)), k = dt / n, o = {};
+      for (const [ad, w, z, once] of YAYLAR) {
+        const hedef = anahtar(h, t + once, ad), y = d[ad];
+        for (let i = 0; i < n; i++) {
+          if (y.x.isVector3) { y.v.addScaledVector(hedef, w * w * k).addScaledVector(y.x, -w * w * k).multiplyScalar(1 - 2 * z * w * k); y.x.addScaledVector(y.v, k); }
+          else { y.v += ((hedef - y.x) * w * w - 2 * z * w * y.v) * k; y.x += y.v * k; }
+        }
+        o[ad] = y.x.isVector3 ? y.x.clone() : y.x;
+      }
+      return o;
+    },
+  };
+}
+// duruş: kemik sırasına göre dünya dönüşleri (p: yaylardan geçmiş değerler)
+export function durus(h, p, bilgi) {
+  const yaw = THREE.MathUtils.degToRad(p.y), egim = THREE.MathUtils.degToRad(p.e);
   const govde = (w, v) => new THREE.Quaternion().setFromAxisAngle(Y, yaw * w).multiply(new THREE.Quaternion().setFromAxisAngle(X, egim * v));
   const yon = (j, hedef) => new THREE.Quaternion().setFromUnitVectors(bilgi[j].b.clone().sub(bilgi[j].a).normalize(), hedef.clone().normalize());
   const G = [govde(.2, 0), govde(.6, .6), govde(1, 1), govde(.55, .5), govde(.15, .2)];
@@ -44,18 +72,18 @@ export function durus(h, t, bilgi) {
   for (const [bas, yan, but] of [[5, "l", [[.18, -1, .4], [.05, -1, -.1]]], [11, "r", [[-.2, -1, -.3], [-.05, -1, -.3]]]]) {
     const omuz = bilgi[0].a.clone().add(fark(1, 0).applyQuaternion(G[0])).add(fark(2, 1).applyQuaternion(G[1])).add(fark(bas, 2).applyQuaternion(G[2]));
     const L1 = fark(bas + 1, bas).length(), L2 = fark(bas + 2, bas + 1).length();
-    const hedef = karis(p[yan], q[yan], s); hedef.y += boyFarki;
+    const hedef = p[yan].clone(); hedef.y += boyFarki;
     const u = hedef.clone().sub(omuz), m = THREE.MathUtils.clamp(u.length(), Math.abs(L1 - L2) + .05, L1 + L2 - .02); u.normalize();
     const cos = THREE.MathUtils.clamp((L1 * L1 + m * m - L2 * L2) / (2 * L1 * m), -1, 1);
-    const kutup = karis(p[yan + "p"], q[yan + "p"], s); kutup.addScaledVector(u, -kutup.dot(u)).normalize();
+    const kutup = p[yan + "p"].clone(); kutup.addScaledVector(u, -kutup.dot(u)).normalize();
     const dirsek = omuz.clone().addScaledVector(u, L1 * cos).addScaledVector(kutup, L1 * Math.sqrt(1 - cos * cos));
     const on = omuz.clone().addScaledVector(u, m).sub(dirsek);
     G[bas] = yon(bas, dirsek.clone().sub(omuz)); G[bas + 1] = yon(bas + 1, on); // bilek düz kalır ama yumruklar birbirine dönmesin: elin yana sapması azaltılır
     // el yönü: bilek ön kolu izler, başparmak (silah sapı) istenen yöne döner
     const el = bilgi[bas + 2].el, ileri = on.clone().normalize();
     const sapli = yan === "r" ? h.silah.includes("kilic") : h.silah.includes("kalkan") || h.silah.includes("ok");
-    const t_ = h.silah.includes("ilmek") ? V([yan === "r" ? 1 : -1, 0, 0]) : !sapli ? karis(p[yan + "t"], q[yan + "t"], s)
-      : yan === "r" ? karis(p.k, q.k, s) : V([0, 1, 0]);
+    const t_ = h.silah.includes("ilmek") ? V([yan === "r" ? 1 : -1, 0, 0]) : !sapli ? p[yan + "t"].clone()
+      : yan === "r" ? p.k.clone() : V([0, 1, 0]);
     t_.addScaledVector(ileri, -t_.dot(ileri) * .7).normalize();
     ileri.addScaledVector(t_, -ileri.dot(t_)).normalize();
     G[bas + 2] = cerceve(ileri, t_).multiply(cerceve(el.ileri, el.bas).invert());
@@ -66,7 +94,7 @@ export function durus(h, t, bilgi) {
     G[bas + 1].premultiply(new THREE.Quaternion().setFromAxisAngle(eksen, burma * .6));
     G[bas + 3] = yon(bas + 3, V(but[0])); G[bas + 4] = yon(bas + 4, V(but[1])); G[bas + 5] = new THREE.Quaternion();
   }
-  return { G, k: karis(p.k, q.k, s).normalize(), boyFarki };
+  return { G, k: p.k.clone().normalize(), boyFarki };
 }
 
 const mat = (color, metalness = 0) => new THREE.MeshStandardMaterial({ color, metalness, roughness: metalness ? .35 : .8 });
