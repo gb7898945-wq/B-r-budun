@@ -114,7 +114,7 @@ function bagla() {
     const z = temel[k * 3 + 2];
     [10, 16].forEach((f, n) => {
       if (no[i * 4] !== f && no[i * 4 + 1] !== f) return;
-      const s = THREE.MathUtils.smoothstep(z - ayakUcu[n].z, 0.4, 1.45);
+      const s = THREE.MathUtils.smoothstep(z - ayakUcu[n].z, 0.55, 1.3);
       if (s > 0) { no.set([KEMIKLER.length + n, f, 0, 0], i * 4); ag4.set([s, 1 - s, 0, 0], i * 4); }
     });
   });
