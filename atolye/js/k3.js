@@ -155,6 +155,7 @@ function vur(ad) {
 }
 
 const saat = new THREE.Clock(), d = V(0, 0, 0), h = V(0, 0, 0);
+const Y = V(0, 1, 0), Z = V(0, 0, 1), acUst = new THREE.Quaternion(), acOn = new THREE.Quaternion();
 // Ayağın yere değen iki noktası (topuk ve parmak ucu), ağ uzayında yükseklik
 const tabanlar = (i) => [V(0, tabanY, -0.35), V(0.15, tabanY, 0.9)].map((p) => ag.worldToLocal(kemik[i].localToWorld(p)).y);
 let cekimde = false; // teşhis çekimi sırasında zaman elle ilerletilir
@@ -170,6 +171,12 @@ function adim(dt) {
     if (b.k) b.G.copy(donus(b.k)).multiply(tersDinlenme[i]).multiply(b.A);
     else b.G.copy(bilgi[b.ust].G);
   });
+  // Koşuda kollar gövdeye girmesin: üst kol hafif, ön kol ve el daha çok dışa açılır
+  const kosu = THREE.MathUtils.clamp((hiz - 1.5) / 2.7, 0, 1);
+  if (kosu > 0) for (const [bas, s] of [[5, 1], [11, -1]]) {
+    acUst.setFromAxisAngle(Z, s * 0.13 * kosu); acOn.setFromAxisAngle(Y, s * 0.38 * kosu).premultiply(acUst);
+    bilgi[bas].G.premultiply(acUst); bilgi[bas + 1].G.premultiply(acOn); bilgi[bas + 2].G.premultiply(acOn);
+  }
   // Kalkışta geride kalan, duruşta öne savrulup sönen gövde salınımı
   const onceki = hiz; hiz += (hedefHiz - hiz) * Math.min(1, dt * 4);
   aciHizi += (-60 * aci - 5 * aciHizi) * dt + (onceki - hiz) * 0.55;
