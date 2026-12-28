@@ -75,8 +75,8 @@ function birak() {
   hamle = son = null; yay.sifirla(); karisim = 0; hiz = hedefHiz = aci = aciHizi = kolAci = kolHizi = 0; Object.values(silah).forEach((o) => o.removeFromParent());
   ag.removeFromParent(); ag = null; govde.visible = true;
 }
-// Koltuk altı: dar bölgede ağırlıklar komşu köşelerle ortalanır, göğüs-kol geçişi yayılır
-function koltukYumusat(dizin, no, ag4, yaricap, tur) {
+// Koltuk altı ve dirsek: dar bölgede ağırlıklar komşu köşelerle ortalanır, göğüs-kol geçişi yayılır
+function koltukYumusat(dizin, no, ag4, yaricap, tur, yerler = [[1.85, 4.85, 0.3], [-1.85, 4.85, 0.3]]) {
   const anahtar = new Map(), grup = vi.map((k, i) => {
     const a = [0, 1, 2].map((e) => Math.round(temel[k * 3 + e] * 1000)).join();
     if (!anahtar.has(a)) anahtar.set(a, i);
@@ -88,7 +88,7 @@ function koltukYumusat(dizin, no, ag4, yaricap, tur) {
     const a = grup[dizin ? dizin.getX(t + e) : t + e], b = grup[dizin ? dizin.getX(t + (e + 1) % 3) : t + (e + 1) % 3];
     ekle(a, b); ekle(b, a);
   }
-  const merkez = [[1.85, 4.85, 0.3], [-1.85, 4.85, 0.3]].map((c) => V(...c)), pay = new Map();
+  const merkez = yerler.map((c) => V(...c)), pay = new Map();
   let agirlik = new Map();
   for (const i of komsu.keys()) {
     const w = new Float32Array(64); // ek kemikler de sayılır
@@ -162,6 +162,7 @@ function bagla() {
   const n0 = KEMIKLER.length;
   kolAgirlik(vi, temel, no, ag4, { r: { ust: 11, on: 12, el: 13, burgu: n0 + 2, ustburgu: n0 + 4, parmak: n0 + 6 }, l: { ust: 5, on: 6, el: 7, burgu: n0 + 3, ustburgu: n0 + 5, parmak: n0 + 21 } });
   koltukYumusat(g.index, no, ag4, 1.8, 30); // yeni ağırlıkta göğüs-kol sınırı yumuşatılır
+  koltukYumusat(g.index, no, ag4, 0.9, 8, [KEMIKLER[6][2], KEMIKLER[12][2]]); // dirsek kıvrımı tek çizgide toplanmaz
   const g2 = g.clone();
   ag = new THREE.SkinnedMesh(g2, govde.material); ag.frustumCulled = false;
   bilgi.forEach((b, i) => {
