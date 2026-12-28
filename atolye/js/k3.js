@@ -1,8 +1,8 @@
 // K3: atölyedeki bedeni iskelete bağlar; er.glb'nin Bip01 dur/yuru/kos hareketini yön olarak aktarır.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { HAREKET, silahlar, durus, silahKoy } from "./k3_dovus.js?v=2";
-import { elKur } from "./k3_el.js?v=1";
+import { HAREKET, silahlar, durus, silahKoy } from "./k3_dovus.js?v=3";
+import { elKur } from "./k3_el.js?v=2";
 import { teshisKur, teshisPaneli } from "./k3_teshis.js?v=1";
 import { k3Kopru } from "./atolye_karisim0.js?v=7";
 const { temel, P, vi, govde, gozler, kisi, $, cizer, sahne } = k3Kopru;

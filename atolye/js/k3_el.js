@@ -17,9 +17,9 @@ export function elKur(konum, normal, kose, bilek) {
   if (avuc.y > 0) avuc.negate();
   const eksen = ileri.clone().cross(avuc).normalize();
   let boy = 0; kose.forEach((i) => (boy = Math.max(boy, oku(k0, i).sub(bilek).dot(ileri))));
-  const kok = boy * 0.5, uz = boy - kok;
+  const kok = boy * 0.45, uz = boy - kok;
   return (k, n, oran) => {
-    const toplam = 0.5 + oran * 2.9; // radyan: gevşek el → yumruk
+    const toplam = 0.5 + oran * 3.9; // radyan: gevşek el → yumruk
     for (const i of kose) {
       const p = oku(k0, i), s = p.clone().sub(bilek).dot(ileri) - kok;
       const v = oku(n0, i);
