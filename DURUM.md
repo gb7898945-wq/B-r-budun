@@ -84,6 +84,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
+- Son not (28.12, K3 koşu kolları): kullanıcının yeni teşhis görüntüleri bilgisayar ortamındakiyle aynı çıktı. Koşuda eller karnın ve kasığın önünden geçiyordu, kollar dışa açıldı (k3.js). [~] ONAY BEKLİYOR.
 - Son not (28.12, K3 el ve tutuş): parmaklar tek tek bükülüyor (yumruk kapanıyor), avuç yönü ayarlandı, kılıç/yay/kalkan avucun içine alındı, kalkan ve gard yüzün altına indi (k3_el.js, k3_dovus.js). Teşhis görüntüleri bilgisayar ortamındaki tarayıcıda üretilip bakıldı. Kalan: vuruşlar biraz sert, rakip yok. [~] ONAY BEKLİYOR, A16'da denenmedi.
 - Son not (28.12, K3 teşhis 2): yüzü kapatan el/kalkan/yay konumları aşağı alındı, yumruk daha çok kapanıyor. [~] ONAY BEKLİYOR, A16'da denenmedi.
 - Son not (28.12, K3 teşhis düzeltmeleri): teşhis sayfalarındaki sorunlar giderildi: el hedefli kol hesabı (k3_dovus.js), parmak kıvırma (k3_el.js), ayak parmağı bükülmesi, kalkan/kılıç yeri, ok, yayın kendisiyle boğma. Kalan: vuruşlar biraz sert, rakip yok. [~] ONAY BEKLİYOR, A16'da denenmedi.
