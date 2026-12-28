@@ -80,7 +80,7 @@ export function parmakKur(yan, elKemik, bilek, tasi) {
     const degdi = (m) => [0.35, 0.55, 0.75, 1].some((s) => uzak(e[m].clone().lerp(e[m + 1], s)) < SAP + ET);
     const yon = (m) => R[m + 1].clone().sub(R[m]).normalize();
     if (j === 4) { // başparmak: kök, işaret parmağının üstüne döner; iki boğum hafif bükülür
-      const hedef = tutus.clone().addScaledVector(avuc, SAP + ET).addScaledVector(bas, 0.22);
+      const hedef = tutus.clone().addScaledVector(avuc, SAP + ET).addScaledVector(bas, 0.32); // 0.22->0.32: başparmak diğer parmakların altında/içinde kalıyordu, hedef daha dışarı alındı
       const tam = new THREE.Quaternion().setFromUnitVectors(R[2].clone().sub(R[0]).normalize(), hedef.sub(R[0]).normalize());
       q[0].slerp(tam, sap ? 0.65 : 0.8);
       const hedefUc = tutus.clone().sub(R[0]).applyQuaternion(q[0].clone().invert()).add(R[0]); // dönmemiş uzayda

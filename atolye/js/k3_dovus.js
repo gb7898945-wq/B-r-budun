@@ -18,7 +18,11 @@ const LP = [.5, -.6, -.8];
 const VG = d({ r: [-2.9, 2, 1.8], l: [2.6, .7, .9], lp: LP });
 // el: [sağ, sol] yumruk oranı
 export const HAREKET = {
-  "Kılıç vur": { silah: ["kilic"], el: [1, .5], a: [[0, VG], [.45, d({ r: [-3.6, 8.3, -.8], l: [2.6, .7, .9], lp: LP, rp: [-1, -.2, -.5], y: -32, k: [-.2, .45, -.87] })], [.62, d({ r: [-.6, 4.4, 6.6], l: [3, .9, .3], lp: LP, y: 12, e: 12, k: [.15, .3, .94] }), "h"], [.85, d({ r: [2, 1.6, 4.2], l: [3, .9, -.2], lp: LP, y: 36, e: 18, k: [.75, -.45, .48] }), "y"], [1.5, VG]] },
+  "Kılıç vur": { silah: ["kilic"], el: [1, .5], a: [[0, VG], [.45, d({ r: [-3.6, 8.3, -.8], l: [2.6, .7, .9], lp: LP, rp: [-1, -.2, -.5], y: -32, k: [-.2, .45, -.87] })],
+    // Ara duruş: .45 -> .62 arası kılıç yönü (k) neredeyse ters dönüyordu (düz çizgiyle birleşince ortada yön çöküyor, bilek ters savruluyor);
+    // buraya o iki ucun küresel ara değeri (slerp) eklendi, diğer alanlar da iki ucun ortalaması.
+    [.535, d({ r: [-2.1, 6.35, 2.9], l: [2.8, .8, .6], lp: [.75, -.7, -.5], rp: [0, -.5, -.35], y: -10, e: 8.5, k: [-.07, .99, .09] }), "h"],
+    [.62, d({ r: [-.6, 4.4, 6.6], l: [3, .9, .3], lp: LP, y: 12, e: 12, k: [.15, .3, .94] }), "h"], [.85, d({ r: [2, 1.6, 4.2], l: [3, .9, -.2], lp: LP, y: 36, e: 18, k: [.75, -.45, .48] }), "y"], [1.5, VG]] },
   "Kılıç savun": { silah: ["kilic"], el: [1, .5], a: [[0, G], [.25, BLOK], [1.3, BLOK], [1.8, G]] },
   "Ok at": { silah: ["yay", "ok"], el: [.75, 1], a: [[0, G], [.45, d({ l: [.15, 6.1, 5.6], r: [-.1, 6.1, 3.8], y: -55 })], [1.0, CEK], [1.8, CEK], [1.9, d({ r: [-1.3, 6.4, -.2] }, CEK)], [2.6, G]] },
   "Kalkan savun": { silah: ["kalkan", "kilic"], el: [1, 1], a: [[0, G], [.25, KALKAN], [1.4, KALKAN], [1.9, G]] },
