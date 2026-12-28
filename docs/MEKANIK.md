@@ -27,7 +27,7 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 - Kişiler uyur, yer, çalışır; yapılanları hatırlar.
 - Hayvanlar: av izi, rüzgârla taşınan koku, sürü davranışı.
 - Kaynaklar tükenir, mevsimle geri gelir.
-- Oyunda bir gün 24 gerçek dakika sürer. İnsan modelleri kodla yapılır, hafif tutulur.
+- Oyunda bir gün 24 gerçek dakika sürer. İnsan modelleri kodla yapılır, hafif tutulur. ("Kodla" kısmının yerine docs/KURALLAR.md "Oyun" gerçekçilik kararı geçti.)
 
 ## M6. Güven ve rütbe
 - Güven 0-100: 25 silah verilir, 50 otağa giriş, 75 birlik emaneti.
@@ -42,6 +42,7 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 
 ## M9. Zaman ve kayıt
 - 1 gün 30 dakika, mevsim 10 gün, yıl 40 gün. Uyuyunca zaman ilerler. Zorluk seçeneği yok.
+- AÇIK ÇELİŞKİ (gün süresi): burada 30 dk; M5, js/gunluk.js ve onaylı 2.3.3 ise 24 dk. Kullanıcı karar verecek.
 - Otomatik tek kayıt: visibilitychange ve pagehide, önemli olaylar, uyku, 30 saniyede bir. Eski kayda dönülmez.
 
 ## M10. Töre, baskın, hayvan yakalama

@@ -30,10 +30,10 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 | js/kisi/bicim.js | Yüz biçimi (köşe ve normal; UV aynı), gerilme ölçümü | three |
 | js/yuz_paneli.js | "Yüz" düğmesi, kaydırıcılar, parmakla dönen yüz kamerası | three, js/kisi/bicim.js |
 
-- karakter-atolyesi.html, atolye/js/atolye.js, atolye/model/ : MakeHuman karakter atölyesi (K2, oyundan bağımsız)
-- karakter-atolyesi-b.html, deney/atolye_b.js, kas_b.js, olcum_b.js, deney/b_hedef.* : K2.3-B denemesi (hazır biçim hedefleri, elle ölçüm)
+- atolye/js/, atolye/model/ : MakeHuman karakter atölyesi (K2-K3, oyundan bağımsız)
+- deney/karakter-atolyesi-b.html, deney/atolye_b.js, deney/kas_b.js, atolye/js/olcum_b.js, deney/b_hedef.* : K2.3-B denemesi (hazır biçim hedefleri, elle ölçüm)
 - karakter-atolyesi-b2.html, atolye/js/atolye_b2.js, teshis_panel_b2.js, atolye/model/b2_hedef.* : K2.3-B2 (yalnız hazır hedefler, eski kabartma yok; olcum_b.js ortak)
-- karakter-atolyesi-test.html, deney/atolye_test.js, oto_test.js, zip.js : otomatik performans ve görüntü testi, ZIP çıktısı (B2 dosyalarını da kullanır: b2_hedef.*, teshis_panel_b2.js)
+- deney/karakter-atolyesi-test.html, deney/atolye_test.js, deney/oto_test.js, atolye/js/zip.js : otomatik performans ve görüntü testi, ZIP çıktısı (B2 dosyalarını da kullanır: b2_hedef.*, teshis_panel_b2.js)
 - karakter-atolyesi-b3.html, atolye/js/atolye_b3.js, oran_b3.js, atolye/model/b3_hedef.* : K2 deneysel B3 (bel/kalça araması düzeltmesi, "Boyun Biçimi" sürgüsü: s = 0.50·m·b·(1 - 0.5·max(0,kilo)), s·(0.8·D + 1.0·H + 0.4·E), m: erkek 1, kadın 0.6; K+/K− "Boyun kalınlığı"; kaynak ve lisans atolye/model/LISANS_CC0.md; diğer veriler B2 ile ortak). "Meme boyutu" sürgüsü yalnız kadında (-1..1, b3_hedef meme-kucuk / meme-buyuk); "Popo boyutu" yalnız kadında (popo-kucuk / popo-buyuk)
 - atolye/js/karin.js : B3 "Karın kası" sürgüsü; yalnız ışıkta kabartma, köşeler değişmez, kilo arttıkça kaybolur.
 - atolye/js/dengele.js : B3 sayfasında birlikte yükselen sürgüleri kısar (bölge payı 1.5, kol boyu)
@@ -58,3 +58,5 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 - atolye/js/oran.js : bel/kalça oranı sınırı
 - atolye/js/giysi.js : atölyedeki iç giysinin piksel başına boyanması
 - atolye/js/kamera.js : atölyede parmakla döndürme, yakınlaşma, çift dokunuş
+- deney/insan-deneme.html : gerçek insan modeli denemesi
+- Ana klasördeki k3.js, k3_dovus.js : atolye/js/ altındakilerden farklı kopyalar; K3 sayfası atolye/js/k3.js yükler. Silme kararı kullanıcıda.

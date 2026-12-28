@@ -3,15 +3,16 @@
 Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini de düzelt.
 "(ö)" öneridir, denenip ayarlanır. "[A2]" docs/PLAN.md aşama numarasıdır.
 
+## T0. Değişmez teknik kararlar
+- three.js 0.160.0 (sürüm sabit), ES modülleri, anlaşılır Türkçe isimler.
+- Dosyalar tek işli olur. 200 satır bir sınır değil hedeftir; uzayan dosya işine göre ikiye bölünür.
+- Her karede yeni nesne oluşturulmaz.
+- Ağır üretim parça parça yapılır, oyun donmaz.
+- Yeni özellik telefonda FPS'e bakılarak onaylanır.
+- Dosya değişince index.html veya import içindeki ?v= numarası artırılır.
+
 ## T1. Belge haritası
-| Soru | Dosya |
-|---|---|
-| Ne görünecek / ne olacak | GORSEL, MEKANIK, OBA, DOGA, harita, HIKAYE |
-| Görüntü nasıl yapılır | GORUNTU |
-| Kazma, kesme, ateş, çadır, üretim | ETKILESIM |
-| Savaş | SAVAS |
-| Ses, konuşma, bağırış | SES |
-| Yazılım, araç, iş bölümü | TEKNIK |
+Tek kaynak: DURUM.md "Belge haritası".
 
 ## T2. Yazılım yığını
 | Ne | Seçim | Ne için |
@@ -28,7 +29,7 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 ## T3. Araçlar (her şey telefondan; bilgisayar gerektiren araç kullanılmaz)
 | Araç | İş |
 |---|---|
-| Kodla üretim (prosedürel) | Arazi, çadır, ot, taş, eşya, insan ve hayvanın ilk modelleri; ilk tercih |
+| Kodla üretim (prosedürel) | Arazi, çadır, ot, taş, eşya, insan ve hayvanın ilk modelleri; ilk tercih (görünüş için docs/KURALLAR.md "Oyun" gerçekçilik kararı önceliklidir) |
 | EZ-Tree (MIT lisanslı, tarayıcı) | Ağaç üretme; telefonda rahat çalıştığı denenecek |
 | Hazır CC0 model ve animasyon | Küçük dosya, gerçekçi görünümlü olanlar; lisansı kaydedilir |
 | ambientCG, Poly Haven | CC0 doku ve gökyüzü; küçük boy indirilir |
@@ -39,10 +40,10 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 Blender, MakeHuman, gltf-transform gibi araçlar plana alınmaz. Model küçültme gerekirse kodla ya da küçük hazır dosyayla çözülür.
 
 ## T3b. Claude ücretsiz planıyla çalışma
-- Mesaj hakkı sınırlıdır: her seferinde tek görev; onay gelince aynı sohbette sıradakine geçilir (DURUM.md kural 4).
+- Mesaj hakkı sınırlıdır: her seferinde tek görev; onay gelince aynı sohbette sıradakine geçilir (docs/KURALLAR.md "Onay protokolü").
 - Yalnız gereken dosyalar gönderilir; bütün depo zip'i gerekmedikçe yüklenmez.
-- Kod dosyaları küçük tutulur (ö: 200 satır altı), yalnız değişen dosya verilir.
-- Hak azalınca "kapat" yazılır (DURUM.md kural 8).
+- Kod dosyaları küçük tutulur  (T0), yalnız değişen dosya verilir.
+- Hak azalınca "kapat" yazılır (docs/KURALLAR.md "Teslim").
 
 ## T4. Kod düzeni (plan; dosya açılınca docs/KOD.md'ye yazılır)
 - js/cekirdek/: döngü, zaman, kayıt, girdi
@@ -63,7 +64,7 @@ Blender, MakeHuman, gltf-transform gibi araçlar plana alınmaz. Model küçült
 | Ses kaydı | Kullanıcı ve gönüllüler (izinli) | [A3-A4] |
 | Model ve doku seçimi, lisans kaydı | Yapay zekâ önerir, kullanıcı yükler | [A2-A4] |
 
-Yeni yapay zekâ: DURUM.md, sonra docs/KURALLAR.md, docs/KOD.md ve T1'den yalnız gereken dosya.
+Yeni oturum: DURUM.md "Yeni oturumda okuma talimatı".
 
 ## T6. İnternetsiz oyun ve grafik ayarı
 - İlk yüklemeden sonra internetsiz oynanır (service worker) [A4].
