@@ -78,7 +78,9 @@ export function durus(h, p, bilgi, ofs) {
   const govde = (w, v) => new THREE.Quaternion().setFromAxisAngle(Y, yaw * w).multiply(new THREE.Quaternion().setFromAxisAngle(X, egim * v));
   const yon = (j, hedef) => new THREE.Quaternion().setFromUnitVectors(bilgi[j].b.clone().sub(bilgi[j].a).normalize(), hedef.clone().normalize());
   const atis = h.silah.includes("ok"); // ok atarken baş hedefe döner, gövde yan durur
-  const G = [govde(atis ? .85 : .2, 0), govde(atis ? .93 : .6, .6), govde(1, 1), govde(atis ? .5 : .55, .5), govde(atis ? 0 : .15, .2)];
+  // Deneme (v35): ok atışında göğüs tam, baş hiç dönmeyince aradaki -82°'yi tek boyun kemiği karşılıyor ve boyun/göğüs birleşiminde keskin esneme oluşuyordu.
+  // Göğüs payı biraz azaltıldı, başa küçük bir pay verildi: omurganın taşıdığı toplam açı küçülür, duruşun yanlığı görünürde neredeyse aynı kalır.
+  const G = [govde(atis ? .85 : .2, 0), govde(atis ? .93 : .6, .6), govde(atis ? .9 : 1, 1), govde(atis ? .49 : .55, .5), govde(atis ? .08 : .15, .2)];
   const boyFarki = bilgi[3].a.y - 5.7; // boy sürgüsü: hedefler omuzla birlikte taşınır
   const fark = (j, k) => bilgi[j].a.clone().sub(bilgi[k].a);
   for (const [bas, yan, but] of [[5, "l", [[.18, -1, .4], [.05, -1, -.1]]], [11, "r", [[-.2, -1, -.3], [-.05, -1, -.3]]]]) {
