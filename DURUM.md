@@ -84,7 +84,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- Son not (28.12, K3 kılıç vur): dirsekler aşırı katlanıyordu; yalnız bu hareketin el hedefleri açıldı (k3_dovus.js). Bilgisayar ortamındaki tarayıcıda en yüksek esneme x19.4 -> x6.5. Ağırlıklar değişmedi. [~] ONAY BEKLİYOR: A16'da Kılıç vur. Sırada kılıç savun. Sayfa ?v=22.
+- Son not (28.12, K3 kılıç vur): dirsekler aşırı katlanıyordu; yalnız bu hareketin el hedefleri açıldı (k3_dovus.js). Bilgisayar ortamındaki tarayıcıda en yüksek esneme x19.4 -> x6.5. Ağırlıklar değişmedi. [~] ONAY BEKLİYOR: A16'da Kılıç vur. Sırada kılıç savun. Sol el bele yaslı görünüyordu, yanda serbest duruyor. Sayfa ?v=23.
 - Son not (28.12, K3 koşu dizi): diz bükülme geçişi genişletildi (k3.js EKLEM 0.6 -> 0.8). Bilgisayar ortamındaki tarayıcıda diz: Koş x6.2 -> x4.9, Yürü x3.6 -> x2.7, Koş -> Dur x2.4 -> x2 altı. Koşuda arka koltuk altı x4.4 duruyor. [x] ONAYLANDI (28.12, A16): Koş ve Koş -> Dur. Sayfa ?v=21.
 - Son not (28.12, K3 koltuk altı): yürürken omuz esnemesi için koltuk altında kemik ağırlıkları komşu köşelerle yumuşatıldı (atolye/js/k3.js, koltukYumusat; omuz üstü değişmez). Bilgisayar ortamındaki tarayıcıda en yüksek esneme: Yürü x11.4 -> x2.7, Dur x3.0 -> x2.6, Koş x3.8 -> x4.4 (bozuk nokta sayısı 116 -> 47). Dövüş hareketlerinde hâlâ yüksek (x8.5-x19), ayrı iş. [x] ONAYLANDI (28.12, A16): Yürü; ayak x3.6, boyun x1.7 kabul. Sayfa ?v=20.
 - Son not (28.12, K3 omuz/ayak - YARIM, yeni sohbete devredildi): "🎞 Film + esneme" ile A16'da sırayla test ediliyor.
