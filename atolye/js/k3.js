@@ -4,6 +4,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { HAREKET, silahlar, yaylar, durus, silahKoy } from "./k3_dovus.js?v=5";
 import { elKur } from "./k3_el.js?v=3";
 import { teshisKur, teshisPaneli } from "./k3_teshis.js?v=1";
+import { filmKur, filmPaneli } from "./k3_film.js?v=1";
 import { k3Kopru } from "./atolye_karisim0.js?v=7";
 const { temel, P, vi, govde, gozler, kisi, $, cizer, sahne } = k3Kopru;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -99,7 +100,11 @@ function bagla() {
       no.set([a, u, 0, 0], i * 4); ag4.set([s, 1 - s, 0, 0], i * 4);
     }
     // Baş tek parça kalır (gözler yerinden oynamasın); boyna yumuşak geçiş
-    if (p.y > 6.3) { const s = THREE.MathUtils.smoothstep(p.y, 6.3, 6.9); no.set([4, 3, 0, 0], i * 4); ag4.set([s, 1 - s, 0, 0], i * 4); }
+    // Çene önde daha aşağı iner: orada baş sınırı alçalır, boyun göğse yumuşakça geçer
+    const on = THREE.MathUtils.smoothstep(p.z, 0.4, 0.9) * (1 - THREE.MathUtils.smoothstep(Math.abs(p.x), 0.8, 1.1));
+    const alt = 6.3 - 0.32 * on, ust = 6.9 - 0.7 * on;
+    if (p.y > alt) { const s = THREE.MathUtils.smoothstep(p.y, alt, ust); no.set([4, 3, 0, 0], i * 4); ag4.set([s, 1 - s, 0, 0], i * 4); }
+    else if (p.y > 5.4 && Math.abs(p.x) < 1.1 && (aday[0][1] === 2 || aday[0][1] === 3)) { const s = THREE.MathUtils.smoothstep(p.y, 5.4, alt); no.set([3, 2, 0, 0], i * 4); ag4.set([s, 1 - s, 0, 0], i * 4); }
   });
   g.setAttribute("skinIndex", new THREE.BufferAttribute(no, 4));
   g.setAttribute("skinWeight", new THREE.BufferAttribute(ag4, 4));
@@ -255,3 +260,15 @@ const td = document.createElement("button");
 td.textContent = "📷 Teşhis görüntüsü"; td.style.cssText = "padding:6px 8px;margin:1px";
 td.onclick = () => teshisPaneli(cek);
 cubuk.append(td);
+
+const film = filmKur({
+  cizer, sahne, kisi, hareketler: HAREKET, adim,
+  baslat(ne) { cekimde = true; birak(); if (typeof ne === "number") oyna(ne); else { oyna(0); adim(1); vur(ne); } },
+  dur: () => oyna(0),
+  bitir() { birak(); cekimde = false; },
+  parca: () => ({ ag, ilk: govde.geometry, kemik, kilic: silah.kilic, bolge: (i) => [...KEMIKLER.map((k) => k[0]), "Layak", "Rayak"][ag.geometry.attributes.skinIndex.getX(i)] }),
+});
+const fd = document.createElement("button");
+fd.textContent = "🎞 Film + esneme"; fd.style.cssText = "padding:6px 8px;margin:1px";
+fd.onclick = () => filmPaneli(film, HAREKET);
+cubuk.append(fd);
