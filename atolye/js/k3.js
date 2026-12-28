@@ -1,8 +1,8 @@
 // K3: atölyedeki bedeni iskelete bağlar; er.glb'nin Bip01 dur/yuru/kos hareketini yön olarak aktarır.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { HAREKET, silahlar, durus, silahKoy } from "./k3_dovus.js?v=3";
-import { elKur } from "./k3_el.js?v=2";
+import { HAREKET, silahlar, durus, silahKoy } from "./k3_dovus.js?v=4";
+import { elKur } from "./k3_el.js?v=3";
 import { teshisKur, teshisPaneli } from "./k3_teshis.js?v=1";
 import { k3Kopru } from "./atolye_karisim0.js?v=7";
 const { temel, P, vi, govde, gozler, kisi, $, cizer, sahne } = k3Kopru;
@@ -124,6 +124,7 @@ function bagla() {
     const kose = []; for (let i = 0; i < vi.length; i++) if (no[i * 4] === e && ag4[i * 4] > 0.6) kose.push(i);
     return elKur(g2.attributes.position, g2.attributes.normal, kose, bilgi[e].a);
   });
+  bilgi[13].el = eller[0]; bilgi[7].el = eller[1];
   elOran = [-1, -1];
   kemik[4].add(gozler); gozler.position.copy(bilgi[4].a).negate();
   govde.visible = false;
@@ -214,7 +215,7 @@ function adim(dt) {
   silahYok();
   if (!son) return;
   ag.updateMatrixWorld(true);
-  const elUcu = (i) => ag.worldToLocal(kemik[i].localToWorld(bilgi[i].b.clone().sub(bilgi[i].a).multiplyScalar(0.5)));
+  const elUcu = (i) => ag.worldToLocal(kemik[i].localToWorld(bilgi[i].el.tutus.clone())); // silah avuçta
   silahKoy(silah, hamle, hamleT, son, elUcu(13), elUcu(7));
 }
 
