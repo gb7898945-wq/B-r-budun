@@ -22,7 +22,14 @@ export function kolAgirlik(vi, temel, no, ag4, sira) {
     if (!S) continue;
     const b = ad.slice(0, -2);
     if (b === "clavicle") l.forEach(([k, w]) => ekle(k, 2, w, true));
-    else if (b === "upperarm") l.forEach(([k, w]) => ekle(k, S.ust, w, true));
+    else if (b === "upperarm") {
+      // üst kolun burulması da omuzdan dirseğe yavaş yavaş dağılır
+      const O = new THREE.Vector3(...veri.yan[yan].omuz), E = new THREE.Vector3(...veri.yan[yan].dirsek).sub(O), p = new THREE.Vector3();
+      l.forEach(([k, w]) => {
+        const s = YUMUSA(p.fromArray(temel, k * 3).sub(O).dot(E) / E.lengthSq(), 0.05, 0.85);
+        ekle(k, S.ust, w * (1 - s), true); ekle(k, S.ustburgu, w * s, true);
+      });
+    }
     else if (b === "hand") l.forEach(([k, w]) => ekle(k, S.el, w, true));
     else if (b === "lowerarm") {
       // burulma dirsekten bileğe yavaş yavaş dağılır (dirsek sıkışmaz)

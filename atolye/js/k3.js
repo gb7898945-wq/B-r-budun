@@ -1,8 +1,8 @@
 // K3: atölyedeki bedeni iskelete bağlar; er.glb'nin Bip01 dur/yuru/kos hareketini yön olarak aktarır.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { HAREKET, silahlar, yaylar, durus, silahKoy } from "./k3_dovus.js?v=7";
-import { kolAgirlik, parmakKur } from "./k3_parmak.js?v=2";
+import { HAREKET, silahlar, yaylar, durus, silahKoy } from "./k3_dovus.js?v=8";
+import { kolAgirlik, parmakKur } from "./k3_parmak.js?v=3";
 import { teshisKur, teshisPaneli } from "./k3_teshis.js?v=1";
 import { filmKur, filmPaneli } from "./k3_film.js?v=1";
 import { k3Kopru } from "./atolye_karisim0.js?v=7";
@@ -57,7 +57,7 @@ function tasi(p) {
 
 const EKLEM = [5, 11].flatMap((n) => [[n, n + 1, 0.55], [n + 1, n + 2, 0.3], [n + 3, n + 4, 0.8], [n + 4, n + 5, 0.35]]);
 let eller = [], elOran = [-1, -1], parmak = []; // sağ ve sol el, ayak parmağı
-let burgu = []; // ön kol burulma kemikleri [sağ, sol]
+let burgu = []; // burulma kemikleri: ön kol sağ, sol; üst kol sağ, sol
 let tabanY = -0.75; // bilekten tabana (dm)
 let ag = null, kemik = [], bilgi = [], eylem = null;
 const HIZ = [0, 1.5, 4.2]; // dur, yürü, koş (m/sn)
@@ -91,7 +91,7 @@ function koltukYumusat(dizin, no, ag4, yaricap, tur) {
   const merkez = [[1.85, 4.85, 0.3], [-1.85, 4.85, 0.3]].map((c) => V(...c)), pay = new Map();
   let agirlik = new Map();
   for (const i of komsu.keys()) {
-    const w = new Float32Array(KEMIKLER.length);
+    const w = new Float32Array(64); // ek kemikler de sayılır
     for (let n = 0; n < 4; n++) w[no[i * 4 + n]] += ag4[i * 4 + n];
     agirlik.set(i, w);
     const p = V(0, 0, 0).fromArray(temel, vi[i] * 3), u = Math.min(...merkez.map((c) => c.distanceTo(p)));
@@ -101,7 +101,7 @@ function koltukYumusat(dizin, no, ag4, yaricap, tur) {
   for (let t = 0; t < tur; t++) {
     const yeni = new Map(agirlik);
     for (const [i, s] of pay) {
-      const ort = new Float32Array(KEMIKLER.length), K = komsu.get(i);
+      const ort = new Float32Array(64), K = komsu.get(i);
       for (const j of K) agirlik.get(j).forEach((x, b) => (ort[b] += x / K.size));
       yeni.set(i, agirlik.get(i).map((x, b) => x + (ort[b] - x) * s * 0.6));
     }
@@ -158,9 +158,9 @@ function bagla() {
       if (s > 0) { no.set([KEMIKLER.length + n, f, 0, 0], i * 4); ag4.set([s, 1 - s, 0, 0], i * 4); }
     });
   });
-  // kol, omuz, el: hazır ağırlık. Ek kemik sırası: ayak (2), burulma (2), parmaklar (15 + 15)
+  // kol, omuz, el: hazır ağırlık. Ek kemik sırası: ayak (2), burulma (4), parmaklar (15 + 15)
   const n0 = KEMIKLER.length;
-  kolAgirlik(vi, temel, no, ag4, { r: { ust: 11, on: 12, el: 13, burgu: n0 + 2, parmak: n0 + 4 }, l: { ust: 5, on: 6, el: 7, burgu: n0 + 3, parmak: n0 + 19 } });
+  kolAgirlik(vi, temel, no, ag4, { r: { ust: 11, on: 12, el: 13, burgu: n0 + 2, ustburgu: n0 + 4, parmak: n0 + 6 }, l: { ust: 5, on: 6, el: 7, burgu: n0 + 3, ustburgu: n0 + 5, parmak: n0 + 21 } });
   koltukYumusat(g.index, no, ag4, 1.8, 30); // yeni ağırlıkta göğüs-kol sınırı yumuşatılır
   const g2 = g.clone();
   ag = new THREE.SkinnedMesh(g2, govde.material); ag.frustumCulled = false;
@@ -169,7 +169,7 @@ function bagla() {
     (b.ust >= 0 ? kemik[b.ust] : ag).add(kemik[i]);
   });
   parmak = [10, 16].map((f) => { const b = new THREE.Bone(); b.position.set(0, -0.5, 0.9); kemik[f].add(b); return b; });
-  burgu = [12, 6].map((on) => { const b = new THREE.Bone(); kemik[on].add(b); b.add(kemik[on + 1]); return b; });
+  burgu = [12, 6, 11, 5].map((u) => { const b = new THREE.Bone(); kemik[u].add(b); b.add(kemik[u + 1]); return b; });
   eller = [["r", 13], ["l", 7]].map(([yan, e]) => (bilgi[e].el = parmakKur(yan, kemik[e], bilgi[e].a, tasi)));
   kisi.add(ag); kisi.updateMatrixWorld(true);
   ag.bind(new THREE.Skeleton([...kemik, ...parmak, ...burgu, ...eller.flatMap((e) => e.kemikler)]));
@@ -262,8 +262,8 @@ function adim(dt) {
   if (oncekiZ && oncekiZ.n === n) zemin.position.z = (zemin.position.z + Math.min(0, ayak[n].z - oncekiZ.z)) % 2;
   oncekiZ = { n, z: ayak[n].z };
   window.k3Olcum = Math.min(...[10, 16].flatMap(tabanlar)) - zemin.position.y; // ölçüm: taban-zemin (dm)
-  // Ön kolun burulması dirsekte değil, bileğe doğru dağılır
-  [12, 6].forEach((on, n) => {
+  // Kolun burulması eklemde toplanmaz, kemik boyunca dağılır
+  [12, 6, 11, 5].forEach((on, n) => {
     const q = kemik[on].quaternion, a = bilgi[on + 1].a.clone().sub(bilgi[on].a).normalize();
     const t = a.dot(V(q.x, q.y, q.z)), b = burgu[n].quaternion.set(a.x * t, a.y * t, a.z * t, q.w).normalize();
     q.multiply(b.clone().invert());
@@ -317,7 +317,7 @@ const film = filmKur({
   baslat(ne) { cekimde = true; birak(); if (typeof ne === "number") oyna(ne); else { oyna(0); adim(1); vur(ne); } },
   dur: () => oyna(0),
   bitir() { birak(); cekimde = false; },
-  parca: () => ({ ag, ilk: govde.geometry, kemik, kilic: silah.kilic, bolge: (i) => [...KEMIKLER.map((k) => k[0]), "Layak", "Rayak", "Ron", "Lon", ...Array(15).fill("Rel"), ...Array(15).fill("Lel")][ag.geometry.attributes.skinIndex.getX(i)] }),
+  parca: () => ({ ag, ilk: govde.geometry, kemik, kilic: silah.kilic, bolge: (i) => [...KEMIKLER.map((k) => k[0]), "Layak", "Rayak", "Ron", "Lon", "Rust", "Lust", ...Array(15).fill("Rel"), ...Array(15).fill("Lel")][ag.geometry.attributes.skinIndex.getX(i)] }),
 });
 const fd = document.createElement("button");
 fd.textContent = "🎞 Film + esneme"; fd.style.cssText = "padding:6px 8px;margin:1px";

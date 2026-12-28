@@ -81,7 +81,11 @@ export function durus(h, p, bilgi) {
     const kutup = p[yan + "p"].clone(); kutup.addScaledVector(u, -kutup.dot(u)).normalize();
     const dirsek = omuz.clone().addScaledVector(u, L1 * cos).addScaledVector(kutup, L1 * Math.sqrt(1 - cos * cos));
     const on = omuz.clone().addScaledVector(u, m).sub(dirsek);
-    G[bas] = yon(bas, dirsek.clone().sub(omuz)); G[bas + 1] = yon(bas + 1, on); // bilek düz kalır ama yumruklar birbirine dönmesin: elin yana sapması azaltılır
+    // dirsek menteşe gibi bükülür: üst kol ve ön kol aynı büküm düzleminde döner (kol burulup sıkışmaz)
+    const d0 = fark(bas + 1, bas), d1 = fark(bas + 2, bas + 1), n0 = d0.clone().cross(d1).normalize();
+    const d2 = dirsek.clone().sub(omuz), n = d2.clone().cross(on).normalize();
+    const don = (r, y) => cerceve(y, n).multiply(cerceve(r, n0).invert());
+    G[bas] = don(d0, d2); G[bas + 1] = don(d1, on); // bilek düz kalır ama yumruklar birbirine dönmesin: elin yana sapması azaltılır
     // el yönü: bilek ön kolu izler, başparmak (silah sapı) istenen yöne döner
     const el = bilgi[bas + 2].el, ileri = on.clone().normalize();
     const sapli = yan === "r" ? h.silah.includes("kilic") : h.silah.includes("kalkan") || h.silah.includes("ok");
