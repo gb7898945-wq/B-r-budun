@@ -9,7 +9,7 @@ const EL = d({ r: [-1.3, 3.7, 2.9], l: [1.3, 3.7, 3.2], e: 8 });
 const KALKAN = d({ l: [.5, 3.3, 3.8], r: [-2.4, 3.4, 1.8], y: -12, e: 10 });
 const BLOK = d({ r: [-1.8, 7.9, 3.0], l: [2.0, 3.8, 2.0], rp: [-1, -.3, 0], e: -3, k: [1, .2, .1] });
 // Türk usulü tam çekiş: gövde yan, yay kolu düz, kiriş eli avuç aşağı, göz altında yanakta
-const CEK = d({ l: [-.4, 6.3, 6.2], r: [-1.3, 6.5, .2], rp: [-1, .05, -.7], rt: [.8, .6, 0], y: -72, e: 2, ar: 1, al: 1 });
+const CEK = d({ l: [-.4, 6.3, 6.2], r: [-1.3, 6.5, .2], rp: [-1, .05, -.7], rt: [.8, .6, 0], y: -82, e: 2, ar: 1, al: 1 });
 const SAVUN = d({ r: [-1.25, 4.1, 3.1], l: [1.25, 4.1, 3.1], rp: [-.6, -1, 0], lp: [.6, -1, 0], e: 12 }, EL);
 const UZAN = d({ r: [-1.8, 8.3, 3.6], l: [1.8, 8.3, 3.6], rp: [-1, -.4, 0], lp: [1, -.4, 0], e: 6 });
 const TAK = d({ r: [-1.8, 4.6, 4.0], l: [1.8, 4.6, 4.0], e: 10 }, UZAN);
@@ -25,7 +25,7 @@ export const HAREKET = {
     [.535, d({ r: [-2.1, 6.35, 2.9], l: [2.8, .8, .6], lp: [.75, -.7, -.5], rp: [0, -.5, -.35], y: -10, e: 8.5, k: [-.07, .99, .09] }), "h"],
     [.62, d({ r: [-.6, 4.4, 6.6], l: [3, .9, .3], lp: LP, y: 12, e: 12, k: [.15, .3, .94] }), "h"], [.85, d({ r: [2, 1.6, 4.2], l: [3, .9, -.2], lp: LP, y: 36, e: 18, k: [.1, -.45, .89] }), "y"], [1.5, VG]] },
   "Kılıç savun": { silah: ["kilic"], el: [1, .5], a: [[0, G], [.25, BLOK], [1.3, BLOK], [1.8, G]] },
-  "Ok at": { silah: ["yay", "ok"], el: [.75, 1], a: [[0, G], [.45, d({ l: [-.4, 6.2, 5.7], r: [-.9, 6.1, 3.8], rt: [.8, .6, 0], y: -55, al: .7 })], [1.0, CEK], [1.8, CEK], [1.9, d({ r: [-1.9, 6.5, -.7], ar: 0 }, CEK)], [2.6, G]] },
+  "Ok at": { silah: ["yay", "ok"], el: [.75, 1], a: [[0, G], [.45, d({ l: [-.4, 6.2, 5.7], r: [-.9, 6.1, 3.8], rt: [.8, .6, 0], y: -62, al: .7 })], [1.0, CEK], [1.8, CEK], [1.9, d({ r: [-1.9, 6.5, -.7], ar: 0 }, CEK)], [2.6, G]] },
   "Kalkan savun": { silah: ["kalkan", "kilic"], el: [1, 1], a: [[0, G], [.25, KALKAN], [1.4, KALKAN], [1.9, G]] },
   "Kalkan vur": { silah: ["kalkan", "kilic"], el: [1, 1], a: [[0, G], [.3, d({ l: [1.2, 3.3, 2.8], y: 18 }, KALKAN)], [.48, d({ l: [.3, 4, 5.6], y: -28, e: 20 }, KALKAN), "h"], [.75, d({ l: [.3, 4, 5.6], y: -28, e: 20 }, KALKAN)], [1.3, G]] },
   "Yumruk": { silah: [], el: [1, 1], a: [[0, EL], [.25, EL], [.38, d({ l: [.3, 5.4, 6.4], lt: [-1, 0, 0], y: -28 }, EL), "h"], [.6, EL], [.8, d({ y: -18 }, EL)], [.95, d({ r: [-.2, 5.4, 6.4], rt: [1, 0, 0], y: 34, e: 14 }, EL), "h"], [1.4, EL]] },
@@ -78,7 +78,7 @@ export function durus(h, p, bilgi, ofs) {
   const govde = (w, v) => new THREE.Quaternion().setFromAxisAngle(Y, yaw * w).multiply(new THREE.Quaternion().setFromAxisAngle(X, egim * v));
   const yon = (j, hedef) => new THREE.Quaternion().setFromUnitVectors(bilgi[j].b.clone().sub(bilgi[j].a).normalize(), hedef.clone().normalize());
   const atis = h.silah.includes("ok"); // ok atarken baş hedefe döner, gövde yan durur
-  const G = [govde(.2, 0), govde(.6, .6), govde(1, 1), govde(atis ? .4 : .55, .5), govde(atis ? 0 : .15, .2)];
+  const G = [govde(atis ? .85 : .2, 0), govde(atis ? .93 : .6, .6), govde(1, 1), govde(atis ? .5 : .55, .5), govde(atis ? 0 : .15, .2)];
   const boyFarki = bilgi[3].a.y - 5.7; // boy sürgüsü: hedefler omuzla birlikte taşınır
   const fark = (j, k) => bilgi[j].a.clone().sub(bilgi[k].a);
   for (const [bas, yan, but] of [[5, "l", [[.18, -1, .4], [.05, -1, -.1]]], [11, "r", [[-.2, -1, -.3], [-.05, -1, -.3]]]]) {
@@ -121,6 +121,7 @@ export function durus(h, p, bilgi, ofs) {
     const burma = 2 * Math.atan2(fk.x * eksen.x + fk.y * eksen.y + fk.z * eksen.z, fk.w);
     G[bas + 1].premultiply(new THREE.Quaternion().setFromAxisAngle(eksen, burma * .6));
     G[bas + 3] = yon(bas + 3, V(but[0])); G[bas + 4] = yon(bas + 4, V(but[1])); G[bas + 5] = new THREE.Quaternion();
+    if (atis) for (let j = bas + 3; j <= bas + 5; j++) G[j].premultiply(govde(.85, 0)); // bacak ve ayak da yana döner
   }
   return { G, k: p.k.clone().normalize(), boyFarki };
 }

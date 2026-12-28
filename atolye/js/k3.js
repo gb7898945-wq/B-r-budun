@@ -1,7 +1,7 @@
 // K3: atölyedeki bedeni iskelete bağlar; er.glb'nin Bip01 dur/yuru/kos hareketini yön olarak aktarır.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { HAREKET, OK_YERI, silahlar, yaylar, durus, silahKoy } from "./k3_dovus.js?v=12";
+import { HAREKET, OK_YERI, silahlar, yaylar, durus, silahKoy } from "./k3_dovus.js?v=13";
 import { kolAgirlik, parmakKur } from "./k3_parmak.js?v=9";
 import { teshisKur, teshisPaneli } from "./k3_teshis.js?v=1";
 import { filmKur, filmPaneli } from "./k3_film.js?v=1";
@@ -297,7 +297,7 @@ function adim(dt) {
 }
 // Nişan: kiriş eli sağ gözün altında yanağa gelir, ok gözle aynı hizada ileri bakar
 function nisanAl(kanca, sol, dt) {
-  const yanak = tasi([-0.7, 6.9, 0.95]).sub(bilgi[4].a); // baş eklemine göre yanak yeri
+  const yanak = tasi([-0.6, 6.75, 0.85]).sub(bilgi[4].a); // baş eklemine göre yanak yeri
   const capa = ag.worldToLocal(kemik[4].localToWorld(yanak)), g = Math.min(1, dt * 7);
   ofs.r.addScaledVector(capa.clone().sub(kanca), g).clampLength(0, 2.5);
   const e = V(capa.x - OK_YERI[0] - sol.x, capa.y - OK_YERI[1] - sol.y, 0); // yay eli: yalnız yana ve yukarı
