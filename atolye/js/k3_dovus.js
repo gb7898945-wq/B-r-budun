@@ -122,7 +122,7 @@ export function durus(h, p, bilgi) {
 const mat = (color, metalness = 0) => new THREE.MeshStandardMaterial({ color, metalness, roughness: metalness ? .35 : .8 });
 const cizgi = (n) => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({ length: n }, () => V([0, 0, 0]))), new THREE.LineBasicMaterial({ color: 0xe8ddc0 })); l.frustumCulled = false; return l; };
 export function silahlar() {
-  const kilic = new THREE.Group(), namlu = new THREE.Mesh(new THREE.BoxGeometry(.32, 7, .08), mat(0xb8bcc2, .8)), sap = new THREE.Mesh(new THREE.CylinderGeometry(.18, .18, 1.4, 8), mat(0x3b2a1a));
+  const kilic = new THREE.Group(), namlu = new THREE.Mesh(new THREE.BoxGeometry(.32, 7, .08), mat(0xb8bcc2, .8)), sap = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, 1.4, 16), mat(0x3b2a1a));
   namlu.position.y = 4.1; kilic.add(namlu, sap);
   const kalkan = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, .22, 32).rotateX(Math.PI / 2), mat(0x6b4a2a));
   kalkan.add(new THREE.Mesh(new THREE.SphereGeometry(.5, 16, 8), mat(0x8a8780, .8)));
