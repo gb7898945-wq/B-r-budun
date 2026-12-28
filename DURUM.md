@@ -84,6 +84,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
+- Son not (28.12, K3 film + esneme): "🎞 Film + esneme" düğmesi eklendi (atolye/js/k3_film.js). Haritayla bulunan çene sünmesi düzeltildi (k3.js ağırlıkları). Kalan: dirsek içinde ve ayak üstünde küçük esneme noktaları. [~] ONAY BEKLİYOR, A16'da denenmedi.
 - Son not (28.12, K3 atalet ve takip hareketi): vuruş temas anına hızlanıp sonra yavaşlıyor; gövde önden, kol ve silah arkadan gelip hafif aşıyor (k3_dovus.js yaylar); koşudan durunca kollar ve baş geriden oturuyor (k3.js). Teşhis karesi hareketi göstermez, telefonda canlı izlenecek. [~] ONAY BEKLİYOR.
 - Son not (28.12, K3 koşu kolları): kullanıcının yeni teşhis görüntüleri bilgisayar ortamındakiyle aynı çıktı. Koşuda eller karnın ve kasığın önünden geçiyordu, kollar dışa açıldı (k3.js). [~] ONAY BEKLİYOR.
 - Son not (28.12, K3 el ve tutuş): parmaklar tek tek bükülüyor (yumruk kapanıyor), avuç yönü ayarlandı, kılıç/yay/kalkan avucun içine alındı, kalkan ve gard yüzün altına indi (k3_el.js, k3_dovus.js). Teşhis görüntüleri bilgisayar ortamındaki tarayıcıda üretilip bakıldı. Kalan: vuruşlar biraz sert, rakip yok. [~] ONAY BEKLİYOR, A16'da denenmedi.
