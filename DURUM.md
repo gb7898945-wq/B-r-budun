@@ -84,7 +84,14 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- Son not (28.12, K3 film + esneme): "🎞 Film + esneme" düğmesi eklendi (atolye/js/k3_film.js). Haritayla bulunan çene sünmesi düzeltildi (k3.js ağırlıkları). Kalan: dirsek içinde ve ayak üstünde küçük esneme noktaları. [~] ONAY BEKLİYOR, A16'da denenmedi.
+- Son not (28.12, K3 omuz/ayak - YARIM, yeni sohbete devredildi): "🎞 Film + esneme" ile A16'da sırayla test ediliyor.
+  - Dur: doğrulandı, k3.js ORİJİNAL haliyle (hiç değişiklik yok) kabul edildi — omuz x1.6-x1.9, boyun hafif sarı, kabul edilen küçük eksiklik.
+  - Yürü/ayak: ayak bileği-parmak geçiş bandı (k3.js, "Ayak parmağı" bloğu) 0.75-1.1 → 0.55-1.3 yapıldı, x6.7 → x3.6'ya düştü, v19'da A16 doğrulaması BEKLENİYOR. Daha da genişletmek (0.4-1.45) denendi, bir karede x27.5'e sıçradı, geri alındı — bandı daha çok genişletmek çözüm değil, 0.55-1.3'te durulacak.
+  - Yürü/omuz: x11.9 (Dur'daki x1.6'dan çok kötü, kol sallanınca ortaya çıkıyor). 3 kez denendi (göğüs-kola geçiş ağırlığı), her seferinde ya mesh yırtılması ya kalıcı şekil bozukluğu çıktı, hepsi geri alındı. SIRADAKİ: yeni sohbet kod yazmadan önce adım adım plan sunup onay alacak (kullanıcı bunu istedi).
+  - Koş ve Koş → Dur: yalnız bir kez görüldü (ayak lekesi x7.6/x4.0, omuz da var), üç-görsel testiyle tam doğrulanmadı.
+  - Vuruş hareketleri (k3_dovus.js ile ilgili atalet/takip notları, bir önceki oturumdan): bu oturumda hiç test edilmedi.
+  - Dosyalar: atolye/js/k3.js (ayak bandı değişikliği var, omuzda değişiklik YOK), karakter-atolyesi-k3.html (?v=19).
+  - Yeni sohbet: SIRADAKİ GÖREV'den devam et, bu notu oku, A16 sonucunu bekle.
 - Son not (28.12, K3 atalet ve takip hareketi): vuruş temas anına hızlanıp sonra yavaşlıyor; gövde önden, kol ve silah arkadan gelip hafif aşıyor (k3_dovus.js yaylar); koşudan durunca kollar ve baş geriden oturuyor (k3.js). Teşhis karesi hareketi göstermez, telefonda canlı izlenecek. [~] ONAY BEKLİYOR.
 - Son not (28.12, K3 koşu kolları): kullanıcının yeni teşhis görüntüleri bilgisayar ortamındakiyle aynı çıktı. Koşuda eller karnın ve kasığın önünden geçiyordu, kollar dışa açıldı (k3.js). [~] ONAY BEKLİYOR.
 - Son not (28.12, K3 el ve tutuş): parmaklar tek tek bükülüyor (yumruk kapanıyor), avuç yönü ayarlandı, kılıç/yay/kalkan avucun içine alındı, kalkan ve gard yüzün altına indi (k3_el.js, k3_dovus.js). Teşhis görüntüleri bilgisayar ortamındaki tarayıcıda üretilip bakıldı. Kalan: vuruşlar biraz sert, rakip yok. [~] ONAY BEKLİYOR, A16'da denenmedi.
@@ -103,7 +110,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - [x] ONAYLANDI (27.12): B3 sürgü dengeleme.
 - Son not (27.12, sürgü dengeleme): B3 sayfasında birlikte yükselen sürgüler otomatik kısılıyor (atolye/js/dengele.js). Tek sürgü kısılmaz. [x] onaylandı.
 - [x] ONAYLANDI (27.12): B3 Boyun Biçimi, Meme boyutu, Popo boyutu, Karın kası; depo temizliği (sayfalar telefonda açılıyor).
-- SIRADAKİ GÖREV: docs/KARAKTER.md K3 telefonda onay. 2.3.4.2 parmakla döndürme de telefonda onay bekliyor.
+- SIRADAKİ GÖREV: docs/KARAKTER.md K3 telefonda onay — şu an "Film + esneme" ile tek tek hareket testi sürüyor (yukarıdaki "K3 omuz/ayak" notuna bak). 2.3.4.2 parmakla döndürme de telefonda onay bekliyor.
 - Karakter işi: 2.3.4.2 - 2.3.4.4 artık docs/KARAKTER.md sırasıyla yürür.
 - Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, js/gunluk.js, js/kisi/gercek.js, js/kisi/yuz.js, js/kisi/bicim.js, js/yuz_paneli.js, veri/sozler.json (bkz. docs/KOD.md)
 - Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). js/kisi/kilic.js kullanılmıyor (js/kilic.js'nin kopyası), silinebilir. Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
