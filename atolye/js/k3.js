@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { HAREKET, silahlar, yaylar, durus, silahKoy } from "./k3_dovus.js?v=10";
-import { kolAgirlik, parmakKur } from "./k3_parmak.js?v=5";
+import { kolAgirlik, parmakKur } from "./k3_parmak.js?v=6";
 import { teshisKur, teshisPaneli } from "./k3_teshis.js?v=1";
 import { filmKur, filmPaneli } from "./k3_film.js?v=1";
 import { k3Kopru } from "./atolye_karisim0.js?v=7";
@@ -171,7 +171,7 @@ function bagla() {
   });
   parmak = [10, 16].map((f) => { const b = new THREE.Bone(); b.position.set(0, -0.5, 0.9); kemik[f].add(b); return b; });
   burgu = [12, 6, 11, 5].map((u) => { const b = new THREE.Bone(); kemik[u].add(b); b.add(kemik[u + 1]); return b; });
-  eller = [["r", 13], ["l", 7]].map(([yan, e]) => (bilgi[e].el = parmakKur(yan, kemik[e], bilgi[e].a, tasi)));
+  eller = [["r", 13], ["l", 7]].map(([yan, e]) => (bilgi[e].el = parmakKur(yan, kemik[e], bilgi[e].a, tasi, P)));
   kisi.add(ag); kisi.updateMatrixWorld(true);
   ag.bind(new THREE.Skeleton([...kemik, ...parmak, ...burgu, ...eller.flatMap((e) => e.kemikler)]));
   elOran = [-1, -1];
@@ -275,7 +275,8 @@ function adim(dt) {
     const esya = !!hamle && (n ? ["kalkan", "ok"] : ["kilic"]).some((s) => hamle.silah.includes(s));
     const son_ = !esya && hedef < 1 && hamle ? hedef * 0.5 : hedef; // boş duran el yarım yumruk yapmaz
     elOran[n] = elOran[n] < 0 ? son_ : elOran[n] + (son_ - elOran[n]) * Math.min(1, dt * 10);
-    el.poz(elOran[n], esya);
+    const tur = esya ? "guc" : hamle && !n && hamle.silah.includes("ok") ? "okCek" : "yumruk";
+    el.poz(tur === "okCek" ? 1 : elOran[n], tur);
   });
   // Topuk kalkarken parmaklar yerde düz kalır
   [10, 16].forEach((f, n) => {
