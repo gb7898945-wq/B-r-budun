@@ -59,3 +59,5 @@ SHA-256 max: d891d82f4514e72f7d5691d8c83b934a195006ecd7b37954158b7b5fd9fb0804
 Popo boyutu (popo-kucuk / popo-buyuk): aynı depo, 30c159e, src/mpfb/data/targets/buttocks/buttocks-volume-{decr,incr}.target.gz, CC0 1.0.
 SHA-256 decr: e7752ede368fb2b16c2a61fb1a2c57d70493e8cd5689574e3dc2dc22bd74ca1f
 SHA-256 incr: 44d10afed96b0c29df25d7abe8c2e2f9eb50ad6c1906e2de7ab91612b39177e9
+
+Omuz, kol ve el kemikleri (kol.json): MPFB2 30c159e, src/mpfb/data/rigs/standard/{rig,weights}.game_engine.json, eklem köşe grupları mesh_metadata/basemesh_vertex_groups.json. CC0 1.0. Gövde üstü, iki kol ve parmak ağırlıkları alındı.
