@@ -84,7 +84,8 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
-- Son not (28.12, K3 koltuk altı): yürürken omuz esnemesi için koltuk altında kemik ağırlıkları komşu köşelerle yumuşatıldı (atolye/js/k3.js, koltukYumusat; omuz üstü değişmez). Bilgisayar ortamındaki tarayıcıda en yüksek esneme: Yürü x11.4 -> x2.7, Dur x3.0 -> x2.6, Koş x3.8 -> x4.4 (bozuk nokta sayısı 116 -> 47). Dövüş hareketlerinde hâlâ yüksek (x8.5-x19), ayrı iş. [~] ONAY BEKLİYOR, A16'da denenmedi. Ayak bandı testi de aynı denemede yapılacak. Sayfa ?v=20.
+- Son not (28.12, K3 koşu dizi): diz bükülme geçişi genişletildi (k3.js EKLEM 0.6 -> 0.8). Bilgisayar ortamındaki tarayıcıda diz: Koş x6.2 -> x4.9, Yürü x3.6 -> x2.7, Koş -> Dur x2.4 -> x2 altı. Koşuda arka koltuk altı x4.4 duruyor. [~] ONAY BEKLİYOR: A16'da Koş ve Koş -> Dur. Sayfa ?v=21.
+- Son not (28.12, K3 koltuk altı): yürürken omuz esnemesi için koltuk altında kemik ağırlıkları komşu köşelerle yumuşatıldı (atolye/js/k3.js, koltukYumusat; omuz üstü değişmez). Bilgisayar ortamındaki tarayıcıda en yüksek esneme: Yürü x11.4 -> x2.7, Dur x3.0 -> x2.6, Koş x3.8 -> x4.4 (bozuk nokta sayısı 116 -> 47). Dövüş hareketlerinde hâlâ yüksek (x8.5-x19), ayrı iş. [x] ONAYLANDI (28.12, A16): Yürü; ayak x3.6, boyun x1.7 kabul. Sayfa ?v=20.
 - Son not (28.12, K3 omuz/ayak - YARIM, yeni sohbete devredildi): "🎞 Film + esneme" ile A16'da sırayla test ediliyor.
   - Dur: doğrulandı, k3.js ORİJİNAL haliyle (hiç değişiklik yok) kabul edildi — omuz x1.6-x1.9, boyun hafif sarı, kabul edilen küçük eksiklik.
   - Yürü/ayak: ayak bileği-parmak geçiş bandı (k3.js, "Ayak parmağı" bloğu) 0.75-1.1 → 0.55-1.3 yapıldı, x6.7 → x3.6'ya düştü, v19'da A16 doğrulaması BEKLENİYOR. Daha da genişletmek (0.4-1.45) denendi, bir karede x27.5'e sıçradı, geri alındı — bandı daha çok genişletmek çözüm değil, 0.55-1.3'te durulacak.
@@ -111,7 +112,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 - [x] ONAYLANDI (27.12): B3 sürgü dengeleme.
 - Son not (27.12, sürgü dengeleme): B3 sayfasında birlikte yükselen sürgüler otomatik kısılıyor (atolye/js/dengele.js). Tek sürgü kısılmaz. [x] onaylandı.
 - [x] ONAYLANDI (27.12): B3 Boyun Biçimi, Meme boyutu, Popo boyutu, Karın kası; depo temizliği (sayfalar telefonda açılıyor).
-- SIRADAKİ GÖREV: docs/KARAKTER.md K3 telefonda onay — şu an "Film + esneme" ile tek tek hareket testi sürüyor (yukarıdaki "K3 koltuk altı" notuna bak). 2.3.4.2 parmakla döndürme de telefonda onay bekliyor.
+- SIRADAKİ GÖREV: docs/KARAKTER.md K3 telefonda onay — şu an "Film + esneme" ile tek tek hareket testi sürüyor (yukarıdaki "K3 koşu dizi" notuna bak). 2.3.4.2 parmakla döndürme de telefonda onay bekliyor.
 - Karakter işi: 2.3.4.2 - 2.3.4.4 artık docs/KARAKTER.md sırasıyla yürür.
 - Dosyalar: index.html, js/ana.js, js/arazi.js, js/oba.js, js/girdi.js, js/hareket.js, js/bakis.js, js/cubuk.js, js/konusma.js, js/odun.js, js/kilic.js, js/can.js, js/kisi/karakter.js, js/kisi/npc.js, js/kisi/haydut.js, js/gunluk.js, js/kisi/gercek.js, js/kisi/yuz.js, js/kisi/bicim.js, js/yuz_paneli.js, veri/sozler.json (bkz. docs/KOD.md)
 - Bilinen hata/eksik: Haydut yapıların içinden geçebiliyor. 600 m'deki dört gözcü noktası henüz yok (kişilerle, 2.3). Kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride). js/kisi/kilic.js kullanılmıyor (js/kilic.js'nin kopyası), silinebilir. Dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
