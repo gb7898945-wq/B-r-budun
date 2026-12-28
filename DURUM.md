@@ -14,6 +14,7 @@ Depo: https://github.com/gb7898945-wq/B-r-budun (mevcut kodun üzerine devam edi
 - [~] **K3: Ok at (Türk usulü)** - onay bekliyor. Sayfa ?v=33: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
 - Teslim edilen: gövde yan, yay kolu uzanık, kiriş sağ gözün altında yanağa çekilir, mandal (başparmak kirişte, işaret parmağı üstünde kilit), ok yayın sağından ve yay elinin üstünden geçer.
 - Dosyalar: atolye/js/k3.js, k3_dovus.js, k3_parmak.js. Bilgisayar ortamındaki tarayıcıda bakıldı.
+- Tekrar etme (docs/KARARLAR.md): parmak ucunu kanca gibi aşırı bükme; göğüs-kol geçiş ağırlığında yırtılma yapan eski denemeyi yineleme.
 
 ## Son onaylanan görev
 - [x] K3: Kılıç vur (28.12, A16).
@@ -53,6 +54,7 @@ Aksi yazmadıkça belgeler docs/ altındadır.
 | Görev | Oku |
 |---|---|
 | Her kod görevi | KURALLAR, KOD, ilgili kod dosyası |
+| Bir işi düzeltmek ya da yeniden denemek | KARARLAR, yalnız ilgili başlık |
 | Karakter atölyesi (K1-K10) | KARAKTER |
 | Aşama planı, açık alt görevler, beklenen dosyalar | PLAN |
 | Görsel, hız, model, etkileşim yöntemi | YONTEM ilgili başlık |
