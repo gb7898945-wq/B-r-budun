@@ -121,6 +121,8 @@ function vur(ad) {
 }
 
 const saat = new THREE.Clock(), d = V(0, 0, 0), h = V(0, 0, 0);
+// Ayağın yere değen iki noktası (topuk ve parmak ucu), ağ uzayında yükseklik
+const tabanlar = (i) => [V(0, -0.65, -0.35), V(0.15, -0.65, 1.3)].map((p) => ag.worldToLocal(kemik[i].localToWorld(p)).y);
 (function dongu() {
   requestAnimationFrame(dongu);
   const dt = Math.min(saat.getDelta(), 0.05);
@@ -150,10 +152,16 @@ const saat = new THREE.Clock(), d = V(0, 0, 0), h = V(0, 0, 0);
   kemik[0].position.y = bilgi[0].a.y + (kalca.y - pelvisY) * boy;
   kemik[0].position.x = bilgi[0].a.x + (kalca.x - pelvisX) * boy;
   ag.updateMatrixWorld(true);
+  // Taban yere oturur: batma ve süzülme düzeltilir; koşuda uçuş anı korunur
+  const alt = Math.min(...[10, 16].flatMap(tabanlar)) - zemin.position.y;
+  const ucus = THREE.MathUtils.clamp((hiz - 1.5) / 2, 0, 1);
+  kemik[0].position.y -= alt > 0 ? alt * (1 - 0.7 * ucus) : alt;
+  ag.updateMatrixWorld(true);
   const ayak = [10, 16].map((i) => ag.worldToLocal(kemik[i].getWorldPosition(V(0, 0, 0))));
   const n = ayak[0].y < ayak[1].y ? 0 : 1;
   if (oncekiZ && oncekiZ.n === n) zemin.position.z = (zemin.position.z + Math.min(0, ayak[n].z - oncekiZ.z)) % 2;
   oncekiZ = { n, z: ayak[n].z };
+  window.k3Olcum = Math.min(...[10, 16].flatMap(tabanlar)) - zemin.position.y; // ölçüm: taban-zemin (dm)
   // Silahlar el konumuna yerleşir
   silahYok();
   if (!son) return;
