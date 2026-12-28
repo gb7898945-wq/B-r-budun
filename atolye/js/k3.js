@@ -74,6 +74,44 @@ function birak() {
   hamle = son = null; yay.sifirla(); karisim = 0; hiz = hedefHiz = aci = aciHizi = kolAci = kolHizi = 0; Object.values(silah).forEach((o) => o.removeFromParent());
   ag.removeFromParent(); ag = null; govde.visible = true;
 }
+// Koltuk altı: dar bölgede ağırlıklar komşu köşelerle ortalanır, göğüs-kol geçişi yayılır
+function koltukYumusat(dizin, no, ag4, yaricap, tur) {
+  const anahtar = new Map(), grup = vi.map((k, i) => {
+    const a = [0, 1, 2].map((e) => Math.round(temel[k * 3 + e] * 1000)).join();
+    if (!anahtar.has(a)) anahtar.set(a, i);
+    return anahtar.get(a);
+  });
+  const komsu = new Map(), m = dizin ? dizin.count : vi.length;
+  const ekle = (a, b) => { if (a === b) return; if (!komsu.has(a)) komsu.set(a, new Set()); komsu.get(a).add(b); };
+  for (let t = 0; t < m; t += 3) for (let e = 0; e < 3; e++) {
+    const a = grup[dizin ? dizin.getX(t + e) : t + e], b = grup[dizin ? dizin.getX(t + (e + 1) % 3) : t + (e + 1) % 3];
+    ekle(a, b); ekle(b, a);
+  }
+  const merkez = [[1.85, 4.85, 0.3], [-1.85, 4.85, 0.3]].map((c) => V(...c)), pay = new Map();
+  let agirlik = new Map();
+  for (const i of komsu.keys()) {
+    const w = new Float32Array(KEMIKLER.length);
+    for (let n = 0; n < 4; n++) w[no[i * 4 + n]] += ag4[i * 4 + n];
+    agirlik.set(i, w);
+    const p = V(0, 0, 0).fromArray(temel, vi[i] * 3), u = Math.min(...merkez.map((c) => c.distanceTo(p)));
+    const s = (1 - THREE.MathUtils.smoothstep(u, yaricap * 0.6, yaricap)) * (1 - THREE.MathUtils.smoothstep(p.y, 5.0, 5.4)); // omuz üstü değişmez
+    if (s > 0) pay.set(i, s);
+  }
+  for (let t = 0; t < tur; t++) {
+    const yeni = new Map(agirlik);
+    for (const [i, s] of pay) {
+      const ort = new Float32Array(KEMIKLER.length), K = komsu.get(i);
+      for (const j of K) agirlik.get(j).forEach((x, b) => (ort[b] += x / K.size));
+      yeni.set(i, agirlik.get(i).map((x, b) => x + (ort[b] - x) * s * 0.6));
+    }
+    agirlik = yeni;
+  }
+  grup.forEach((g, i) => {
+    if (!pay.has(g)) return;
+    const ilk4 = [...agirlik.get(g)].map((x, b) => [x, b]).sort((a, b) => b[0] - a[0]).slice(0, 4), top = ilk4.reduce((t, [x]) => t + x, 0);
+    ilk4.forEach(([x, b], n) => { no[i * 4 + n] = b; ag4[i * 4 + n] = x / top; });
+  });
+}
 function bagla() {
   birak();
   bilgi = KEMIKLER.map(([, ust, a, b, r, k, c]) => ({ ust, a: tasi(a), b: tasi(b), r, k: bul(k), c: bul(c), G: new THREE.Quaternion() }));
@@ -106,6 +144,7 @@ function bagla() {
     if (p.y > alt) { const s = THREE.MathUtils.smoothstep(p.y, alt, ust); no.set([4, 3, 0, 0], i * 4); ag4.set([s, 1 - s, 0, 0], i * 4); }
     else if (p.y > 5.4 && Math.abs(p.x) < 1.1 && (aday[0][1] === 2 || aday[0][1] === 3)) { const s = THREE.MathUtils.smoothstep(p.y, 5.4, alt); no.set([3, 2, 0, 0], i * 4); ag4.set([s, 1 - s, 0, 0], i * 4); }
   });
+  koltukYumusat(g.index, no, ag4, 1.8, 50);
   g.setAttribute("skinIndex", new THREE.BufferAttribute(no, 4));
   g.setAttribute("skinWeight", new THREE.BufferAttribute(ag4, 4));
   // Ayak parmağı: parmak kökünden öndeki köşeler ayrı kemiğe bağlanır
