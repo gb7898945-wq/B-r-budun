@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { HAREKET, silahlar, yaylar, durus, silahKoy } from "./k3_dovus.js?v=7";
-import { elKur } from "./k3_el.js?v=3";
+import { kolAgirlik, parmakKur } from "./k3_parmak.js?v=2";
 import { teshisKur, teshisPaneli } from "./k3_teshis.js?v=1";
 import { filmKur, filmPaneli } from "./k3_film.js?v=1";
 import { k3Kopru } from "./atolye_karisim0.js?v=7";
@@ -56,7 +56,8 @@ function tasi(p) {
 }
 
 const EKLEM = [5, 11].flatMap((n) => [[n, n + 1, 0.55], [n + 1, n + 2, 0.3], [n + 3, n + 4, 0.8], [n + 4, n + 5, 0.35]]);
-let eller = [], elOran = [-1, -1], parmak = []; // el kıvırma ve ayak parmağı
+let eller = [], elOran = [-1, -1], parmak = []; // sağ ve sol el, ayak parmağı
+let burgu = []; // ön kol burulma kemikleri [sağ, sol]
 let tabanY = -0.75; // bilekten tabana (dm)
 let ag = null, kemik = [], bilgi = [], eylem = null;
 const HIZ = [0, 1.5, 4.2]; // dur, yürü, koş (m/sn)
@@ -157,6 +158,10 @@ function bagla() {
       if (s > 0) { no.set([KEMIKLER.length + n, f, 0, 0], i * 4); ag4.set([s, 1 - s, 0, 0], i * 4); }
     });
   });
+  // kol, omuz, el: hazır ağırlık. Ek kemik sırası: ayak (2), burulma (2), parmaklar (15 + 15)
+  const n0 = KEMIKLER.length;
+  kolAgirlik(vi, temel, no, ag4, { r: { ust: 11, on: 12, el: 13, burgu: n0 + 2, parmak: n0 + 4 }, l: { ust: 5, on: 6, el: 7, burgu: n0 + 3, parmak: n0 + 19 } });
+  koltukYumusat(g.index, no, ag4, 1.8, 30); // yeni ağırlıkta göğüs-kol sınırı yumuşatılır
   const g2 = g.clone();
   ag = new THREE.SkinnedMesh(g2, govde.material); ag.frustumCulled = false;
   bilgi.forEach((b, i) => {
@@ -164,13 +169,10 @@ function bagla() {
     (b.ust >= 0 ? kemik[b.ust] : ag).add(kemik[i]);
   });
   parmak = [10, 16].map((f) => { const b = new THREE.Bone(); b.position.set(0, -0.5, 0.9); kemik[f].add(b); return b; });
+  burgu = [12, 6].map((on) => { const b = new THREE.Bone(); kemik[on].add(b); b.add(kemik[on + 1]); return b; });
+  eller = [["r", 13], ["l", 7]].map(([yan, e]) => (bilgi[e].el = parmakKur(yan, kemik[e], bilgi[e].a, tasi)));
   kisi.add(ag); kisi.updateMatrixWorld(true);
-  ag.bind(new THREE.Skeleton([...kemik, ...parmak]));
-  eller = [13, 7].map((e) => {
-    const kose = []; for (let i = 0; i < vi.length; i++) if (no[i * 4] === e && ag4[i * 4] > 0.6) kose.push(i);
-    return elKur(g2.attributes.position, g2.attributes.normal, kose, bilgi[e].a);
-  });
-  bilgi[13].el = eller[0]; bilgi[7].el = eller[1];
+  ag.bind(new THREE.Skeleton([...kemik, ...parmak, ...burgu, ...eller.flatMap((e) => e.kemikler)]));
   elOran = [-1, -1];
   kemik[4].add(gozler); gozler.position.copy(bilgi[4].a).negate();
   govde.visible = false;
@@ -260,11 +262,19 @@ function adim(dt) {
   if (oncekiZ && oncekiZ.n === n) zemin.position.z = (zemin.position.z + Math.min(0, ayak[n].z - oncekiZ.z)) % 2;
   oncekiZ = { n, z: ayak[n].z };
   window.k3Olcum = Math.min(...[10, 16].flatMap(tabanlar)) - zemin.position.y; // ölçüm: taban-zemin (dm)
-  // Parmaklar: gevşek el ya da yumruk
-  eller.forEach((uygula, n) => {
+  // Ön kolun burulması dirsekte değil, bileğe doğru dağılır
+  [12, 6].forEach((on, n) => {
+    const q = kemik[on].quaternion, a = bilgi[on + 1].a.clone().sub(bilgi[on].a).normalize();
+    const t = a.dot(V(q.x, q.y, q.z)), b = burgu[n].quaternion.set(a.x * t, a.y * t, a.z * t, q.w).normalize();
+    q.multiply(b.clone().invert());
+  });
+  // Parmaklar: gevşek el ya da yumruk; elde eşya varsa sapa sarılır
+  eller.forEach((el, n) => {
     const hedef = hamle ? hamle.el[n] : 0.12 + 0.25 * THREE.MathUtils.clamp((hiz - 1.5) / 2, 0, 1);
-    const yeni = elOran[n] < 0 ? hedef : elOran[n] + (hedef - elOran[n]) * Math.min(1, dt * 10);
-    if (Math.abs(yeni - elOran[n]) > 0.004) { uygula(ag.geometry.attributes.position, ag.geometry.attributes.normal, yeni); elOran[n] = yeni; }
+    const esya = !!hamle && (n ? ["kalkan", "ok"] : ["kilic"]).some((s) => hamle.silah.includes(s));
+    const son_ = !esya && hedef < 1 && hamle ? hedef * 0.5 : hedef; // boş duran el yarım yumruk yapmaz
+    elOran[n] = elOran[n] < 0 ? son_ : elOran[n] + (son_ - elOran[n]) * Math.min(1, dt * 10);
+    el.poz(elOran[n], esya);
   });
   // Topuk kalkarken parmaklar yerde düz kalır
   [10, 16].forEach((f, n) => {
@@ -276,7 +286,9 @@ function adim(dt) {
   if (!hamle) return;
   ag.updateMatrixWorld(true);
   const elUcu = (i) => ag.worldToLocal(kemik[i].localToWorld(bilgi[i].el.tutus.clone())); // silah avuçta
-  silahKoy(silah, hamle, hamleT, son, elUcu(13), elUcu(7));
+  // kabza avuçtan geçer: kılıcın yönü elin sap eksenidir
+  const q = ag.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(kemik[13].getWorldQuaternion(new THREE.Quaternion()));
+  silahKoy(silah, hamle, hamleT, { ...son, k: eller[0].bas.clone().applyQuaternion(q) }, elUcu(13), elUcu(7));
 }
 
 const cubuk = document.createElement("div");
@@ -305,7 +317,7 @@ const film = filmKur({
   baslat(ne) { cekimde = true; birak(); if (typeof ne === "number") oyna(ne); else { oyna(0); adim(1); vur(ne); } },
   dur: () => oyna(0),
   bitir() { birak(); cekimde = false; },
-  parca: () => ({ ag, ilk: govde.geometry, kemik, kilic: silah.kilic, bolge: (i) => [...KEMIKLER.map((k) => k[0]), "Layak", "Rayak"][ag.geometry.attributes.skinIndex.getX(i)] }),
+  parca: () => ({ ag, ilk: govde.geometry, kemik, kilic: silah.kilic, bolge: (i) => [...KEMIKLER.map((k) => k[0]), "Layak", "Rayak", "Ron", "Lon", ...Array(15).fill("Rel"), ...Array(15).fill("Lel")][ag.geometry.attributes.skinIndex.getX(i)] }),
 });
 const fd = document.createElement("button");
 fd.textContent = "🎞 Film + esneme"; fd.style.cssText = "padding:6px 8px;margin:1px";
