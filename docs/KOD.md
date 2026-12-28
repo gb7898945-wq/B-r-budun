@@ -40,6 +40,7 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 - karisim-atolye0.html, atolye/js/atolye_karisim0.js, kas_karisim.js : B3 hacmi + eski kas bağlantı yerleşimi (kas_isci.js, kas_verisi.js ortak)
 - karakter-atolyesi.html : ana atölye; atolye/js/atolye_karisim0.js yükler. Eski atölye (atolye.js, kas.js): deney/karakter-atolyesi-eski.html
 - karakter-atolyesi-k3.html, atolye/js/k3.js : K3; atölye bedeni (atolye_karisim0.js k3Kopru) kendi iskeletine bağlanır, er.glb Bip01 hareket yönleri aktarılır
+- atolye/js/k3_dovus.js : K3 dövüş hareketleri (anahtar duruşlar) ve basit silah modelleri
 - atolye/js/b3_test.js : B3 sayfasının tam testi (B2 sayfasını gizli çerçevede okur; zip.js kullanır)
 - atolye/js/b3_boyun_test.js : B3 hedefli boyun testi (b3_test.js yükler)
 - atolye/js/kas.js : kas belirginliği (arka planda hazırlanan alan, sürgü değişince tek GPU geçişiyle birleştirilir)
