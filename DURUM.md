@@ -84,6 +84,7 @@ Her md'nin başında "İlgili" satırı vardır. O dosyaları yalnız görev ger
 **Yeni md:** Konu büyürse oluştur, bu tabloya ve ilgili dosyaların "İlgili" satırına ekle. Aynı bilgiyi iki dosyada tutma.
 
 ## Şu an
+- Son not (28.12, K3 dövüş): geçişler yumuşatıldı, kalkış/duruş salınımı eklendi; 8 dövüş hareketi (atolye/js/k3_dovus.js): kılıç vur/savun, ok at, kalkan savun/vur, yumruk, el savun, kiriş boğma. Parmaklar henüz kapanmıyor. [~] ONAY BEKLİYOR, A16'da denenmedi.
 - Son not (28.12, K3 hareket 2): sayfa telefonda iyi bulundu, yürüme/koşma sahte göründü; aktarım burulmayı da taşıyacak şekilde değişti, ayak hızına bağlı zemin eklendi. [~] ONAY BEKLİYOR, A16'da denenmedi.
 - Son not (28.12, K3): K2 onaylandı, kas sistemi şimdilik yeterli (kas işine dönülmez). karakter-atolyesi-k3.html: atölye bedeni iskelete bağlı, er.glb Bip01 dur/yuru/kos hareketi aktarılıyor (atolye/js/k3.js). [~] ONAY BEKLİYOR, A16'da denenmedi.
 - Son not (28.12, ana atölye): karakter-atolyesi.html artık Karışım kodunu (atolye/js/atolye_karisim0.js) açıyor; eski atölye deney/karakter-atolyesi-eski.html. [x] ONAYLANDI (28.12).
