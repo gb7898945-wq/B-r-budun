@@ -99,15 +99,18 @@ function bagla() {
       const s = THREE.MathUtils.smoothstep(u_, -yari, yari);
       no.set([a, u, 0, 0], i * 4); ag4.set([s, 1 - s, 0, 0], i * 4);
     }
-    // Omuz: göğüsten kola geçiş. Yalnız omuz noktasına gerçekten yakın (1 dm içi), aynı taraftaki
-    // köşeler etkilenir; uzaktaki göğüs köşeleri (en yakın kemik göğüs olsa bile) dokunulmaz.
+    // Omuz: göğüsten kola geçiş. Omuz noktasına yakın, aynı taraftaki köşeler etkilenir;
+    // sınırda ani sıçrama olmasın diye etki 0.5-1.4 dm arasında yumuşakça sıfıra iner
+    // (sıfırda yalnız göğüs ağırlığı kalır, bu da o uzaklıktaki köşelerin zaten doğal hali).
     for (const kol of [5, 11]) {
       if (aday[0][1] !== 2 && aday[0][1] !== kol) continue;
       const J = V(...KEMIKLER[kol][2]);
-      if (p.x * J.x < 0 || p.distanceTo(J) > 1.0) continue;
+      if (p.x * J.x < 0) continue;
+      const etki = 1 - THREE.MathUtils.smoothstep(p.distanceTo(J), 0.5, 1.4);
+      if (etki <= 0) continue;
       const yon = V(...KEMIKLER[kol][3]).sub(J).normalize();
       const u_ = p.clone().sub(J).dot(yon);
-      const w = THREE.MathUtils.smoothstep(u_, -0.4, 0.4);
+      const w = THREE.MathUtils.smoothstep(u_, -0.4, 0.4) * etki;
       no.set([kol, 2, 0, 0], i * 4); ag4.set([w, 1 - w, 0, 0], i * 4);
     }
     // Baş tek parça kalır (gözler yerinden oynamasın); boyna yumuşak geçiş
