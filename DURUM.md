@@ -11,8 +11,9 @@ Depo: https://github.com/gb7898945-wq/B-r-budun (mevcut kodun üzerine devam edi
 - Bilinen eksikler: haydut yapıların içinden geçebiliyor; 600 m'deki dört gözcü noktası yok (2.3); kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride); dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
 
 ## Aktif görev
-- [~] **K3: Ok at (Türk usulü)** - onay bekliyor. Sayfa ?v=33: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
-- Teslim edilen: gövde yan, yay kolu uzanık, kiriş sağ gözün altında yanağa çekilir, mandal (başparmak kirişte, işaret parmağı üstünde kilit), ok yayın sağından ve yay elinin üstünden geçer.
+- [~] **K3: Ok at (Türk usulü)** - onay bekliyor. Sayfa ?v=34: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
+- Kullanıcı tarifi (28.12, ekran görüntüleriyle): Türk tekniği; isabet için yan durur, oku yanağa kadar çeker, el gözün hemen altında yanağa bastırılır.
+- Teslim edilen (v34): kalça, bacak ve ayaklar da yana döner, gövde daha yan; kiriş eli gözün altında yanağa yaklaştırıldı. Mandal ve ok yönü aynı.
 - Dosyalar: atolye/js/k3.js, k3_dovus.js, k3_parmak.js. Bilgisayar ortamındaki tarayıcıda bakıldı.
 - Tekrar etme (docs/KARARLAR.md): parmak ucunu kanca gibi aşırı bükme; göğüs-kol geçiş ağırlığında yırtılma yapan eski denemeyi yineleme.
 
