@@ -52,6 +52,8 @@ function tasi(p) {
   return V(...o);
 }
 
+const EKLEM = [5, 11].flatMap((n) => [[n, n + 1, 0.55], [n + 1, n + 2, 0.3], [n + 3, n + 4, 0.6], [n + 4, n + 5, 0.35]]);
+let tabanY = -0.75; // bilekten tabana (dm)
 let ag = null, kemik = [], bilgi = [], eylem = null;
 const HIZ = [0, 1.5, 4.2]; // dur, yürü, koş (m/sn)
 let hiz = 0, hedefHiz = 0, aci = 0, aciHizi = 0; // salınım yayı
@@ -82,6 +84,15 @@ function bagla() {
     }).sort((x, y) => x[0] - y[0]).slice(0, 4);
     const w = aday.map(([d]) => (aday[0][0] / d) ** 8), t = w.reduce((x, y) => x + y);
     aday.forEach(([, j], n) => { no[i * 4 + n] = j; ag4[i * 4 + n] = w[n] / t; });
+    // Diz, dirsek, bilek: ağırlık eklem düzleminde paylaşılır, kırılma eklemde kalır
+    for (const [u, a, yari] of EKLEM) {
+      if (aday[0][1] !== u && aday[0][1] !== a) continue;
+      const J = V(...KEMIKLER[a][2]), yon = V(...KEMIKLER[a][3]).sub(J).normalize().add(J.clone().sub(V(...KEMIKLER[u][2])).normalize()).normalize();
+      const u_ = p.clone().sub(J).dot(yon);
+      if (Math.abs(u_) > 1.2) continue;
+      const s = THREE.MathUtils.smoothstep(u_, -yari, yari);
+      no.set([a, u, 0, 0], i * 4); ag4.set([s, 1 - s, 0, 0], i * 4);
+    }
     // Baş tek parça kalır (gözler yerinden oynamasın); boyna yumuşak geçiş
     if (p.y > 6.3) { const s = THREE.MathUtils.smoothstep(p.y, 6.3, 6.9); no.set([4, 3, 0, 0], i * 4); ag4.set([s, 1 - s, 0, 0], i * 4); }
   });
@@ -99,9 +110,11 @@ function bagla() {
   // Kol ve bacak: bedenin dinlenme duruşu kaynağınkine hizalanır (A duruşu farkı)
   bilgi.forEach((b, i) => {
     b.A = new THREE.Quaternion();
-    if (i > 4 && b.c) b.A.setFromUnitVectors(b.b.clone().sub(b.a).normalize(), dinlenme[i]);
+    if (i > 4 && i !== 10 && i !== 16 && b.c) b.A.setFromUnitVectors(b.b.clone().sub(b.a).normalize(), dinlenme[i]);
   });
-  zemin.position.set(0, Math.min(bilgi[10].a.y, bilgi[16].a.y) - 0.75, 0); kisi.add(zemin);
+  let enAlt = Infinity; for (const k of vi) enAlt = Math.min(enAlt, P[k * 3 + 1]);
+  tabanY = enAlt - Math.min(bilgi[10].a.y, bilgi[16].a.y);
+  zemin.position.set(0, enAlt, 0); kisi.add(zemin);
   ag.add(...Object.values(silah)); silahYok();
 }
 
@@ -122,7 +135,7 @@ function vur(ad) {
 
 const saat = new THREE.Clock(), d = V(0, 0, 0), h = V(0, 0, 0);
 // Ayağın yere değen iki noktası (topuk ve parmak ucu), ağ uzayında yükseklik
-const tabanlar = (i) => [V(0, -0.65, -0.35), V(0.15, -0.65, 1.3)].map((p) => ag.worldToLocal(kemik[i].localToWorld(p)).y);
+const tabanlar = (i) => [V(0, tabanY, -0.35), V(0.15, tabanY, 1.3)].map((p) => ag.worldToLocal(kemik[i].localToWorld(p)).y);
 (function dongu() {
   requestAnimationFrame(dongu);
   const dt = Math.min(saat.getDelta(), 0.05);
