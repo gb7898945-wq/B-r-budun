@@ -1,8 +1,8 @@
 // K3: atölyedeki bedeni iskelete bağlar; er.glb'nin Bip01 dur/yuru/kos hareketini yön olarak aktarır.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { HAREKET, silahlar, yaylar, durus, silahKoy } from "./k3_dovus.js?v=11";
-import { kolAgirlik, parmakKur } from "./k3_parmak.js?v=8";
+import { HAREKET, OK_YERI, silahlar, yaylar, durus, silahKoy } from "./k3_dovus.js?v=12";
+import { kolAgirlik, parmakKur } from "./k3_parmak.js?v=9";
 import { teshisKur, teshisPaneli } from "./k3_teshis.js?v=1";
 import { filmKur, filmPaneli } from "./k3_film.js?v=1";
 import { k3Kopru } from "./atolye_karisim0.js?v=7";
@@ -65,6 +65,7 @@ let hiz = 0, hedefHiz = 0, aci = 0, aciHizi = 0; // salınım yayı
 let hamle = null, hamleT = 0, karisim = 0, son = null;
 let kolAci = 0, kolHizi = 0; // kollar ve baş gövdeyi geriden izler
 const yay = yaylar();
+const ofs = { r: V(0, 0, 0), l: V(0, 0, 0) }; // ok atışı: el hedefi düzeltmesi
 const silah = silahlar(), silahYok = () => Object.values(silah).forEach((o) => (o.visible = false));
 const gozYeri = gozler.parent;
 function birak() {
@@ -201,7 +202,7 @@ function oyna(i) {
 function vur(ad) {
   if (!ag) oyna(0); else if (hedefHiz) oyna(0);
   if (karisim < 0.01) yay.sifirla(); // süren hareketten geçişte hız korunur
-  hamle = HAREKET[ad]; hamleT = 0;
+  hamle = HAREKET[ad]; hamleT = 0; ofs.r.set(0, 0, 0); ofs.l.set(0, 0, 0);
 }
 
 const saat = new THREE.Clock(), d = V(0, 0, 0), h = V(0, 0, 0);
@@ -235,7 +236,7 @@ function adim(dt) {
   // Dövüş duruşu: hareket bitince yumuşakça durma hareketine döner
   if (hamle) { hamleT += dt; if (hamleT > hamle.a[hamle.a.length - 1][0] + 0.3) hamle = null; }
   karisim += ((hamle ? 1 : 0) - karisim) * Math.min(1, dt * 9);
-  if (hamle) son = durus(hamle, yay.adim(hamle, hamleT, dt), bilgi);
+  if (hamle) son = durus(hamle, yay.adim(hamle, hamleT, dt), bilgi, hamle.silah.includes("ok") ? ofs : null);
   else if (karisim <= 0.01) son = null;
   bilgi.forEach((b, i) => {
     if (son) b.son = son.G[i];
@@ -276,7 +277,7 @@ function adim(dt) {
     const son_ = !esya && hedef < 1 && hamle ? hedef * 0.5 : hedef; // boş duran el yarım yumruk yapmaz
     elOran[n] = elOran[n] < 0 ? son_ : elOran[n] + (son_ - elOran[n]) * Math.min(1, dt * 10);
     const tur = esya ? "guc" : hamle && !n && hamle.silah.includes("ok") ? "okCek" : "yumruk";
-    el.poz(tur === "okCek" ? 1 : elOran[n], tur);
+    el.poz(tur === "okCek" ? (hamleT < 1.82 ? 1 : 0.2) : elOran[n], tur); // ok bırakılınca mandal açılır
   });
   // Topuk kalkarken parmaklar yerde düz kalır
   [10, 16].forEach((f, n) => {
@@ -290,7 +291,17 @@ function adim(dt) {
   const elUcu = (i) => ag.worldToLocal(kemik[i].localToWorld(bilgi[i].el.tutus.clone())); // silah avuçta
   // kabza avuçtan geçer: kılıcın yönü elin sap eksenidir
   const q = ag.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(kemik[13].getWorldQuaternion(new THREE.Quaternion()));
-  silahKoy(silah, hamle, hamleT, { ...son, k: eller[0].bas.clone().applyQuaternion(q) }, elUcu(13), elUcu(7));
+  const sag = elUcu(13), sol = elUcu(7), kanca = ag.worldToLocal(eller[0].kemikler[14].getWorldPosition(V(0, 0, 0)));
+  if (hamle.silah.includes("ok") && hamleT > 0.6 && hamleT < 1.82) nisanAl(kanca, sol, dt);
+  silahKoy(silah, hamle, hamleT, { ...son, kanca, k: eller[0].bas.clone().applyQuaternion(q) }, sag, sol);
+}
+// Nişan: kiriş eli sağ gözün altında yanağa gelir, ok gözle aynı hizada ileri bakar
+function nisanAl(kanca, sol, dt) {
+  const yanak = tasi([-0.7, 6.9, 0.95]).sub(bilgi[4].a); // baş eklemine göre yanak yeri
+  const capa = ag.worldToLocal(kemik[4].localToWorld(yanak)), g = Math.min(1, dt * 7);
+  ofs.r.addScaledVector(capa.clone().sub(kanca), g).clampLength(0, 2.5);
+  const e = V(capa.x - OK_YERI[0] - sol.x, capa.y - OK_YERI[1] - sol.y, 0); // yay eli: yalnız yana ve yukarı
+  ofs.l.addScaledVector(e, g).clampLength(0, 2.5);
 }
 
 const cubuk = document.createElement("div");

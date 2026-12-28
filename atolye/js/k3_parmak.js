@@ -208,9 +208,19 @@ export function parmakKur(yan, elKemik, bilek, tasi, P) {
   }
   // Başparmak çekişi (Türk usulü ok atma): başparmak kirişi kancalar, işaret ucu başparmağın üstünü kilitler
   function okCek() {
-    const q = [0, 1, 2, 3].map((j) => bukulu(j, [1.3, 1.6, 0.9]));
-    const e = zincir(0, q[0]), uc = e[2].clone().lerp(e[3], 0.3).addScaledVector(avuc, -ET);
-    q.push(basAra([null, null, uc]));
+    const q = [0, 1, 2, 3].map((j) => bukulu(j, [1.35, 1.65, 1.0]));
+    // başparmak kirişin çevresinden dolanıp orta parmağın üstüne yaslanır
+    const o = zincir(1, q[1]), uc = o[1].clone().lerp(o[2], 0.7).addScaledVector(yana, 1.7 * ET);
+    const bas = basAra([null, null, uc]), b = zincir(4, bas);
+    // mandal: işaret parmağı başparmağın tırnak boğumunun üstüne biner ve kilitler
+    const ust = b[2].clone().lerp(b[3], 0.5).addScaledVector(yana, 1.8 * ET);
+    let en = Infinity;
+    for (let a = 0.2; a <= 1.6; a += 0.07) for (let c = 0.3; c <= 1.9; c += 0.08) {
+      const dene = bukulu(0, [a, c, Math.min(1.25, c * 0.65)]), e = zincir(0, dene);
+      const m = e[2].clone().lerp(e[3], 0.4).distanceToSquared(ust);
+      if (m < en) { en = m; q[0] = dene; }
+    }
+    q.push(bas);
     return q;
   }
   const kavrama = {
