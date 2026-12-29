@@ -150,7 +150,7 @@ export function silahlar() {
   const yay = new THREE.Mesh(new THREE.TubeGeometry(egri, 32, .16, 8), mat(0x4a2f18));
   const ok = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, 7, 6).translate(0, 3.5, 0), mat(0x8b6b40));
   ok.add(new THREE.Mesh(new THREE.ConeGeometry(.2, .55, 8).translate(0, 7.2, 0), mat(0x9a9ea4, .8)));
-  return { kilic, kalkan, yay, ok, kiris: cizgi(3), ilmek: cizgi(5) };
+  return { kilic, kalkan, yay, ok, kiris: cizgi(4), ilmek: cizgi(5) };
 }
 // Silahları el yerlerine koyar (hepsi aynı uzayda)
 export function silahKoy(s, h, t, son, sag, sol) {
@@ -162,7 +162,19 @@ export function silahKoy(s, h, t, son, sag, sol) {
     s.yay.visible = true; s.yay.position.copy(sol); s.yay.rotation.set(0, 0, 0);
     const gergin = t > .45 && t < 1.82;
     // kiriş, sağ başparmağın boğumuna (mandal) takılır
-    ciz(s.kiris, [ek(sol, 0, 5, -1), gergin ? son.kanca : ek(sol, 0, 0, -1), ek(sol, 0, -5, -1)]);
+    const ust = ek(sol, 0, 5, -1), alt = ek(sol, 0, -5, -1), orta = gergin ? son.kanca : ek(sol, 0, 0, -1);
+    // Deneme: kirişin ÜST parçası (üst uç - el noktası arası) baş/göz bölgesinin içinden geçebiliyordu.
+    // Bu segmentin baş merkezine en yakın noktası küreye (yarıçap 1.0) girerse araya bir kıvrım noktası
+    // eklenip küre yüzeyine itilir; girmiyorsa kıvrım noktası düz çizginin ortası olur (görünüşte fark olmaz).
+    // Yay geometrisi, ok yönü ve el hareketine (nisanAl, durus) dokunulmadı; yalnız kirişin çizim noktaları.
+    let kivrim = ust.clone().lerp(orta, .5);
+    if (gergin && son.bas) {
+      const YARICAP = 1.0, AB = orta.clone().sub(ust), uz2 = AB.lengthSq();
+      const tt = uz2 > 1e-6 ? THREE.MathUtils.clamp(son.bas.clone().sub(ust).dot(AB) / uz2, 0, 1) : 0;
+      const P = ust.clone().addScaledVector(AB, tt), fark3 = P.clone().sub(son.bas), uzak = fark3.length();
+      if (uzak < YARICAP) kivrim = uzak > 1e-6 ? son.bas.clone().addScaledVector(fark3, YARICAP / uzak) : ust.clone().lerp(orta, .5);
+    }
+    ciz(s.kiris, [ust, kivrim, orta, alt]);
     if (t > .3 && t < 2.2) {
       s.ok.visible = true;
       if (t < 1.82) { // ok yayın sağından, yay elinin üstünden geçer; avcun içinden geçmez

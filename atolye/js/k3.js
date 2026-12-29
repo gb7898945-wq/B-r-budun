@@ -1,7 +1,7 @@
 // K3: atölyedeki bedeni iskelete bağlar; er.glb'nin Bip01 dur/yuru/kos hareketini yön olarak aktarır.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { HAREKET, OK_YERI, silahlar, yaylar, durus, silahKoy } from "./k3_dovus.js?v=16";
+import { HAREKET, OK_YERI, silahlar, yaylar, durus, silahKoy } from "./k3_dovus.js?v=17";
 import { kolAgirlik, parmakKur } from "./k3_parmak.js?v=9";
 import { teshisKur, teshisPaneli } from "./k3_teshis.js?v=1";
 import { filmKur, filmPaneli } from "./k3_film.js?v=1";
@@ -293,7 +293,10 @@ function adim(dt) {
   const q = ag.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(kemik[13].getWorldQuaternion(new THREE.Quaternion()));
   const sag = elUcu(13), sol = elUcu(7), kanca = ag.worldToLocal(eller[0].kemikler[14].getWorldPosition(V(0, 0, 0)));
   if (hamle.silah.includes("ok") && hamleT > 0.6 && hamleT < 1.82) nisanAl(kanca, sol, dt);
-  silahKoy(silah, hamle, hamleT, { ...son, kanca, k: eller[0].bas.clone().applyQuaternion(q) }, sag, sol);
+  // Deneme: kirişin üst parçasının göz/yüz bölgesinden geçmemesi için gerçek baş konumu (gerçek kemik
+  // dönüşünden, durus()'teki yaklaşık hesaptan değil) silahKoy'a aktarılır.
+  const basKonum = ag.worldToLocal(kemik[4].getWorldPosition(V(0, 0, 0)));
+  silahKoy(silah, hamle, hamleT, { ...son, kanca, k: eller[0].bas.clone().applyQuaternion(q), bas: basKonum }, sag, sol);
 }
 // Nişan: kiriş eli sağ gözün altında yanağa gelir, ok gözle aynı hizada ileri bakar
 function nisanAl(kanca, sol, dt) {
