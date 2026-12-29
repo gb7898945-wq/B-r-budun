@@ -7,19 +7,22 @@ Depo: https://github.com/gb7898945-wq/B-r-budun (mevcut kodun üzerine devam edi
 
 ## Güncel aşama (28.12.2026)
 - Aşama 1 bitti. Aşama 2 sürüyor (docs/PLAN.md). Karakter işi K sırasıyla yürüyor (docs/KARAKTER.md): K1, K2 onaylı; **K3 sürüyor**.
-- K3'te onaylanan hareketler: Dur, Yürü, Koş, Koş -> Dur, Kılıç vur, Ok at.
+- K3'te onaylanan hareketler: Dur, Yürü, Koş, Koş -> Dur, Kılıç vur.
 - Bilinen eksikler: haydut yapıların içinden geçebiliyor; 600 m'deki dört gözcü noktası yok (2.3); kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride); dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
 
 ## Aktif görev
-- [~] **K3: Kılıç savun** - sunuldu, onay bekliyor. Aynı sayfa (?v=35): https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
-- Hareket zaten kodda hazırdı (BLOK duruşu, atolye/js/k3_dovus.js): kılıç yukarı-öne kaldırılır, sol el aşağıda açık kalır; "Kılıç savun" düğmesine basarak denenir. Yeni dosya yüklemeye gerek yok, aynı sayfa.
-- Dosyalar: atolye/js/k3_dovus.js (değişmedi, önceden mevcuttu).
+- [~] **K3: Ok at (Türk usulü)** - telefonda test edildi, kullanıcı değerlendirmesi bekleniyor (3 soru soruldu). Sayfa ?v=35: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
+- Kullanıcı tarifi (28.12, ekran görüntüleriyle): Türk tekniği; isabet için yan durur, oku yanağa kadar çeker, el gözün hemen altında yanağa bastırılır.
+- Teslim edilen (v34): kalça, bacak ve ayaklar da yana döner, gövde daha yan; kiriş eli gözün altında yanağa yaklaştırıldı. Mandal ve ok yönü aynı.
+- v34 film/esneme karesi incelendi: boyun/göğüs birleşiminde ve sağ omuzda belirgin esneme (x3.3, x2.9) görüldü. v35 (deneme): göğüs payı %100->%90, baş payı 0->%8 yapıldı; omurganın taşıdığı toplam büküm açısı küçültüldü (atolye/js/k3_dovus.js, durus()). Omuzdaki esneme bu değişiklikle dokunulmadı (kol/omuz ağırlık geçişinde geçmişte yırtılma yaşanmıştı, bkz. KARARLAR.md); ayrı incelenmeli.
+- Dosyalar: atolye/js/k3.js, k3_dovus.js, k3_parmak.js.
+- Tekrar etme (docs/KARARLAR.md): parmak ucunu kanca gibi aşırı bükme; göğüs-kol geçiş ağırlığında yırtılma yapan eski denemeyi yineleme.
 
 ## Son onaylanan görev
-- [x] K3: Ok at (Türk usulü) - 28.12, A16 (v35: kalça/bacak/ayak yana döner, kiriş eli yanağa yaklaşır; boyun/göğüs esnemesi azaltmak için göğüs/baş payı ayarlandı).
+- [x] K3: Kılıç vur (28.12, A16).
 
 ## Sıradaki görev
-- [ ] K3: Kalkan savun. Ardından sırayla: Kalkan vur, Yumruk, El savun, Kiriş boğma (ok atılan yayın kirişiyle, yay elde).
+- [ ] K3: Kılıç savun. Ardından sırayla: Kalkan savun, Kalkan vur, Yumruk, El savun, Kiriş boğma (ok atılan yayın kirişiyle, yay elde).
 
 ## Bekleyen onaylar
 "çalıştı" yalnız **aktif görevi** onaylar; aşağıdakiler ayrıca adıyla onaylanır.
