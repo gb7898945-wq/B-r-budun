@@ -19,6 +19,13 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 6. "çalıştı" denmeden `[x]` konmaz.
 7. Sohbet yarıda kesildiyse: yalnız başlanması onaylanmış yarım görev tamamlanır; onay belli değilse sorulur.
 
+## Deformasyon düzeltme (KR-024)
+1. Düzeltmeden önce sorunlu noktaya bağlı komşu bölgeler de incelenir (kas, kemik, ağırlık, hareket).
+2. Bölgenin başlangıç ve bitiş geçişleri değerlendirilir.
+3. Komşuda yeni çökme, şişme, kopma ya da yapay geçiş oluşturulmaz.
+4. Tek poz yetmez: hareketin farklı kareleri ve esneme de kontrol edilir.
+5. Düzeltmenin başka bölgeyi bozup bozmadığı ayrıca test edilir.
+
 ## Ders kaydı (docs/KARARLAR.md)
 - "Beğenilmedi" yalnız kullanıcının teslimden sonraki geri bildirimiyle yazılır. Kimin söylediği belirsizse böyle yazılmaz.
 - Kanıtlanmış hata, beğenilmeyen tasarım, kullanıcı tercihi, başarısız deney ve geçersiz eski karar ayrı türlerdir.
