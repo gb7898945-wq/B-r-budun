@@ -9,7 +9,8 @@ const EL = d({ r: [-1.3, 3.7, 2.9], l: [1.3, 3.7, 3.2], e: 8 });
 const KALKAN = d({ l: [.5, 3.3, 3.8], r: [-2.4, 3.4, 1.8], y: -12, e: 10 });
 const BLOK = d({ r: [-1.8, 7.9, 3.0], l: [2.0, 3.8, 2.0], rp: [-1, -.3, 0], e: -3, k: [1, .2, .1] });
 // Türk usulü tam çekiş: gövde yan, yay kolu düz, kiriş eli avuç aşağı, göz altında yanakta
-const CEK = d({ l: [-.4, 6.3, 6.2], r: [-1.3, 6.5, .2], rp: [-1, .05, -.7], rt: [.8, .6, 0], y: -82, e: 2, ar: 1, al: 1 });
+// Deneme (v=15): dirsek alçak ve içeri yakın duruyor, pazı üst kısmı omuz ağına giriyordu; kutup yukarı ve dışarı kaydırıldı (yalnız dirseğin büküm düzlemi, ağırlıklara dokunulmadı).
+const CEK = d({ l: [-.4, 6.3, 6.2], r: [-1.3, 6.5, .2], rp: [-1, .4, -.45], rt: [.8, .6, 0], y: -82, e: 2, ar: 1, al: 1 });
 const SAVUN = d({ r: [-1.25, 4.1, 3.1], l: [1.25, 4.1, 3.1], rp: [-.6, -1, 0], lp: [.6, -1, 0], e: 12 }, EL);
 const UZAN = d({ r: [-1.8, 8.3, 3.6], l: [1.8, 8.3, 3.6], rp: [-1, -.4, 0], lp: [1, -.4, 0], e: 6 });
 const TAK = d({ r: [-1.8, 4.6, 4.0], l: [1.8, 4.6, 4.0], e: 10 }, UZAN);
