@@ -1,7 +1,7 @@
 // K3: atölyedeki bedeni iskelete bağlar; er.glb'nin Bip01 dur/yuru/kos hareketini yön olarak aktarır.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { HAREKET, OK_YERI, silahlar, yaylar, durus, silahKoy } from "./k3_dovus.js?v=17";
+import { HAREKET, OK_YERI, silahlar, yaylar, durus, silahKoy } from "./k3_dovus.js?v=18";
 import { kolAgirlik, parmakKur } from "./k3_parmak.js?v=9";
 import { teshisKur, teshisPaneli } from "./k3_teshis.js?v=1";
 import { filmKur, filmPaneli } from "./k3_film.js?v=1";
@@ -235,7 +235,7 @@ function adim(dt) {
   const sal = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), aci);
   // Dövüş duruşu: hareket bitince yumuşakça durma hareketine döner
   if (hamle) { hamleT += dt; if (hamleT > hamle.a[hamle.a.length - 1][0] + 0.3) hamle = null; }
-  karisim += ((hamle ? 1 : 0) - karisim) * Math.min(1, dt * 9);
+  karisim += ((hamle ? 1 : 0) - karisim) * Math.min(1, dt * ((!hamle && son?.cikis) || 9)); // cikis: harekete özel, daha yumuşak iniş
   if (hamle) son = durus(hamle, yay.adim(hamle, hamleT, dt), bilgi, hamle.silah.includes("ok") ? ofs : null);
   else if (karisim <= 0.01) son = null;
   bilgi.forEach((b, i) => {

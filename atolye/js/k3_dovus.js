@@ -3,11 +3,13 @@ import * as THREE from "three";
 const V = (a) => new THREE.Vector3(...a), Y = V([0, 1, 0]), X = V([1, 0, 0]);
 // r, l: el (bilek) yeri; rp, lp: dirseğin bakacağı yön; y: gövde dönüşü, e: öne eğim; k: kılıç yönü
 const G = { r: [-1.8, 3.2, 2.5], l: [1.6, 3.9, 2.8], rp: [-1, -.8, -.2], lp: [1, -.8, -.2], y: 0, e: 5, k: [0, .75, .65],
-  rt: [.6, .8, 0], lt: [-.6, .8, 0], ar: 0, al: 0 }; // rt, lt: başparmağın bakacağı yön; ar, al: ok atışında elin nişana kilitlenme payı
+  rt: [.6, .8, 0], lt: [-.6, .8, 0], ar: 0, al: 0, s: 0, c: 0 }; // s, c: yalnız Kılıç savun (bilek dönüşü 0 hazır - 1 siper; diz kırma); rt, lt: başparmağın bakacağı yön; ar, al: ok atışında elin nişana kilitlenme payı
 const d = (o, taban = G) => ({ ...taban, ...o });
 const EL = d({ r: [-1.3, 3.7, 2.9], l: [1.3, 3.7, 3.2], e: 8 });
 const KALKAN = d({ l: [.5, 3.3, 3.8], r: [-2.4, 3.4, 1.8], y: -12, e: 10 });
-const BLOK = d({ r: [-1.8, 7.9, 3.0], l: [2.0, 3.8, 2.0], rp: [-1, -.3, 0], e: -3, k: [1, .2, .1] });
+const BLOK = d({ r: [-1.8, 7.9, 3.0], l: [2.0, 3.8, 2.0], rp: [-1, -.3, 0], e: 1, y: -9, k: [1, .2, .1], s: 1, c: 1 });
+// Kılıç savun: darbeyi karşılarken el biraz iner, dizler ve gövde yumuşatır; sonra siper toparlanır, inişe geçmeden gevşer
+const DARBE = d({ r: [-1.85, 7.4, 2.8], e: -3, y: -12, c: 1.7 }, BLOK), GEVSE = d({ r: [-1.75, 7.55, 3.1], e: 2, y: -7, c: .8 }, BLOK);
 // Türk usulü tam çekiş: gövde yan, yay kolu düz, kiriş eli avuç aşağı, göz altında yanakta
 // Deneme (v=15): dirsek alçak ve içeri yakın duruyor, pazı üst kısmı omuz ağına giriyordu; kutup yukarı ve dışarı kaydırıldı (yalnız dirseğin büküm düzlemi, ağırlıklara dokunulmadı).
 const CEK = d({ l: [-.4, 6.3, 6.2], r: [-1.3, 6.5, .2], rp: [-1, .4, -.45], rt: [.8, .6, 0], y: -82, e: 2, ar: 1, al: 1 });
@@ -25,7 +27,7 @@ export const HAREKET = {
     // buraya o iki ucun küresel ara değeri (slerp) eklendi, diğer alanlar da iki ucun ortalaması.
     [.535, d({ r: [-2.1, 6.35, 2.9], l: [2.8, .8, .6], lp: [.75, -.7, -.5], rp: [0, -.5, -.35], y: -10, e: 8.5, k: [-.07, .99, .09] }), "h"],
     [.62, d({ r: [-.6, 4.4, 6.6], l: [3, .9, .3], lp: LP, y: 12, e: 12, k: [.15, .3, .94] }), "h"], [.85, d({ r: [2, 1.6, 4.2], l: [3, .9, -.2], lp: LP, y: 36, e: 18, k: [.1, -.45, .89] }), "y"], [1.5, VG]] },
-  "Kılıç savun": { silah: ["kilic"], el: [1, .5], a: [[0, G], [.25, BLOK], [1.3, BLOK], [1.8, G]] },
+  "Kılıç savun": { silah: ["kilic"], el: [1, .5], siper: BLOK, cikis: 4.5, a: [[0, G], [.36, BLOK], [.52, DARBE, "y"], [.82, BLOK], [1.05, GEVSE], [1.75, G]] },
   "Ok at": { silah: ["yay", "ok"], el: [.75, 1], a: [[0, G], [.45, d({ l: [-.4, 6.2, 5.7], r: [-.9, 6.1, 3.8], rt: [.8, .6, 0], y: -62, al: .7 })], [1.0, CEK], [1.8, CEK], [1.9, d({ r: [-1.9, 6.5, -.7], ar: 0 }, CEK)], [2.6, G]] },
   "Kalkan savun": { silah: ["kalkan", "kilic"], el: [1, 1], a: [[0, G], [.25, KALKAN], [1.4, KALKAN], [1.9, G]] },
   "Kalkan vur": { silah: ["kalkan", "kilic"], el: [1, 1], a: [[0, G], [.3, d({ l: [1.2, 3.3, 2.8], y: 18 }, KALKAN)], [.48, d({ l: [.3, 4, 5.6], y: -28, e: 20 }, KALKAN), "h"], [.75, d({ l: [.3, 4, 5.6], y: -28, e: 20 }, KALKAN)], [1.3, G]] },
@@ -52,7 +54,7 @@ function anahtar(h, t, ad) {
 // Atalet: her parça hedefini yay gibi izler, geç varır, biraz aşıp oturur.
 // [ad, sertlik, sönüm, öncülük sn]: gövde önden gider, kol arkadan, silah en son
 const YAYLAR = [["y", 22, .7, .07], ["e", 18, .7, .05], ["r", 34, .55, .04], ["l", 34, .55, .04], ["rp", 16, .8, 0], ["lp", 16, .8, 0],
-  ["k", 18, .5, -.03], ["rt", 16, .8, 0], ["lt", 16, .8, 0], ["ar", 20, 1, 0], ["al", 20, 1, 0]];
+  ["k", 18, .5, -.03], ["rt", 16, .8, 0], ["lt", 16, .8, 0], ["ar", 20, 1, 0], ["al", 20, 1, 0], ["s", 22, .95, 0], ["c", 18, .9, .03]];
 export function yaylar() {
   let d = null;
   return {
@@ -72,6 +74,17 @@ export function yaylar() {
     },
   };
 }
+// Kılıç savun: bileğin ön kola göre dönüşü yalnız iki uçta (hazır ve siper) hesaplanır, arası KISA YOLDAN geçilir.
+// Ara karelerde kılıcın dünyadaki yönünden hesaplanınca el 85° yerine ters yönden 275° dolanıyor, ön kol bir karede dönüyordu.
+const bilekUclari = new WeakMap(); // beden sürgüsü değişince bilgi yenilenir, uçlar yeniden ölçülür
+function bilekUc(bilgi) {
+  let u = bilekUclari.get(bilgi);
+  if (!u) {
+    const olc = (p) => durus({ silah: ["kilic"] }, { ...p, ...Object.fromEntries(["r", "l", "rp", "lp", "k", "rt", "lt"].map((a) => [a, V(p[a])])) }, bilgi).bilek;
+    bilekUclari.set(bilgi, (u = [olc(G), olc(HAREKET["Kılıç savun"].siper)]));
+  }
+  return u;
+}
 // duruş: kemik sırasına göre dünya dönüşleri (p: yaylardan geçmiş değerler)
 // ofs: ok atışında ellerin nişana oturması için ölçülen düzeltme (k3.js)
 export function durus(h, p, bilgi, ofs) {
@@ -83,6 +96,7 @@ export function durus(h, p, bilgi, ofs) {
   // Göğüs payı biraz azaltıldı, başa küçük bir pay verildi: omurganın taşıdığı toplam açı küçülür, duruşun yanlığı görünürde neredeyse aynı kalır.
   const G = [govde(atis ? .85 : .2, 0), govde(atis ? .93 : .6, .6), govde(atis ? .9 : 1, 1), govde(atis ? .49 : .55, .5), govde(atis ? .08 : .15, .2)];
   const boyFarki = bilgi[3].a.y - 5.7; // boy sürgüsü: hedefler omuzla birlikte taşınır
+  let bilek = null; // sağ elin ön kola göre dönüşü (ön kol burulmayı üstlenmeden önce)
   const fark = (j, k) => bilgi[j].a.clone().sub(bilgi[k].a);
   for (const [bas, yan, but] of [[5, "l", [[.18, -1, .4], [.05, -1, -.1]]], [11, "r", [[-.2, -1, -.3], [-.05, -1, -.3]]]]) {
     const omuz = bilgi[0].a.clone().add(fark(1, 0).applyQuaternion(G[0])).add(fark(2, 1).applyQuaternion(G[1])).add(fark(bas, 2).applyQuaternion(G[2]));
@@ -128,15 +142,23 @@ export function durus(h, p, bilgi, ofs) {
       tw.setFromAxisAngle(a, ORTA + PAY * Math.tanh(fazla / PAY));
       G[bas + 2] = G[bas + 1].clone().multiply(sapma).multiply(tw);
     }
+    if (yan === "r") {
+      if (h === HAREKET["Kılıç savun"]) {
+        const [u0, u1] = bilekUc(bilgi);
+        G[bas + 2] = G[bas + 1].clone().multiply(u0.clone().slerp(u1, THREE.MathUtils.clamp(p.s, 0, 1)));
+      }
+      bilek = G[bas + 1].clone().invert().multiply(G[bas + 2]);
+    }
     // bilek burulmasın: dönüşün bir kısmını ön kol üstlenir
     const eksen = on.clone().normalize(), fk = G[bas + 2].clone().multiply(G[bas + 1].clone().invert());
     if (fk.w < 0) fk.set(-fk.x, -fk.y, -fk.z, -fk.w);
     const burma = 2 * Math.atan2(fk.x * eksen.x + fk.y * eksen.y + fk.z * eksen.z, fk.w);
     G[bas + 1].premultiply(new THREE.Quaternion().setFromAxisAngle(eksen, burma * .6));
-    G[bas + 3] = yon(bas + 3, V(but[0])); G[bas + 4] = yon(bas + 4, V(but[1])); G[bas + 5] = new THREE.Quaternion();
+    const diz = h === HAREKET["Kılıç savun"] ? p.c : 0; // uyluk öne, baldır geriye; katsayılar iki taban da yerde kalacak biçimde
+    G[bas + 3] = yon(bas + 3, V([but[0][0], but[0][1], but[0][2] + .06 * diz])); G[bas + 4] = yon(bas + 4, V([but[1][0], but[1][1], but[1][2] - (yan === "l" ? .13 : .18) * diz])); G[bas + 5] = new THREE.Quaternion();
     if (atis) for (let j = bas + 3; j <= bas + 5; j++) G[j].premultiply(govde(.85, 0)); // bacak ve ayak da yana döner
   }
-  return { G, k: p.k.clone().normalize(), boyFarki };
+  return { G, k: p.k.clone().normalize(), boyFarki, bilek, cikis: h.cikis };
 }
 
 const mat = (color, metalness = 0) => new THREE.MeshStandardMaterial({ color, metalness, roughness: metalness ? .35 : .8 });
