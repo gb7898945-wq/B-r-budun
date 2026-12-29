@@ -14,7 +14,7 @@ Sınıflar: Ret, Düzeltme, Onay, Tekrarlanan tercih, Varsayım; ayrıca Başar�
 | KR-003 | Onay | #yüz #kol #kiriş | Ok at: onaylanan yöntem |
 | KR-004 | Başarısız deney | #omuz #ağırlık | Göğüs-kol ağırlık değişikliği |
 | KR-005 | Ret | #kol #bilek | Kılıç savun: burulma, mekanik hareket |
-| KR-006 | Düzeltme (telefon onayı bekliyor) | #omuz | Sağ omuz çukuru |
+| KR-006 | Geçersiz (yerini KR-024 aldı) | #omuz | Sağ omuz çukuru: yüzey yaması |
 | KR-007 | Başarısız deney | #ayak | Ayak bandını fazla genişletmek |
 | KR-008 | Onay | #kas | Kas sistemi şimdilik yeterli |
 | KR-009 | Ret | #kas #görünüş | Yapıştırma gibi duran kaslar |
@@ -30,9 +30,8 @@ Sınıflar: Ret, Düzeltme, Onay, Tekrarlanan tercih, Varsayım; ayrıca Başar�
 | KR-019 | Onay (açık tercih) | #süreç #dürüstlük | Önce incele; yapılmayanı yapılmış gösterme |
 | KR-020 | Onay (mevcut karar) | #görünüş #performans | Gerçekçilik ve öncelik sırası |
 | KR-021 | Varsayım | #el #kol #omuz | Beden bozulmalarına özellikle dikkat ediliyor olabilir |
-| KR-022 | Onay (açık tercih) | #süreç #teslim | ZIP yok, dosyalar ayrı teslim |
-| KR-023 | Ret | #omuz #boyun | Kılıç savun v40: boyun-omuz geçişinde çökme |
-| KR-024 | Onay (açık tercih) | #süreç #deformasyon | Bölge, komşu geçişleriyle birlikte ele alınır |
+| KR-024 | Düzeltme (telefon onayı bekliyor) | #omuz #iskelet | Köprücük kemiği |
+| KR-025 | Onay (açık tercih) | #süreç #teslim | Ayrı dosyalar + tek ZIP + klasör bağlantısı |
 
 ## El ve parmak
 ### KR-001 · İlk parmak denemesi (28.12)
@@ -99,15 +98,19 @@ Sınıflar: Ret, Düzeltme, Onay, Tekrarlanan tercih, Varsayım; ayrıca Başar�
 - Etiket: #omuz
 - Kullanıcı ne dedi: Bu düzeltmeyi istedi (kendi sözü kayıtlı değil).
 - Görevlerde bak: kolun yükseldiği hareketler (kalkan savun/vur)
+- Durum (29.12): değişti. v40 yüzey yaması v41'de kaldırıldı; yerini KR-024 aldı. Kullanıcı v40'ı omuz-boyun çökmesi nedeniyle telefonda onaylamadı (devir notu özeti).
 
-### KR-023 · Kılıç savun v40: boyun-omuz geçişinde çökme (29.12)
-- Tür: kullanıcı reddi (telefon, v40)
-- Denenen: sağ omuz çukuru çevresinde (yarıçap 0,9 dm) yumuşatmayla üretilen düzeltici biçim (KR-006).
-- Kullanıcı ne dedi: Boyun ile omuz arasındaki, omuza bağlanan geçişte çökme var; önceki çukurun azalması bunu çözmüyor (özet).
-- Sorun: bilgisayar ölçümünde siper karesinde bu hat dinlenmeye göre yaklaşık 3 cm alçalıyor; düzeltme merkezi omuzun dış ucunda. Neden çıkarımı: köprücük hareketi yok, eklemin iç-üstündeki kol ağırlıklı köşeler kol kalkınca aşağı iniyor.
-- Ders: tek çukur noktasına yumuşatma yapılmaz; yumuşatma eksik hacmi üretmez. Film aracının kamerası sağ omzu göstermiyor, esneme haritası çökmeyi ölçmüyor.
-- Etiket: #omuz #boyun
-- Görevlerde bak: kolun yükseldiği hareketler
+### KR-024 · Omuz-boyun çökmesi: gerçek köprücük kemiği (29.12, v41)
+- Tür: kullanıcının onayladığı ("başla") düzeltme; telefonda denenmedi, onaylı sayılmaz.
+- Neden: köprücük kemiği yoktu; hazır ağırlıktaki köprücük payı göğse bağlanıyordu, kol kalkınca omuz ucu aşağı ve içe gidiyordu.
+- Reddedilen/yetersiz (tekrar etme): yalnız bir duruşa yüzey yaması (v40, KR-006: orta bölümde çökme kaldı); A/B/C hacim ekleme seçenekleri (hiçbiri onaylanmadı: 12-14 cm'deki V çentiğini derinleştirdi, deltoidde yumru-çukur, C'de sıçrama); göğüs-kol ağırlığını elle değiştirmek (KR-004).
+- Uygulanan: iki yanda köprücük kemiği; kol aşağı-dikeyden 45°-140° açılırken omuz eklemi en çok 30° yükselir; dirsek hesabı yükselen eklemden yapılır. Yalnız dövüş hareketlerinde açılır.
+- İşe yarayan yöntem: köprücük payı ayrı kanal olarak taşınır, göğüs ağırlığından ayrılır (k3.js kopruDagit). Köprücük dönmezken göğüsle aynı olduğu için Dur/Yürü/Koş köşe köşe aynı kalır. Dört ağırlık yeri dolu köşeler 16 basamaklı ara kemiklere bağlanır.
+- Yalnız bilgisayarda ölçülen: Kılıç savun omuz ucu çukuru 3,7 -> 1,4 cm; Kiriş boğma 4,5 -> 1,3 cm; Ok at sağ 3,7 -> 2,2 cm; üst kol baş/gövdeye girmiyor.
+- Bilinen kalan: omuz ucunda (deltoid kökü) yakın çekimde küçük çukur-yumru görünüyor; Ok at'ta sağ kürek/koltuk altı ve boyunda bazı küçük kenarların esnemesi arttı; kürek kemiği ayrı değil. Kılıç vur dirsek esnemesi (x5,5) v40'ta da vardı.
+- Etiket: #omuz #iskelet #ağırlık
+- Kullanıcı ne dedi: "başla" (uygulama onayı).
+- Görevlerde bak: kolun yükseldiği her hareket (kalkan savun/vur, kiriş boğma), omuz ağırlığı
 
 ## Yürüme ve ayak
 ### KR-007 · Ayak parmağı geçiş bandını fazla genişletmek (28.12)
@@ -257,22 +260,15 @@ Sınıflar: Ret, Düzeltme, Onay, Tekrarlanan tercih, Varsayım; ayrıca Başar�
 - Görevlerde bak: model, doku, görünüş, hız
 - Kaynak: docs/KURALLAR.md "Oyun".
 
-### KR-022 · ZIP yok, dosyalar ayrı teslim
+### KR-025 · Teslim biçimi: ayrı dosyalar ve tek ZIP
 - Tür: açık kullanıcı kararı, 29.12
-- Denenen: güncellenen dosyaları ZIP olarak teslim etmek; yükleme (upload) bağlantısı vermek.
-- Kullanıcı ne dedi: ZIP istemiyor; her değişen dosya ayrı indirilebilir olsun, klasör yolu ve yükleme sayfasını doğrudan açan bağlantı (upload/main) verilsin (önce istenen tree/main biçimi: değişti); yüklemeyi kendisi yapacak (özet).
-- Sorun: bilinmiyor.
-- Ders: ZIP hazırlanmaz; commit ve push yapılmaz. Eski yöntem: değişti.
+- Denenen: yok (çalışma protokolü).
+- Kullanıcı ne dedi: Değişen her dosya ayrı indirilebilir ve gerçek GitHub klasör bağlantısıyla verilsin; ayrıca hepsi tek ZIP'te olsun. ZIP ayrı dosyaların yerine geçmez.
+- Sorun: yok. (Önceki rapordaki "ZIP yok" notu: değişti.)
+- Ders: her teslimde ikisi birden.
 - Etiket: #süreç #teslim
 - Görevlerde bak: her teslim
-- Kaynak: kullanıcı talimatı (29.12 hafıza düzenleme sohbeti).
-
-### KR-024 · Bölge, komşu geçişleriyle birlikte ele alınır (29.12)
-- Tür: açık kullanıcı kararı
-- Kullanıcı ne dedi: Tek noktayı düzeltip çevresindeki bozulmaları görmezden gelme (özet).
-- Ders: ana kaynak docs/KURALLAR.md "Deformasyon düzeltme".
-- Etiket: #süreç #deformasyon
-- Görevlerde bak: her deformasyon, ağırlık ve geometri işi
+- Kaynak: devir notu ve yeni sohbet talimatı (29.12).
 
 ## Çıkarımlar (onaylanmadı, kural değildir)
 
