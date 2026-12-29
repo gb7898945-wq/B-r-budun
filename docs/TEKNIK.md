@@ -40,7 +40,7 @@ Tek kaynak: DURUM.md "Belge haritası".
 Blender yalnız Claude'un kendi çalışma ortamında, ekransız (Python `bpy` paketi) kullanılabilir; kullanıcıdan istenmez (28.12 denendi, GLB çıktısı alındı; yeni oturumda yeniden kurulur). MakeHuman uygulaması ve gltf-transform plana alınmaz; MakeHuman'ın hazır ağ verisi kullanılır (docs/KARAKTER.md). Model küçültme gerekirse kodla, Blender'la ya da küçük hazır dosyayla çözülür.
 
 ## T3b. Claude ücretsiz planıyla çalışma
-- Mesaj hakkı sınırlıdır: her seferinde tek görev; onay gelince aynı sohbette sıradakine geçilir (docs/KURALLAR.md "Onay protokolü").
+- Mesaj hakkı sınırlıdır: her seferinde tek görev; onaydan sonra sıradaki görev yalnız sunulur, açık başlama onayı olmadan yapılmaz (docs/KURALLAR.md "Onay protokolü").
 - Yalnız gereken dosyalar gönderilir; bütün depo zip'i gerekmedikçe yüklenmez.
 - Kod dosyaları küçük tutulur  (T0), yalnız değişen dosya verilir.
 - Hak azalınca "kapat" yazılır (docs/KURALLAR.md "Teslim").
