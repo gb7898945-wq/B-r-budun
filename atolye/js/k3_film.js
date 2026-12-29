@@ -14,7 +14,7 @@ export function filmKur(k) {
     const { ag, ilk } = k.parca();
     ag.updateMatrixWorld(true); ag.skeleton.update();
     const g = ag.geometry, n = g.attributes.position.count, simdi = new Float32Array(n * 3), oran = new Float32Array(n).fill(1);
-    for (let i = 0; i < n; i++) { v.fromBufferAttribute(g.attributes.position, i); ag.applyBoneTransform(i, v); v.toArray(simdi, i * 3); }
+    for (let i = 0; i < n; i++) { ag.getVertexPosition(i, v); v.toArray(simdi, i * 3); } // biçim hedefi (omuz düzeltmesi) dahil
     const P = ilk.attributes.position.array, dizin = g.index ? g.index.array : null, m = dizin ? dizin.length : n;
     for (let t = 0; t < m; t += 3) for (let e = 0; e < 3; e++) {
       const a = dizin ? dizin[t + e] : t + e, b = dizin ? dizin[t + (e + 1) % 3] : t + (e + 1) % 3;

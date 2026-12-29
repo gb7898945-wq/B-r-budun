@@ -4,7 +4,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { HAREKET, OK_YERI, silahlar, yaylar, durus, silahKoy } from "./k3_dovus.js?v=18";
 import { kolAgirlik, parmakKur } from "./k3_parmak.js?v=9";
 import { teshisKur, teshisPaneli } from "./k3_teshis.js?v=1";
-import { filmKur, filmPaneli } from "./k3_film.js?v=1";
+import { filmKur, filmPaneli } from "./k3_film.js?v=2";
 import { k3Kopru } from "./atolye_karisim0.js?v=7";
 const { temel, P, vi, govde, gozler, kisi, $, cizer, sahne } = k3Kopru;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -114,6 +114,94 @@ function koltukYumusat(dizin, no, ag4, yaricap, tur, yerler = [[1.85, 4.85, 0.3]
     ilk4.forEach(([x, b], n) => { no[i * 4 + n] = b; ag4[i * 4 + n] = x / top; });
   });
 }
+// Kolun burulması eklemde toplanmaz, kemik boyunca dağılır
+function burguDagit() {
+  [12, 6, 11, 5].forEach((on, n) => {
+    const q = kemik[on].quaternion, a = bilgi[on + 1].a.clone().sub(bilgi[on].a).normalize();
+    const t = a.dot(V(q.x, q.y, q.z)), b = burgu[n].quaternion.set(a.x * t, a.y * t, a.z * t, q.w).normalize();
+    q.multiply(b.clone().invert());
+  });
+}
+// Kılıç savun: kalkık sağ omzun üstündeki çukur için düzeltici biçim.
+// Neden: köprücük kemiği yok; omuz üstü göğüs ve üst kol arasında paylaşılır, kol kalkınca içeri çöker.
+// Siper duruşunda yüzey bir kez yumuşatılır, fark dinlenme uzayına geri çevrilip biçim hedefi olarak saklanır.
+// Kemik ve ağırlık değişmez; etkisi yalnız siper payı kadar açılır (adim).
+const CUKUR = [[-1.879, 5.647, 0.088], [-1.831, 5.638, -0.091], [-1.664, 5.589, -0.236]]; // çukurun köşeleri (temel beden)
+const CUKUR_YARICAP = 0.9, CUKUR_TUR = 12, CUKUR_ADIM = 0.55;
+function omuzDuzelt() {
+  const g = ag.geometry, n = vi.length, dizin = g.index;
+  // siper duruşu
+  const s = HAREKET["Kılıç savun"].siper, p = { ...s };
+  for (const a of ["r", "l", "rp", "lp", "k", "rt", "lt"]) p[a] = V(...s[a]);
+  const { G } = durus(HAREKET["Kılıç savun"], p, bilgi, null);
+  bilgi.forEach((b, i) => kemik[i].quaternion.copy(b.ust >= 0 ? G[b.ust].clone().invert().multiply(G[i]) : G[i]));
+  burguDagit();
+  ag.updateMatrixWorld(true); ag.skeleton.update();
+  // köşe başına deri matrisi ve siperdeki yeri
+  const K = g.attributes.skinIndex, W = g.attributes.skinWeight, B = ag.skeleton.boneMatrices, m3 = new THREE.Matrix3(), M = new THREE.Matrix4(), T = new THREE.Matrix4();
+  const M3 = [], poz = [];
+  for (let i = 0; i < n; i++) {
+    const e = new Array(16).fill(0);
+    for (let k = 0; k < 4; k++) { const w = W.getComponent(i, k), j = K.getComponent(i, k); if (w) for (let c = 0; c < 16; c++) e[c] += w * B[j * 16 + c]; }
+    M.fromArray(e).premultiply(ag.bindMatrixInverse).multiply(T.copy(ag.bindMatrix));
+    M3.push(new THREE.Matrix3().setFromMatrix4(M));
+    poz.push(V(0, 0, 0).fromBufferAttribute(g.attributes.position, i).applyMatrix4(M));
+  }
+  // dikiş köşeleri tek sayılır
+  const anahtar = new Map(), grup = [];
+  for (let i = 0; i < n; i++) {
+    const a = [0, 1, 2].map((e) => Math.round(temel[vi[i] * 3 + e] * 1000)).join();
+    if (!anahtar.has(a)) anahtar.set(a, i);
+    grup.push(anahtar.get(a));
+  }
+  const komsu = new Map(), ucgen = [];
+  const ekle = (a, b) => { if (a === b) return; if (!komsu.has(a)) komsu.set(a, new Set()); komsu.get(a).add(b); };
+  for (let t = 0; t < (dizin ? dizin.count : n); t += 3) {
+    const u = [0, 1, 2].map((e) => (dizin ? dizin.getX(t + e) : t + e)), a = u.map((i) => grup[i]);
+    ucgen.push(a);
+    for (let e = 0; e < 3; e++) { ekle(a[e], a[(e + 1) % 3]); ekle(a[(e + 1) % 3], a[e]); }
+  }
+  const merkez = V(0, 0, 0);
+  for (const c of CUKUR) {
+    let en = Infinity, iyi = 0;
+    for (const i of komsu.keys()) { const k = vi[i] * 3, u = (temel[k] - c[0]) ** 2 + (temel[k + 1] - c[1]) ** 2 + (temel[k + 2] - c[2]) ** 2; if (u < en) { en = u; iyi = i; } }
+    merkez.addScaledVector(poz[iyi], 1 / CUKUR.length);
+  }
+  const pay = new Map();
+  for (const i of komsu.keys()) { const y = 1 - THREE.MathUtils.smoothstep(poz[i].distanceTo(merkez), CUKUR_YARICAP * 0.45, CUKUR_YARICAP); if (y > 0) pay.set(i, y); }
+  let yeni = poz.slice();
+  for (let t = 0; t < CUKUR_TUR; t++) {
+    const sonraki = yeni.slice();
+    for (const [i, y] of pay) {
+      const ort = V(0, 0, 0), l = komsu.get(i);
+      for (const j of l) ort.addScaledVector(yeni[j], 1 / l.size);
+      sonraki[i] = yeni[i].clone().lerp(ort, CUKUR_ADIM * y);
+    }
+    yeni = sonraki;
+  }
+  // yumuşatılmış yüzeyin normalleri (ışık da düzelsin)
+  const nor = new Map();
+  for (const [a, b, c] of ucgen) {
+    if (!pay.has(a) && !pay.has(b) && !pay.has(c)) continue;
+    const f = yeni[b].clone().sub(yeni[a]).cross(yeni[c].clone().sub(yeni[a]));
+    for (const i of [a, b, c]) if (pay.has(i)) { if (!nor.has(i)) nor.set(i, V(0, 0, 0)); nor.get(i).add(f); }
+  }
+  const dp = new Float32Array(n * 3), dn = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const y = pay.get(grup[i]);
+    if (!y) continue;
+    m3.copy(M3[i]).invert();
+    yeni[grup[i]].clone().sub(poz[i]).applyMatrix3(m3).toArray(dp, i * 3);
+    const eski = V(0, 0, 0).fromBufferAttribute(g.attributes.normal, i);
+    nor.get(grup[i]).normalize().applyMatrix3(m3).normalize().sub(eski).multiplyScalar(y).toArray(dn, i * 3);
+  }
+  g.morphTargetsRelative = true;
+  g.morphAttributes.position = [new THREE.BufferAttribute(dp, 3)];
+  g.morphAttributes.normal = [new THREE.BufferAttribute(dn, 3)];
+  ag.updateMorphTargets();
+  kemik.forEach((k) => k.quaternion.identity()); burgu.forEach((b) => b.quaternion.identity());
+  ag.updateMatrixWorld(true);
+}
 function bagla() {
   birak();
   bilgi = KEMIKLER.map(([, ust, a, b, r, k, c]) => ({ ust, a: tasi(a), b: tasi(b), r, k: bul(k), c: bul(c), G: new THREE.Quaternion() }));
@@ -176,6 +264,7 @@ function bagla() {
   kisi.add(ag); kisi.updateMatrixWorld(true);
   ag.bind(new THREE.Skeleton([...kemik, ...parmak, ...burgu, ...eller.flatMap((e) => e.kemikler)]));
   elOran = [-1, -1];
+  omuzDuzelt();
   kemik[4].add(gozler); gozler.position.copy(bilgi[4].a).negate();
   govde.visible = false;
   // Kol ve bacak: bedenin dinlenme duruşu kaynağınkine hizalanır (A duruşu farkı)
@@ -236,8 +325,11 @@ function adim(dt) {
   // Dövüş duruşu: hareket bitince yumuşakça durma hareketine döner
   if (hamle) { hamleT += dt; if (hamleT > hamle.a[hamle.a.length - 1][0] + 0.3) hamle = null; }
   karisim += ((hamle ? 1 : 0) - karisim) * Math.min(1, dt * ((!hamle && son?.cikis) || 9)); // cikis: harekete özel, daha yumuşak iniş
-  if (hamle) son = durus(hamle, yay.adim(hamle, hamleT, dt), bilgi, hamle.silah.includes("ok") ? ofs : null);
-  else if (karisim <= 0.01) son = null;
+  if (hamle) {
+    const p = yay.adim(hamle, hamleT, dt);
+    son = durus(hamle, p, bilgi, hamle.silah.includes("ok") ? ofs : null);
+    son.siper = p.s; // yalnız Kılıç savun'da sıfırdan büyür
+  } else if (karisim <= 0.01) son = null;
   bilgi.forEach((b, i) => {
     if (son) b.son = son.G[i];
     if (b.son && karisim > 0.01) b.G.slerp(b.son, karisim);
@@ -264,12 +356,9 @@ function adim(dt) {
   if (oncekiZ && oncekiZ.n === n) zemin.position.z = (zemin.position.z + Math.min(0, ayak[n].z - oncekiZ.z)) % 2;
   oncekiZ = { n, z: ayak[n].z };
   window.k3Olcum = Math.min(...[10, 16].flatMap(tabanlar)) - zemin.position.y; // ölçüm: taban-zemin (dm)
-  // Kolun burulması eklemde toplanmaz, kemik boyunca dağılır
-  [12, 6, 11, 5].forEach((on, n) => {
-    const q = kemik[on].quaternion, a = bilgi[on + 1].a.clone().sub(bilgi[on].a).normalize();
-    const t = a.dot(V(q.x, q.y, q.z)), b = burgu[n].quaternion.set(a.x * t, a.y * t, a.z * t, q.w).normalize();
-    q.multiply(b.clone().invert());
-  });
+  burguDagit();
+  // Omuz düzeltici biçimi siper payı kadar açılır; diğer hareketlerde sıfır kalır
+  ag.morphTargetInfluences[0] = son ? THREE.MathUtils.clamp(son.siper, 0, 1) * THREE.MathUtils.clamp(karisim, 0, 1) : 0;
   // Parmaklar: gevşek el ya da yumruk; elde eşya varsa sapa sarılır
   eller.forEach((el, n) => {
     const hedef = hamle ? hamle.el[n] : 0.12 + 0.25 * THREE.MathUtils.clamp((hiz - 1.5) / 2, 0, 1);
