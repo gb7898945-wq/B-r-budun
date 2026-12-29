@@ -5,20 +5,28 @@ Börü Budun: Göktürk döneminde geçen 3B, tek oyunculu, açık dünya oyunu 
 Depo: https://github.com/gb7898945-wq/B-r-budun (mevcut kodun üzerine devam edilir).
 **Kullanıcının bilgisayarı ve klavyesi yok:** yazma, yükleme ve deneme yalnız telefondan (test telefonu Samsung Galaxy A16), Claude ücretsiz planıyla.
 
-## Güncel aşama (29.12.2026)
+## Güncel aşama (28.12.2026)
 - Aşama 1 bitti. Aşama 2 sürüyor (docs/PLAN.md). Karakter işi K sırasıyla yürüyor (docs/KARAKTER.md): K1, K2 onaylı; **K3 sürüyor**.
 - K3'te onaylanan hareketler: Dur, Yürü, Koş, Koş -> Dur, Kılıç vur, Ok at.
 - Bilinen eksikler: haydut yapıların içinden geçebiliyor; 600 m'deki dört gözcü noktası yok (2.3); kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride); dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
 
 ## Aktif görev
-- [~] **K3: Kılıç savun / omuz-boyun çökmesi** - köprücük kemiği eklendi, telefon testi bekliyor (?v=41): https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
-- v40 (yüzey yaması) onaylanmadı ve kaldırıldı. Kayıt: docs/KARARLAR.md KR-024.
-- Telefonda bakılacak: Kılıç savun, Ok at, Kılıç vur (omuz üstü, omuz ucu, boyun kökü, koltuk altı); Ok at'ta elin yanağa değişi; akıcılık.
-- Doğrulanan (yalnız bilgisayar tarayıcısı): üç harekette omuz üstü çökmesi azaldı; Dur/Yürü/Koş köşe köşe aynı; üst kol baş/gövdeye girmiyor; kadın bedende hata yok. A16'da denenmedi, FPS ve açılış süresi ölçülmedi.
-- Bilinen kalan: omuz ucunda küçük çukur-yumru; Ok at'ta sağ kürek çevresinde esneme biraz arttı; köprücük diğer dövüş hareketlerini de etkiler (Kılıç vur onaylı hâlinden farklı görünür).
+- [~] **K3: Kılıç savun / omuz-boyun çökmesi** - köprücük kemiği eklendi, telefon testi bekliyor (?v=43): https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
+- Kayıt: docs/KARARLAR.md KR-025. Telefonda: Kılıç savun, Ok at, Kılıç vur (omuz üstü, omuz ucu, boyun kökü, koltuk altı), Ok at'ta elin yanağa değişi, akıcılık.
+- Doğrulanan (yalnız bilgisayar tarayıcısı): çökme azaldı; Dur/Yürü/Koş köşe köşe aynı; üst kol baş/gövdeye girmiyor. A16'da denenmedi; FPS ve açılış süresi ölçülmedi.
+- Bilinen kalan: omuz ucunda küçük çukur-yumru; Ok at'ta sağ kürek çevresinde esneme biraz arttı; köprücük onaylı Kılıç vur ve Ok at'ın görünüşünü de değiştirir.
 - Dosyalar: atolye/js/k3.js, k3_dovus.js, k3_parmak.js, k3_film.js, karakter-atolyesi-k3.html.
 
+### Bekleyen (ayrı görev)
+- [~] **Film aracı v4: ZIP indir** - onay bekliyor. Kareler tek tek (klasörlü) + toplu sayfalar tek ZIP'te. Yalnız paketleme; film aracı kodu beden ve hareketi değiştirmez. Bilgisayarda (başsız tarayıcı) denendi; A16'da denenmedi. Dosyalar: atolye/js/k3_film.js, k3.js, karakter-atolyesi-k3.html (şimdi ?v=43 ile yüklenir). Geri dönüş: atolye/js/k3.js içinde `k3_film.js?v=5` yerine `k3_film_v3_yedek.js?v=1`.
+
+### Kılıç savun geçmişi
+- v38 reddedildi: ön kol burulması, mekanik hareket (docs/KARARLAR.md "Kılıç savun").
+- v39: bilek dönüşü kısa yoldan; kaldırma, darbeyi karşılama, gevşeme, iniş; hafif gövde ve diz katkısı; daha yumuşak çıkış.
+- v40 (onaylanmadı, yaması kaldırıldı): kalkık sağ omzun üstündeki çukur için yalnız bu harekette açılan düzeltici biçim (docs/KARARLAR.md "Kılıç savun: sağ omuz çukuru").
+
 ## Son onaylanan görev
+- [x] Film + esneme aracı v3 (6 açı, boyun-omuz sabit yakın çekimi) - 29.12, telefonda çalıştı, bütün açılardan görüntü alındı. Kılıç savun'un onayı DEĞİLDİR.
 - [x] K3: Ok at (Türk usulü) - 29.12, A16, v38. Gövde/kalça/bacak/ayak yana dönüşü, kiriş elinin yanağa yaklaşması (yüze girmeden), sağ dirsek/omuz (pazı katlanması gidermiş), kiriş çizgisinin üst kısmı (göz hizasından geçmeden) - hepsi onaylandı. Ayrıntı: docs/KARARLAR.md "Ok at: gövde dönüşü, yanak teması, dirsek, kiriş".
 
 ## Sıradaki görev
