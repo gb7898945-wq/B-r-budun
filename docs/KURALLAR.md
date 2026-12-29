@@ -39,7 +39,7 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 - Tek düzeltmeden genel tercih çıkarılmaz. Tekrarlanan geri bildirimden çıkan tercih "Varsayım" diye yazılır; kullanıcı açıkça onaylarsa doğrulanmış tercih olur. Onaysız varsayım kurala dönüşmez.
 
 ## Çalışma
-- ZIP hazırlanmaz. Değişen her dosya ayrı ayrı indirilebilir verilir; yanında dosya adı, depodaki tam klasör yolu ve klasörün yükleme sayfasını doğrudan açan GitHub bağlantısı yazılır: https://github.com/gb7898945-wq/B-r-budun/upload/main/<klasör> (ana klasör için sonda klasör yok). Yüklemeyi kullanıcı yapar; Claude commit ya da push yapmaz (KR-022). Silinecek dosya varsa silme bağlantısını da ver: https://github.com/gb7898945-wq/B-r-budun/delete/main/<dosya yolu>.
+- Değişen her dosya ayrı ayrı indirilebilir verilir, ayrıca hepsi tek ZIP'te sunulur (ZIP ayrı dosyaların yerine geçmez); yanında dosya adı, depodaki tam klasör yolu ve klasörün yükleme sayfasını doğrudan açan GitHub bağlantısı yazılır: https://github.com/gb7898945-wq/B-r-budun/upload/main/<klasör> (ana klasör için sonda klasör yok). Yüklemeyi kullanıcı yapar; Claude commit ya da push yapmaz (KR-022, KR-026). Silinecek dosya varsa silme bağlantısını da ver: https://github.com/gb7898945-wq/B-r-budun/delete/main/<dosya yolu>.
 - Kısa, Türkçe, adım adım anlat. Gerekenleri tek mesajda iste; görmediğin içeriği tahmin etme.
 - Kodlamadan önce en fazla 5 maddeyle "bitince ne görülecek" ve ilgili KR numaralarını yaz. Belgede olmayan görsel ya da mekanik ayrıntı gerekiyorsa en fazla 3 soru sor; cevabı docs/GORSEL.md veya docs/MEKANIK.md'ye ekle.
 - Çalışan şeyler bozulmaz. Başka dosyanın kullandığı fonksiyon adları değiştirilmez.

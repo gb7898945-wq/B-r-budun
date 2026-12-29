@@ -14,7 +14,7 @@ Sınıflar: Ret, Düzeltme, Onay, Tekrarlanan tercih, Varsayım; ayrıca Başar�
 | KR-003 | Onay | #yüz #kol #kiriş | Ok at: onaylanan yöntem |
 | KR-004 | Başarısız deney | #omuz #ağırlık | Göğüs-kol ağırlık değişikliği |
 | KR-005 | Ret | #kol #bilek | Kılıç savun: burulma, mekanik hareket |
-| KR-006 | Geçersiz (yerini KR-024 aldı) | #omuz | Sağ omuz çukuru: yüzey yaması |
+| KR-006 | Geçersiz (yerini KR-025 aldı) | #omuz | Sağ omuz çukuru: yüzey yaması |
 | KR-007 | Başarısız deney | #ayak | Ayak bandını fazla genişletmek |
 | KR-008 | Onay | #kas | Kas sistemi şimdilik yeterli |
 | KR-009 | Ret | #kas #görünüş | Yapıştırma gibi duran kaslar |
@@ -30,8 +30,12 @@ Sınıflar: Ret, Düzeltme, Onay, Tekrarlanan tercih, Varsayım; ayrıca Başar�
 | KR-019 | Onay (açık tercih) | #süreç #dürüstlük | Önce incele; yapılmayanı yapılmış gösterme |
 | KR-020 | Onay (mevcut karar) | #görünüş #performans | Gerçekçilik ve öncelik sırası |
 | KR-021 | Varsayım | #el #kol #omuz | Beden bozulmalarına özellikle dikkat ediliyor olabilir |
-| KR-024 | Düzeltme (telefon onayı bekliyor) | #omuz #iskelet | Köprücük kemiği |
-| KR-025 | Onay (açık tercih) | #süreç #teslim | Ayrı dosyalar + tek ZIP + klasör bağlantısı |
+| KR-022 | Değişti (KR-026) | #süreç #teslim | ZIP yok, dosyalar ayrı teslim |
+| KR-023 | Ret | #omuz #boyun | Kılıç savun v40: boyun-omuz geçişinde çökme |
+| KR-024 | Onay (açık tercih) | #süreç #deformasyon | Bölge, komşu geçişleriyle birlikte ele alınır |
+| KR-025 | Düzeltme (telefon onayı bekliyor) | #omuz #iskelet | Köprücük kemiği |
+| KR-026 | Onay (açık tercih) | #süreç #teslim | Ayrı dosyalar ve ayrıca tek ZIP |
+| KR-027 | Kanıtlanmış hata (giderildi) | #süreç #sürüm | Eski paket üzerinde çalışma |
 
 ## El ve parmak
 ### KR-001 · İlk parmak denemesi (28.12)
@@ -98,19 +102,28 @@ Sınıflar: Ret, Düzeltme, Onay, Tekrarlanan tercih, Varsayım; ayrıca Başar�
 - Etiket: #omuz
 - Kullanıcı ne dedi: Bu düzeltmeyi istedi (kendi sözü kayıtlı değil).
 - Görevlerde bak: kolun yükseldiği hareketler (kalkan savun/vur)
-- Durum (29.12): değişti. v40 yüzey yaması v41'de kaldırıldı; yerini KR-024 aldı. Kullanıcı v40'ı omuz-boyun çökmesi nedeniyle telefonda onaylamadı (devir notu özeti).
+- Durum (29.12): değişti. v40 telefonda onaylanmadı (KR-023); yama v43'te kaldırıldı, yerini KR-025 aldı.
 
-### KR-024 · Omuz-boyun çökmesi: gerçek köprücük kemiği (29.12, v41)
+### KR-023 · Kılıç savun v40: boyun-omuz geçişinde çökme (29.12)
+- Tür: kullanıcı reddi (telefon, v40)
+- Denenen: sağ omuz çukuru çevresinde (yarıçap 0,9 dm) yumuşatmayla üretilen düzeltici biçim (KR-006).
+- Kullanıcı ne dedi: Boyun ile omuz arasındaki, omuza bağlanan geçişte çökme var; önceki çukurun azalması bunu çözmüyor (özet).
+- Sorun: bilgisayar ölçümünde siper karesinde bu hat dinlenmeye göre yaklaşık 3 cm alçalıyor; düzeltme merkezi omuzun dış ucunda. Neden çıkarımı: köprücük hareketi yok, eklemin iç-üstündeki kol ağırlıklı köşeler kol kalkınca aşağı iniyor.
+- Ders: tek çukur noktasına yumuşatma yapılmaz; yumuşatma eksik hacmi üretmez. Film aracının kamerası sağ omzu göstermiyor, esneme haritası çökmeyi ölçmüyor.
+- Etiket: #omuz #boyun
+- Görevlerde bak: kolun yükseldiği hareketler
+
+### KR-025 · Omuz-boyun çökmesi: gerçek köprücük kemiği (29.12, v43)
 - Tür: kullanıcının onayladığı ("başla") düzeltme; telefonda denenmedi, onaylı sayılmaz.
 - Neden: köprücük kemiği yoktu; hazır ağırlıktaki köprücük payı göğse bağlanıyordu, kol kalkınca omuz ucu aşağı ve içe gidiyordu.
-- Reddedilen/yetersiz (tekrar etme): yalnız bir duruşa yüzey yaması (v40, KR-006: orta bölümde çökme kaldı); A/B/C hacim ekleme seçenekleri (hiçbiri onaylanmadı: 12-14 cm'deki V çentiğini derinleştirdi, deltoidde yumru-çukur, C'de sıçrama); göğüs-kol ağırlığını elle değiştirmek (KR-004).
+- Tekrar etme: tek duruşa yüzey yaması (KR-006, KR-023); A/B/C hacim ekleme (onaylanmadı: V çentiği derinleşti, deltoidde yumru-çukur); göğüs-kol ağırlığını elle değiştirmek (KR-004).
 - Uygulanan: iki yanda köprücük kemiği; kol aşağı-dikeyden 45°-140° açılırken omuz eklemi en çok 30° yükselir; dirsek hesabı yükselen eklemden yapılır. Yalnız dövüş hareketlerinde açılır.
 - İşe yarayan yöntem: köprücük payı ayrı kanal olarak taşınır, göğüs ağırlığından ayrılır (k3.js kopruDagit). Köprücük dönmezken göğüsle aynı olduğu için Dur/Yürü/Koş köşe köşe aynı kalır. Dört ağırlık yeri dolu köşeler 16 basamaklı ara kemiklere bağlanır.
 - Yalnız bilgisayarda ölçülen: Kılıç savun omuz ucu çukuru 3,7 -> 1,4 cm; Kiriş boğma 4,5 -> 1,3 cm; Ok at sağ 3,7 -> 2,2 cm; üst kol baş/gövdeye girmiyor.
-- Bilinen kalan: omuz ucunda (deltoid kökü) yakın çekimde küçük çukur-yumru görünüyor; Ok at'ta sağ kürek/koltuk altı ve boyunda bazı küçük kenarların esnemesi arttı; kürek kemiği ayrı değil. Kılıç vur dirsek esnemesi (x5,5) v40'ta da vardı.
+- Bilinen kalan: omuz ucunda (deltoid kökü) yakın çekimde küçük çukur-yumru; Ok at'ta sağ kürek/koltuk altı ve boyunda bazı küçük kenarların esnemesi arttı (KR-024 madde 3-5 açısından telefonda bakılmalı); kürek kemiği ayrı değil. Kılıç vur dirsek esnemesi v40'ta da vardı.
 - Etiket: #omuz #iskelet #ağırlık
 - Kullanıcı ne dedi: "başla" (uygulama onayı).
-- Görevlerde bak: kolun yükseldiği her hareket (kalkan savun/vur, kiriş boğma), omuz ağırlığı
+- Görevlerde bak: kolun yükseldiği her hareket, omuz ağırlığı
 
 ## Yürüme ve ayak
 ### KR-007 · Ayak parmağı geçiş bandını fazla genişletmek (28.12)
@@ -260,15 +273,23 @@ Sınıflar: Ret, Düzeltme, Onay, Tekrarlanan tercih, Varsayım; ayrıca Başar�
 - Görevlerde bak: model, doku, görünüş, hız
 - Kaynak: docs/KURALLAR.md "Oyun".
 
-### KR-025 · Teslim biçimi: ayrı dosyalar ve tek ZIP
+### KR-022 · ZIP yok, dosyalar ayrı teslim
 - Tür: açık kullanıcı kararı, 29.12
-- Denenen: yok (çalışma protokolü).
-- Kullanıcı ne dedi: Değişen her dosya ayrı indirilebilir ve gerçek GitHub klasör bağlantısıyla verilsin; ayrıca hepsi tek ZIP'te olsun. ZIP ayrı dosyaların yerine geçmez.
-- Sorun: yok. (Önceki rapordaki "ZIP yok" notu: değişti.)
-- Ders: her teslimde ikisi birden.
+- Denenen: güncellenen dosyaları ZIP olarak teslim etmek; yükleme (upload) bağlantısı vermek.
+- Kullanıcı ne dedi: ZIP istemiyor; her değişen dosya ayrı indirilebilir olsun, klasör yolu ve yükleme sayfasını doğrudan açan bağlantı (upload/main) verilsin (önce istenen tree/main biçimi: değişti); yüklemeyi kendisi yapacak (özet).
+- Sorun: bilinmiyor.
+- Ders: ZIP hazırlanmaz; commit ve push yapılmaz. Eski yöntem: değişti.
 - Etiket: #süreç #teslim
 - Görevlerde bak: her teslim
-- Kaynak: devir notu ve yeni sohbet talimatı (29.12).
+- Kaynak: kullanıcı talimatı (29.12 hafıza düzenleme sohbeti).
+- Durum (29.12, sonraki talimat): ZIP kısmı değişti, bkz. KR-026. Ayrı dosya, bağlantı ve commit/push yapmama geçerli.
+
+### KR-024 · Bölge, komşu geçişleriyle birlikte ele alınır (29.12)
+- Tür: açık kullanıcı kararı
+- Kullanıcı ne dedi: Tek noktayı düzeltip çevresindeki bozulmaları görmezden gelme (özet).
+- Ders: ana kaynak docs/KURALLAR.md "Deformasyon düzeltme".
+- Etiket: #süreç #deformasyon
+- Görevlerde bak: her deformasyon, ağırlık ve geometri işi
 
 ## Çıkarımlar (onaylanmadı, kural değildir)
 
@@ -281,3 +302,21 @@ Sınıflar: Ret, Düzeltme, Onay, Tekrarlanan tercih, Varsayım; ayrıca Başar�
 - Etiket: #el #kol #omuz
 - Görevlerde bak: hareket ve beden işleri
 - Kaynak: bu belgedeki kayıtlar.
+
+### KR-026 · Teslim biçimi: ayrı dosyalar ve ayrıca tek ZIP (29.12)
+- Tür: açık kullanıcı kararı
+- Kullanıcı ne dedi: Değişen her dosya ayrı indirilebilir ve gerçek GitHub klasör bağlantısıyla verilsin; ayrıca tamamı tek ZIP'te olsun. ZIP ayrı dosyaların yerine geçmez (devir notu).
+- Ders: KR-022'nin "ZIP hazırlanmaz" kısmı değişti.
+- Etiket: #süreç #teslim
+- Görevlerde bak: her teslim
+- Kaynak: devir notu ve yeni sohbet talimatı (29.12).
+
+### KR-027 · Çalışmaya başlamadan paketin güncelliği doğrulanır (29.12)
+- Tür: kanıtlanmış hata (giderildi)
+- Denenen: v41, devir paketindeki eski hafıza ZIP'i (Film v3 öncesi, KR-021'de biten kayıtlar) üzerinde yapıldı.
+- Kullanıcı ne dedi: İşlemler yeni ZIP'e (B-r-budun-main_19) yapılacaktı (özet).
+- Sorun: v41 dosyaları yüklenseydi Film v4 ve KR-022/023/024 kaybolurdu. Belirti vardı: rapor KR-022/023'ten söz ediyordu, pakette yoktu.
+- Ders: raporun andığı kayıt ya da sürüm pakette yoksa koda başlamadan güncel ZIP istenir.
+- Etiket: #süreç #sürüm
+- Görevlerde bak: yeni sohbette devralınan her iş
+
