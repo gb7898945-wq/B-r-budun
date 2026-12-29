@@ -4,7 +4,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { HAREKET, OK_YERI, silahlar, yaylar, durus, silahKoy } from "./k3_dovus.js?v=18";
 import { kolAgirlik, parmakKur } from "./k3_parmak.js?v=9";
 import { teshisKur, teshisPaneli } from "./k3_teshis.js?v=1";
-import { filmKur, filmPaneli } from "./k3_film.js?v=2";
+import { filmKur, filmPaneli } from "./k3_film.js?v=3";
 import { k3Kopru } from "./atolye_karisim0.js?v=7";
 const { temel, P, vi, govde, gozler, kisi, $, cizer, sahne } = k3Kopru;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -419,8 +419,9 @@ td.textContent = "📷 Teşhis görüntüsü"; td.style.cssText = "padding:6px 8
 td.onclick = () => teshisPaneli(cek);
 cubuk.append(td);
 
+const HAREKET_SURUM = 40; // görüntülere yazılır; yalnız hareket ya da beden değişince artar
 const film = filmKur({
-  cizer, sahne, kisi, hareketler: HAREKET, adim,
+  cizer, sahne, kisi, hareketler: HAREKET, adim, surum: HAREKET_SURUM,
   baslat(ne) { cekimde = true; birak(); if (typeof ne === "number") oyna(ne); else { oyna(0); adim(1); vur(ne); } },
   dur: () => oyna(0),
   bitir() { birak(); cekimde = false; },
