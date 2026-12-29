@@ -31,6 +31,8 @@ Sınıflar: Ret, Düzeltme, Onay, Tekrarlanan tercih, Varsayım; ayrıca Başar�
 | KR-020 | Onay (mevcut karar) | #görünüş #performans | Gerçekçilik ve öncelik sırası |
 | KR-021 | Varsayım | #el #kol #omuz | Beden bozulmalarına özellikle dikkat ediliyor olabilir |
 | KR-022 | Onay (açık tercih) | #süreç #teslim | ZIP yok, dosyalar ayrı teslim |
+| KR-023 | Ret | #omuz #boyun | Kılıç savun v40: boyun-omuz geçişinde çökme |
+| KR-024 | Onay (açık tercih) | #süreç #deformasyon | Bölge, komşu geçişleriyle birlikte ele alınır |
 
 ## El ve parmak
 ### KR-001 · İlk parmak denemesi (28.12)
@@ -97,6 +99,15 @@ Sınıflar: Ret, Düzeltme, Onay, Tekrarlanan tercih, Varsayım; ayrıca Başar�
 - Etiket: #omuz
 - Kullanıcı ne dedi: Bu düzeltmeyi istedi (kendi sözü kayıtlı değil).
 - Görevlerde bak: kolun yükseldiği hareketler (kalkan savun/vur)
+
+### KR-023 · Kılıç savun v40: boyun-omuz geçişinde çökme (29.12)
+- Tür: kullanıcı reddi (telefon, v40)
+- Denenen: sağ omuz çukuru çevresinde (yarıçap 0,9 dm) yumuşatmayla üretilen düzeltici biçim (KR-006).
+- Kullanıcı ne dedi: Boyun ile omuz arasındaki, omuza bağlanan geçişte çökme var; önceki çukurun azalması bunu çözmüyor (özet).
+- Sorun: bilgisayar ölçümünde siper karesinde bu hat dinlenmeye göre yaklaşık 3 cm alçalıyor; düzeltme merkezi omuzun dış ucunda. Neden çıkarımı: köprücük hareketi yok, eklemin iç-üstündeki kol ağırlıklı köşeler kol kalkınca aşağı iniyor.
+- Ders: tek çukur noktasına yumuşatma yapılmaz; yumuşatma eksik hacmi üretmez. Film aracının kamerası sağ omzu göstermiyor, esneme haritası çökmeyi ölçmüyor.
+- Etiket: #omuz #boyun
+- Görevlerde bak: kolun yükseldiği hareketler
 
 ## Yürüme ve ayak
 ### KR-007 · Ayak parmağı geçiş bandını fazla genişletmek (28.12)
@@ -255,6 +266,13 @@ Sınıflar: Ret, Düzeltme, Onay, Tekrarlanan tercih, Varsayım; ayrıca Başar�
 - Etiket: #süreç #teslim
 - Görevlerde bak: her teslim
 - Kaynak: kullanıcı talimatı (29.12 hafıza düzenleme sohbeti).
+
+### KR-024 · Bölge, komşu geçişleriyle birlikte ele alınır (29.12)
+- Tür: açık kullanıcı kararı
+- Kullanıcı ne dedi: Tek noktayı düzeltip çevresindeki bozulmaları görmezden gelme (özet).
+- Ders: ana kaynak docs/KURALLAR.md "Deformasyon düzeltme".
+- Etiket: #süreç #deformasyon
+- Görevlerde bak: her deformasyon, ağırlık ve geometri işi
 
 ## Çıkarımlar (onaylanmadı, kural değildir)
 
