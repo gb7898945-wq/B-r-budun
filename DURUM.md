@@ -11,7 +11,7 @@ Depo: https://github.com/gb7898945-wq/B-r-budun (mevcut kodun üzerine devam edi
 - Bilinen eksikler: haydut yapıların içinden geçebiliyor; 600 m'deki dört gözcü noktası yok (2.3); kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride); dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
 
 ## Aktif görev
-- [~] **K3: Kılıç savun** - sağ omuz çukuru giderildi, telefon onayı bekliyor (?v=40): https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
+- [~] **K3: Kılıç savun** - v40 telefonda onaylanmadı: boyun-omuz geçişinde çökme (KR-023). Teşhis ve plan sunuldu, kod için kullanıcı onayı bekliyor: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
 - v38 reddedildi: ön kol burulması, mekanik hareket (docs/KARARLAR.md "Kılıç savun").
 - v39: bilek dönüşü kısa yoldan; kaldırma, darbeyi karşılama, gevşeme, iniş; hafif gövde ve diz katkısı; daha yumuşak çıkış.
 - v40: kalkık sağ omzun üstündeki çukur için yalnız bu harekette açılan düzeltici biçim (docs/KARARLAR.md "Kılıç savun: sağ omuz çukuru").
