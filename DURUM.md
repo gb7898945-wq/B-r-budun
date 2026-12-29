@@ -1,4 +1,4 @@
-# DURUM (yeni oturum önce yalnız burayı okur)
+# DURUM (yeni oturum önce burayı okur)
 
 ## Proje
 Börü Budun: Göktürk döneminde geçen 3B, tek oyunculu, açık dünya oyunu (three.js; bilgisayar ve telefon tarayıcısı). Hafızasını kaybetmiş bir er, fırtınada Asena'nın yol göstermesiyle bir obaya sığınır.
@@ -40,12 +40,13 @@ Depo: https://github.com/gb7898945-wq/B-r-budun (mevcut kodun üzerine devam edi
 1. Claude tek görevi yapar ve sunar: görev `[~]` "onay bekliyor".
 2. Kullanıcı telefonda dener.
 3. Kullanıcı "çalıştı" der: o görev onaylanır, `[x]` olur.
-4. Claude aynı cevapta sıradaki görevi yapıp sunar; yeni görev `[~]` olur. Döngü sürer.
-"çalıştı" denmeden `[x]` konmaz ve sıradakine geçilmez.
+4. Claude sıradaki görevi yalnız sunar; görev `[ ]` kalır.
+5. Kullanıcı açıkça "başla / devam et" demeden yeni göreve başlanmaz.
+"çalıştı" yalnız o anki görevi onaylar; "çalıştı" denmeden `[x]` konmaz.
 
 ## Yeni oturumda okuma talimatı
-1. Yalnız bu dosyayı oku ve aktif görevi belirle.
-2. Aşağıdaki haritadan yalnız o görevin belgelerini (mümkünse yalnız ilgili başlığı) iste veya aç.
+1. Bu dosyayı oku; aktif görevi ve sırayı belirle.
+2. docs/KARARLAR.md "Karar dizini"ni tara, görevle ilgili KR kayıtlarını oku ve planda numaralarını yaz (docs/KURALLAR.md "Görev öncesi hafıza taraması"). Aşağıdaki haritadan yalnız o görevin belgelerini (mümkünse yalnız ilgili başlığı) iste veya aç.
 3. Kod dosyasını yalnız görev gerektiriyorsa aç; hangisi olduğuna docs/KOD.md'den bak.
 4. Deponun tamamını tarama, ZIP'i yeniden inceleme, ilgisiz dosya ve eski rapor açma.
 5. İş bitince yalnız etkilenen belgeleri güncelle.
@@ -56,8 +57,9 @@ Aksi yazmadıkça belgeler docs/ altındadır.
 
 | Görev | Oku |
 |---|---|
+| Her yeni görev | KURALLAR, KARARLAR dizini ve ilgili KR kayıtları |
 | Her kod görevi | KURALLAR, KOD, ilgili kod dosyası |
-| Bir işi düzeltmek ya da yeniden denemek | KARARLAR, yalnız ilgili başlık |
+| Bir işi düzeltmek ya da yeniden denemek | KARARLAR, ilgili KR kayıtları |
 | Karakter atölyesi (K1-K10) | KARAKTER |
 | Aşama planı, açık alt görevler, beklenen dosyalar | PLAN |
 | Görsel, hız, model, etkileşim yöntemi | YONTEM ilgili başlık |
