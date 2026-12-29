@@ -11,12 +11,13 @@ Depo: https://github.com/gb7898945-wq/B-r-budun (mevcut kodun üzerine devam edi
 - Bilinen eksikler: haydut yapıların içinden geçebiliyor; 600 m'deki dört gözcü noktası yok (2.3); kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride); dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
 
 ## Aktif görev
-- [~] **K3: Kılıç savun** - düzeltildi, telefon onayı bekliyor (?v=39): https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
+- [~] **K3: Kılıç savun** - sağ omuz çukuru giderildi, telefon onayı bekliyor (?v=40): https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
 - v38 reddedildi: ön kol burulması, mekanik hareket (docs/KARARLAR.md "Kılıç savun").
 - v39: bilek dönüşü kısa yoldan; kaldırma, darbeyi karşılama, gevşeme, iniş; hafif gövde ve diz katkısı; daha yumuşak çıkış.
-- Doğrulanan (yalnız bilgisayar tarayıcısı): ön kol en büyük adımı 144° -> 5°; diğer 7 hareketin tek başına oynatımı değişmedi; kareler incelendi. A16'da denenmedi.
-- Bilinen kalan: kalkık sağ omuzda ağırlıktan gelen çukur/esneme (x3.4); başka hareketin ortasında düğmeye basılırsa el sıçrayabiliyor.
-- Dosyalar: atolye/js/k3_dovus.js, atolye/js/k3.js, karakter-atolyesi-k3.html.
+- v40: kalkık sağ omzun üstündeki çukur için yalnız bu harekette açılan düzeltici biçim (docs/KARARLAR.md "Kılıç savun: sağ omuz çukuru").
+- Doğrulanan (yalnız bilgisayar tarayıcısı): v39'daki ön kol düzeltmesi korundu (kemik dönüşleri v39 ile aynı); diğer 7 hareket ve Dur/Yürü/Koş köşe köşe aynı; omuz çukuru 3,1 -> en çok 1,3 cm. A16'da denenmedi.
+- Bilinen kalan: köprücük kemiği yok; film aracı hâlâ x3.4 en büyük esneme yazıyor; başka hareketin ortasında düğmeye basılırsa el sıçrayabiliyor.
+- Dosyalar: atolye/js/k3.js, atolye/js/k3_film.js, karakter-atolyesi-k3.html (v39'dan: atolye/js/k3_dovus.js).
 
 ## Son onaylanan görev
 - [x] K3: Ok at (Türk usulü) - 29.12, A16, v38. Gövde/kalça/bacak/ayak yana dönüşü, kiriş elinin yanağa yaklaşması (yüze girmeden), sağ dirsek/omuz (pazı katlanması gidermiş), kiriş çizgisinin üst kısmı (göz hizasından geçmeden) - hepsi onaylandı. Ayrıntı: docs/KARARLAR.md "Ok at: gövde dönüşü, yanak teması, dirsek, kiriş".
