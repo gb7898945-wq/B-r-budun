@@ -44,7 +44,8 @@ Yeni kod dosyası açıldıkça buraya bir satır eklenir.
 - atolye/js/k3_teshis.js : K3 otomatik hareket çekimi ve paylaşımı
 - atolye/js/k3_el.js : ESKİ parmak kıvırma, artık kullanılmıyor (silinebilir)
 - atolye/js/k3_parmak.js : K3 omuz-kol-el ağırlığı, iki elin parmak kemikleri, sapa sarma; verisi atolye/model/kol.json (MPFB2, CC0)
-- atolye/js/k3_film.js : K3 film şeridi (12 kare, el ve kılıç yolu), esneme haritası, yakın çekim
+- atolye/js/k3_film.js : K3 film şeridi (12 kare, 6 açı, çaprazda el ve kılıç yolu), esneme haritası, yakın çekimler (boyun-omuz dahil); yalnız görüntüler
+- atolye/js/k3_film_v2_yedek.js : önceki film aracı (geri dönüş için, kullanılmıyor)
 - atolye/js/b3_test.js : B3 sayfasının tam testi (B2 sayfasını gizli çerçevede okur; zip.js kullanır)
 - atolye/js/b3_boyun_test.js : B3 hedefli boyun testi (b3_test.js yükler)
 - atolye/js/kas.js : kas belirginliği (arka planda hazırlanan alan, sürgü değişince tek GPU geçişiyle birleştirilir)
