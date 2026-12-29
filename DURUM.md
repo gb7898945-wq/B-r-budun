@@ -11,14 +11,14 @@ Depo: https://github.com/gb7898945-wq/B-r-budun (mevcut kodun üzerine devam edi
 - Bilinen eksikler: haydut yapıların içinden geçebiliyor; 600 m'deki dört gözcü noktası yok (2.3); kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride); dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
 
 ## Aktif görev
-- [~] **K3: Ok at (Türk usulü)** - v36 telefon testi yapıldı (1 ve 3 onaylı, 2 kısmen); v37 (yeni deneme, çekiş yolu düzeltmesi) hazırlandı, henüz test edilmedi. Sayfa ?v=37: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
+- [~] **K3: Ok at (Türk usulü)** - v37 telefon testi yapıldı (el yolu düzeldi, onaylı); kiriş için yeni deneme (v38) hazırlandı, henüz test edilmedi. Sayfa ?v=38: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
 - Kullanıcı tarifi (28.12, ekran görüntüleriyle): Türk tekniği; isabet için yan durur, oku yanağa kadar çeker, el gözün hemen altında yanağa bastırılır.
-- v36 telefon testi (29.12): (1) gövde/kalça/bacak/ayak dönüşü onaylı, dokunulmuyor. (3) omuzda pazı katlanması düzeldi, onaylı, dokunulmuyor. (2) bitiş noktası doğru ama ÇEKİŞ YOLU BOYUNCA el ve kiriş yanağın/yüzün içinden geçiyordu (yalnız bitiş değil, ara pozisyonlar da).
-- v37 (deneme, test bekliyor): k3_dovus.js'te durus() içine, yalnız ok atışında ve sağ elde, baş çevresinde bir "yasak küre" (yarıçap .95 dm, baş eklemi merkezli) eklendi; hedef bu kürenin içine her girdiğinde (t'nin HER ANINDA, yalnız bitişte değil) küre yüzeyine itiliyor. Mevcut bitiş noktası (yaklaşık uzaklık 1.32 dm) küreden daha uzakta olduğu için v36'da onaylanan bitiş davranışı değişmemeli. Dirsek kutbu (rp), bacak/ayak dönüşü ve ağırlıklara dokunulmadı.
-- Doğrulayabildiğim: kod okunarak, çekiş yolunun (kf .45->1.0 düz çizgi + yanak düzeltmesi) baş etrafında bir engelleme olmadan hesaplandığı ve bu yüzden ara noktalarda yüze girebileceği doğrulandı. Görsel/telefon testi yapılamadığı için küre merkezi/yarıçapının pratikte yeterli olup olmadığı doğrulanamadı - bu nedenle deneme olarak işaretlendi.
-- Telefonda özellikle bakılacak: çekiş sırasında el/kiriş artık yüze giriyor mu (film+esneme ile ara karelere bakmak faydalı), 1 ve 3 hâlâ bozulmadı mı.
-- Dosyalar: atolye/js/k3.js (yalnız sürüm numarası değişti, v36'daki nisanAl/yanak değişikliği aynen korundu), k3_dovus.js (yeni küre kısıtlaması eklendi), k3_parmak.js.
-- Tekrar etme (docs/KARARLAR.md): parmak ucunu kanca gibi aşırı bükme; göğüs-kol geçiş ağırlığında yırtılma yapan eski denemeyi yineleme (bu yüzden hem omuz hem de bu küre düzeltmesi ağırlığa değil IK/hedef hesabına yapıldı).
+- v37 telefon testi (29.12): el hareketi düzeldi, yanağın içinden geçmiyor - BU DÜZELTME KORUNACAK, dokunulmuyor. Ancak kirişin, elin tuttuğu noktanın ÜSTÜNDEKİ kısmı göz hizasından yüzün içinden geçiyordu (yalnız el değil, kirişin kendisi de kontrol edilmeliydi).
+- v38 (deneme, test bekliyor): kiriş çizimi 3 düz noktadan (üst uç, el noktası, alt uç) 4 noktaya çıkarıldı (atolye/js/k3_dovus.js, silahKoy). Üst uç ile el noktası arasındaki segmentin baş merkezine en yakın noktası bir küreye (yarıçap 1.0 dm) girerse araya bir kıvrım noktası eklenip küre yüzeyine itiliyor; girmiyorsa kıvrım noktası düz çizginin ortasında kalıyor (görünüşte fark yok). Baş konumu artık gerçek kemik dönüşünden alınıyor (k3.js, kemik[4]), durus()'teki yaklaşık hesaptan değil. El hareketi (nisanAl, yasak küre), dirsek kutbu (rp), yay geometrisi ve ok yönüne dokunulmadı.
+- Doğrulayabildiğim: kod okunarak kirişin önceden yalnızca 3 düz noktayla çizildiği ve üst segmentin hiç kontrol edilmediği doğrulandı. Görsel/telefon testi yapılamadığından küre yarıçapının (1.0 dm) pratikte yeterli olup olmadığı doğrulanamadı.
+- Telefonda özellikle bakılacak: kirişin üst kısmı artık göz/yüz hizasından geçiyor mu, el hareketi (v37) hâlâ bozulmadı mı, omuz (v36) hâlâ bozulmadı mı.
+- Dosyalar: atolye/js/k3.js (son objesine gerçek baş konumu eklendi), k3_dovus.js (kiriş çizimi 4 noktaya çıkarıldı, kıvrım hesabı eklendi), k3_parmak.js.
+- Tekrar etme (docs/KARARLAR.md): parmak ucunu kanca gibi aşırı bükme; göğüs-kol geçiş ağırlığında yırtılma yapan eski denemeyi yineleme (bu yüzden tüm düzeltmeler ağırlığa değil IK/çizim noktalarına yapıldı).
 
 ## Son onaylanan görev
 - [x] K3: Kılıç vur (28.12, A16).
