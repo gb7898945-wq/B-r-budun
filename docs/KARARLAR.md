@@ -41,6 +41,13 @@ Yönetici: DURUM.md. Yalnız ilgili başlık okunur. Kayıt kuralları: docs/KUR
 - Ders: ara karelerde bilek, dünya yönünden değil iki ucun ön kola göre dönüşünden kısa yolla hesaplanır. Yalnız sıçramayı yumuşatmak çözüm değil.
 - Yeni düzeltme (v39): henüz telefonda denenmedi, onaylı sayılmaz.
 
+### Kılıç savun: sağ omuz çukuru (29.12)
+- Tür: kullanıcının istediği düzeltme; v40 henüz telefonda denenmedi, onaylı sayılmaz.
+- Neden: köprücük kemiği yok; omuz üstü köşeler göğüs ve üst kol arasında paylaşılıyor, kol yaklaşık 92° kalkınca düz ortalama yüzeyi içeri çökertiyor.
+- Denenen, yeterli olmayan (yalnız bellekte): ağırlık yumuşatma (3,1 -> 2,2 cm), yarım kemik (değişmedi), kaba köprücük denemesi (1,9-2,2 cm ve yeni tümsek).
+- Uygulanan: siper duruşunda yumuşatılmış yüzey yüklemede bir kez hesaplanıp biçim hedefi olarak saklanır (k3.js omuzDuzelt); etkisi siper payı kadar açılır. Kemik ve ağırlık değişmez.
+- Ders: yalnız bir duruşta görülen çökmede, onaylı hareketlerin ortak ağırlığı yerine o duruşa bağlı düzeltici biçim kullanılabilir.
+
 ## Yürüme ve ayak
 ### Ayak parmağı geçiş bandını fazla genişletmek (28.12)
 - Tür: başarısız deney
