@@ -11,12 +11,13 @@ Depo: https://github.com/gb7898945-wq/B-r-budun (mevcut kodun üzerine devam edi
 - Bilinen eksikler: haydut yapıların içinden geçebiliyor; 600 m'deki dört gözcü noktası yok (2.3); kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride); dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
 
 ## Aktif görev
-- [~] **K3: Ok at (Türk usulü)** - telefonda test edildi, kullanıcı değerlendirmesi bekleniyor (3 soru soruldu). Sayfa ?v=35: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
+- [~] **K3: Ok at (Türk usulü)** - telefonda test edildi, 3 soruya kullanıcı cevabı alındı, yeni deneme (v36) sunuldu, henüz test edilmedi. Sayfa ?v=36: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
 - Kullanıcı tarifi (28.12, ekran görüntüleriyle): Türk tekniği; isabet için yan durur, oku yanağa kadar çeker, el gözün hemen altında yanağa bastırılır.
-- Teslim edilen (v34): kalça, bacak ve ayaklar da yana döner, gövde daha yan; kiriş eli gözün altında yanağa yaklaştırıldı. Mandal ve ok yönü aynı.
-- v34 film/esneme karesi incelendi: boyun/göğüs birleşiminde ve sağ omuzda belirgin esneme (x3.3, x2.9) görüldü. v35 (deneme): göğüs payı %100->%90, baş payı 0->%8 yapıldı; omurganın taşıdığı toplam büküm açısı küçültüldü (atolye/js/k3_dovus.js, durus()). Omuzdaki esneme bu değişiklikle dokunulmadı (kol/omuz ağırlık geçişinde geçmişte yırtılma yaşanmıştı, bkz. KARARLAR.md); ayrı incelenmeli.
+- Telefon testi sonucu (29.12): (1) gövde/kalça/bacak/ayak dönüşü onaylandı. (2) kiriş eli doğru konumda ANCAK el ve kiriş yüzün içinden geçiyordu. (3) boyun/göğüs esnemesi kabul edilebilir; AMA sağ omuzda pazının omuz ağına katlanıp girdiği görüldü.
+- v36 (deneme, test bekliyor): (a) yanak hedef noktası öne itildi (k3.js nisanAl, 0.85->1.15 dm) - el artık yanağa "değsin", içine girmesin. (b) sağ dirsek kutup yönü yukarı/dışarı kaydırıldı (k3_dovus.js CEK.rp) - pazının omuza katlanmasını azaltmak için; bu yalnızca duruş/IK değişikliği, ağırlıklara dokunulmadı (göğüs-kol ağırlık değişikliği geçmişte yırtılmaya yol açmıştı, bkz. KARARLAR.md - o tekrarlanmadı).
+- Telefonda özellikle bakılacak: el/kiriş yüze giriyor mu (düzeldi mi), sağ omuz-pazı katlanması azaldı mı, başka bir şey bozulmadı mı.
 - Dosyalar: atolye/js/k3.js, k3_dovus.js, k3_parmak.js.
-- Tekrar etme (docs/KARARLAR.md): parmak ucunu kanca gibi aşırı bükme; göğüs-kol geçiş ağırlığında yırtılma yapan eski denemeyi yineleme.
+- Tekrar etme (docs/KARARLAR.md): parmak ucunu kanca gibi aşırı bükme; göğüs-kol geçiş ağırlığında yırtılma yapan eski denemeyi yineleme (bu yüzden omuz düzeltmesi ağırlığa değil IK'ya yapıldı).
 
 ## Son onaylanan görev
 - [x] K3: Kılıç vur (28.12, A16).
