@@ -89,6 +89,16 @@ export function durus(h, p, bilgi, ofs) {
     const L1 = fark(bas + 1, bas).length(), L2 = fark(bas + 2, bas + 1).length();
     const hedef = p[yan].clone(); hedef.y += boyFarki;
     if (ofs) hedef.addScaledVector(ofs[yan], THREE.MathUtils.clamp(p["a" + yan], 0, 1));
+    // Deneme: kiriş eli yanağa yaklaşırken (yalnız bitişte değil, ÇEKİŞ YOLU BOYUNCA HER ANDA) baş çevresinde
+    // bir "yasak küre"den uzak tutulur; içine giren hedef küre yüzeyine itilir. Baş merkezi, bu fonksiyondaki
+    // omuz hesabıyla aynı yöntemle (boyun üzerinden) bulunur. Yalnız ok atışında ve sağ elde; ağırlıklara,
+    // dirsek kutbuna (rp, onaylı) ve bacak/ayak dönüşüne (onaylı) dokunulmadı.
+    if (atis && yan === "r") {
+      const kafa = bilgi[0].a.clone().add(fark(1, 0).applyQuaternion(G[0])).add(fark(2, 1).applyQuaternion(G[1]))
+        .add(fark(3, 2).applyQuaternion(G[2])).add(fark(4, 3).applyQuaternion(G[3]));
+      const YARICAP = .95, uzaklik = hedef.clone().sub(kafa);
+      if (uzaklik.length() < YARICAP) hedef.copy(kafa).addScaledVector(uzaklik.normalize(), YARICAP);
+    }
     const u = hedef.clone().sub(omuz), m = THREE.MathUtils.clamp(u.length(), Math.abs(L1 - L2) + .05, L1 + L2 - .02); u.normalize();
     const cos = THREE.MathUtils.clamp((L1 * L1 + m * m - L2 * L2) / (2 * L1 * m), -1, 1);
     const kutup = p[yan + "p"].clone(); kutup.addScaledVector(u, -kutup.dot(u)).normalize();
