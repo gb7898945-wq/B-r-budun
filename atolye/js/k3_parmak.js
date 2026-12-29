@@ -6,8 +6,9 @@ const SAP = 0.16, ET = 0.09; // sap ve parmak yarıçapı (dm)
 const YUMUSA = (t, a, b) => THREE.MathUtils.smoothstep(t, a, b);
 
 // Kol, el ve omuz çevresindeki köşelere hazır ağırlık. sira: k3 kemik numaraları
-export function kolAgirlik(vi, temel, no, ag4, sira) {
-  const pay = new Map(), kol = new Map();
+// kp: köşe başına köprücük payı [sağ, sol]; göğüs ağırlığının ne kadarının köprücükle döneceğini söyler
+export function kolAgirlik(vi, temel, no, ag4, sira, kp) {
+  const pay = new Map(), kol = new Map(), klav = { r: new Map(), l: new Map() };
   const ekle = (k, b, w, kolMu) => {
     if (!pay.has(k)) pay.set(k, new Map());
     pay.get(k).set(b, (pay.get(k).get(b) || 0) + w);
@@ -19,7 +20,7 @@ export function kolAgirlik(vi, temel, no, ag4, sira) {
     const yan = ad.slice(-1), S = sira[yan];
     if (!S) continue;
     const b = ad.slice(0, -2);
-    if (b === "clavicle") l.forEach(([k, w]) => ekle(k, 2, w, true));
+    if (b === "clavicle") l.forEach(([k, w]) => { ekle(k, 2, w, true); klav[yan].set(k, (klav[yan].get(k) || 0) + w); });
     else if (b === "upperarm") {
       // üst kolun burulması da omuzdan dirseğe yavaş yavaş dağılır
       const O = new THREE.Vector3(...veri.yan[yan].omuz), E = new THREE.Vector3(...veri.yan[yan].dirsek).sub(O), p = new THREE.Vector3();
@@ -44,6 +45,7 @@ export function kolAgirlik(vi, temel, no, ag4, sira) {
     if (!karis) return;
     const a = new Map(), top = [...pay.get(k).values()].reduce((x, y) => x + y);
     pay.get(k).forEach((w, b) => a.set(b, (w / top) * karis));
+    ["r", "l"].forEach((yan, n) => (kp[i * 2 + n] = ((klav[yan].get(k) || 0) / top) * karis));
     for (let n = 0; n < 4; n++) if (ag4[i * 4 + n]) a.set(no[i * 4 + n], (a.get(no[i * 4 + n]) || 0) + ag4[i * 4 + n] * (1 - karis));
     const ilk = [...a].sort((x, y) => y[1] - x[1]).slice(0, 4), t = ilk.reduce((x, y) => x + y[1], 0);
     for (let n = 0; n < 4; n++) { no[i * 4 + n] = ilk[n] ? ilk[n][0] : 0; ag4[i * 4 + n] = ilk[n] ? ilk[n][1] / t : 0; }

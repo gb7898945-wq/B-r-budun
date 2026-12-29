@@ -1,6 +1,6 @@
 // K3 dövüş hareketleri: el HEDEFLERİ verilir, dirsek hesapla bulunur. +x sol, +y yukarı, +z ileri (birim dm).
 import * as THREE from "three";
-const V = (a) => new THREE.Vector3(...a), Y = V([0, 1, 0]), X = V([1, 0, 0]);
+const V = (a) => new THREE.Vector3(...a), Y = V([0, 1, 0]), X = V([1, 0, 0]), Z = V([0, 0, 1]);
 // r, l: el (bilek) yeri; rp, lp: dirseğin bakacağı yön; y: gövde dönüşü, e: öne eğim; k: kılıç yönü
 const G = { r: [-1.8, 3.2, 2.5], l: [1.6, 3.9, 2.8], rp: [-1, -.8, -.2], lp: [1, -.8, -.2], y: 0, e: 5, k: [0, .75, .65],
   rt: [.6, .8, 0], lt: [-.6, .8, 0], ar: 0, al: 0, s: 0, c: 0 }; // s, c: yalnız Kılıç savun (bilek dönüşü 0 hazır - 1 siper; diz kırma); rt, lt: başparmağın bakacağı yön; ar, al: ok atışında elin nişana kilitlenme payı
@@ -85,6 +85,13 @@ function bilekUc(bilgi) {
   }
   return u;
 }
+// Köprücük: kol aşağı-dikeyden açıldıkça omuz eklemi göğüs-köprücük ekleminin çevresinde yükselir.
+// yon: üst kolun göğse göre yönü (birim); yan: "r" | "l"
+const KOPRU_EN = THREE.MathUtils.degToRad(30), KOPRU_BAS = THREE.MathUtils.degToRad(45), KOPRU_SON = THREE.MathUtils.degToRad(140);
+export function kopruAci(yon, yan) {
+  const teta = Math.acos(THREE.MathUtils.clamp(-yon.y, -1, 1)); // 0: kol aşağı sarkık
+  return (yan === "l" ? 1 : -1) * KOPRU_EN * THREE.MathUtils.smoothstep(teta, KOPRU_BAS, KOPRU_SON);
+}
 // duruş: kemik sırasına göre dünya dönüşleri (p: yaylardan geçmiş değerler)
 // ofs: ok atışında ellerin nişana oturması için ölçülen düzeltme (k3.js)
 export function durus(h, p, bilgi, ofs) {
@@ -99,7 +106,11 @@ export function durus(h, p, bilgi, ofs) {
   let bilek = null; // sağ elin ön kola göre dönüşü (ön kol burulmayı üstlenmeden önce)
   const fark = (j, k) => bilgi[j].a.clone().sub(bilgi[k].a);
   for (const [bas, yan, but] of [[5, "l", [[.18, -1, .4], [.05, -1, -.1]]], [11, "r", [[-.2, -1, -.3], [-.05, -1, -.3]]]]) {
-    const omuz = bilgi[0].a.clone().add(fark(1, 0).applyQuaternion(G[0])).add(fark(2, 1).applyQuaternion(G[1])).add(fark(bas, 2).applyQuaternion(G[2]));
+    const gogus = bilgi[0].a.clone().add(fark(1, 0).applyQuaternion(G[0])).add(fark(2, 1).applyQuaternion(G[1]));
+    const kopru = bilgi.kopru[yan], kopruQ = new THREE.Quaternion(); // göğüs-köprücük eklemi ve dönüşü
+    // omuz eklemi köprücükle birlikte yükselir; el hedefine dirsek bu yeni eklemden hesaplanır
+    const omuzYeri = () => bilgi[bas].a.clone().sub(kopru).applyQuaternion(kopruQ).add(kopru).sub(bilgi[2].a).applyQuaternion(G[2]).add(gogus);
+    let omuz = omuzYeri();
     const L1 = fark(bas + 1, bas).length(), L2 = fark(bas + 2, bas + 1).length();
     const hedef = p[yan].clone(); hedef.y += boyFarki;
     if (ofs) hedef.addScaledVector(ofs[yan], THREE.MathUtils.clamp(p["a" + yan], 0, 1));
@@ -113,11 +124,18 @@ export function durus(h, p, bilgi, ofs) {
       const YARICAP = .95, uzaklik = hedef.clone().sub(kafa);
       if (uzaklik.length() < YARICAP) hedef.copy(kafa).addScaledVector(uzaklik.normalize(), YARICAP);
     }
-    const u = hedef.clone().sub(omuz), m = THREE.MathUtils.clamp(u.length(), Math.abs(L1 - L2) + .05, L1 + L2 - .02); u.normalize();
-    const cos = THREE.MathUtils.clamp((L1 * L1 + m * m - L2 * L2) / (2 * L1 * m), -1, 1);
-    const kutup = p[yan + "p"].clone(); kutup.addScaledVector(u, -kutup.dot(u)).normalize();
-    const dirsek = omuz.clone().addScaledVector(u, L1 * cos).addScaledVector(kutup, L1 * Math.sqrt(1 - cos * cos));
-    const on = omuz.clone().addScaledVector(u, m).sub(dirsek);
+    let dirsek, on;
+    // köprücük açısı kolun yönüne, kolun yönü de eklemin yerine bağlı: birkaç adımda oturur
+    for (let tur = 0; ; tur++) {
+      const u = hedef.clone().sub(omuz), m = THREE.MathUtils.clamp(u.length(), Math.abs(L1 - L2) + .05, L1 + L2 - .02); u.normalize();
+      const cos = THREE.MathUtils.clamp((L1 * L1 + m * m - L2 * L2) / (2 * L1 * m), -1, 1);
+      const kutup = p[yan + "p"].clone(); kutup.addScaledVector(u, -kutup.dot(u)).normalize();
+      dirsek = omuz.clone().addScaledVector(u, L1 * cos).addScaledVector(kutup, L1 * Math.sqrt(1 - cos * cos));
+      on = omuz.clone().addScaledVector(u, m).sub(dirsek);
+      if (tur === 4) break;
+      kopruQ.setFromAxisAngle(Z, kopruAci(dirsek.clone().sub(omuz).normalize().applyQuaternion(G[2].clone().invert()), yan));
+      omuz = omuzYeri();
+    }
     // dirsek menteşe gibi bükülür: üst kol ve ön kol aynı büküm düzleminde döner (kol burulup sıkışmaz)
     const d0 = fark(bas + 1, bas), d1 = fark(bas + 2, bas + 1), n0 = d0.clone().cross(d1).normalize();
     const d2 = dirsek.clone().sub(omuz), n = d2.clone().cross(on).normalize();
