@@ -11,6 +11,9 @@ Depo: https://github.com/gb7898945-wq/B-r-budun (mevcut kodun üzerine devam edi
 - Bilinen eksikler: haydut yapıların içinden geçebiliyor; 600 m'deki dört gözcü noktası yok (2.3); kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride); dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
 
 ## Aktif görev
+- [~] **Film + esneme aracı v3 (çok açılı)** - onay bekliyor. 6 açı (12 kare; normal + harita), sağ boyun-omuz sabit yakın çekimi (arkadan), görüntüde hareket/araç sürümü ve zaman. Yalnız görüntüleme aracı: omuz çökmesini ÇÖZMEZ. "çalıştı" yalnız bu aracı onaylar. Bilgisayarda (başsız tarayıcı) denendi: 11 harekette köşe konumları eskiyle aynı. A16'da denenmedi. Dosyalar: atolye/js/k3_film.js, k3.js, karakter-atolyesi-k3.html (?v=41). Geri dönüş: atolye/js/k3.js içinde `k3_film.js?v=3` yerine `k3_film_v2_yedek.js?v=1`.
+
+### Bekleyen (ayrı görev)
 - [~] **K3: Kılıç savun** - v40 telefonda onaylanmadı: boyun-omuz geçişinde çökme (KR-023). Teşhis ve plan sunuldu, kod için kullanıcı onayı bekliyor: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
 - v38 reddedildi: ön kol burulması, mekanik hareket (docs/KARARLAR.md "Kılıç savun").
 - v39: bilek dönüşü kısa yoldan; kaldırma, darbeyi karşılama, gevşeme, iniş; hafif gövde ve diz katkısı; daha yumuşak çıkış.
