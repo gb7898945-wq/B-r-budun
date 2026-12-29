@@ -19,6 +19,7 @@ Yönetici: DURUM.md. Burada değişen karar ilgili dosyayla çelişirse ikisini 
 - Yalnız gelecekte hatayı önleyecek kayıt eklenir.
 
 ## Çalışma
+- Dosya teslim ederken HER ZAMAN yükleneceği klasörün GitHub bağlantısını ver: https://github.com/gb7898945-wq/B-r-budun/upload/main/<klasör> (ana klasör için sonda klasör yok). Silinecek dosya varsa silme bağlantısını da ver: .../delete/main/<dosya yolu>.
 - Kısa, Türkçe, adım adım anlat. Gerekenleri tek mesajda iste; görmediğin içeriği tahmin etme.
 - Kodlamadan önce en fazla 5 maddeyle "bitince ne görülecek" yaz. Belgede olmayan görsel ya da mekanik ayrıntı gerekiyorsa en fazla 3 soru sor; cevabı docs/GORSEL.md veya docs/MEKANIK.md'ye ekle.
 - Çalışan şeyler bozulmaz. Başka dosyanın kullandığı fonksiyon adları değiştirilmez.

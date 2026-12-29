@@ -19,6 +19,13 @@ Yönetici: DURUM.md. Yalnız ilgili başlık okunur. Kayıt kuralları: docs/KUR
 - Sonra: kemik ve ağırlık düzeltmeleriyle Kılıç vur onaylandı (bu kayıt güncel bir hata değildir).
 - Kaynak: GECMIS_KAYIT "K3 sağ el parmakları".
 
+### Ok at: gövde dönüşü, yanak teması, dirsek, kiriş (29.12)
+- Tür: kabul edilmiş mevcut durum (kullanıcı onayı, telefon, v38)
+- Denenen: (1) ok atışında gövde dönüşü kalça/bel/göğüs/boyun/baş arasında yeniden paylaştırıldı (göğüs payı %100->%90, başa %8 pay verildi) - boyun/göğüs esnemesini azalttı, kullanıcı kabul edilebilir buldu. (2) Kiriş elinin yanak hedef noktası yüzeyin biraz önüne itildi - el artık yanağa değiyor, içine girmiyor. (3) Sağ dirseğin kutup (bend) yönü yukarı/dışarı kaydırıldı - pazının omuza katlanmasını giderdi. (4) Kiriş eli ve kirişin üst parçası için, baş merkezli bir "yasak küre"ye (IK hedefi / çizim noktası bu kürenin içine her girdiğinde yüzeyine itilir) dayalı yol-boyunca çakışma önleme eklendi - yalnız bitiş noktasını değil, hareketin bütün ara anlarını kapsar.
+- Sonuç: 4 kullanıcı testi (v35-v38) sonunda hepsi onaylandı; görev [x].
+- Ders: yüz/baş çevresindeki çakışmalar (el, kiriş gibi ince nesneler) AĞIRLIK değiştirmeden, yalnızca IK hedefini veya çizim noktasını bir "yasak küre"ye göre itmekle çözülebilir; bu yöntem göğüs-kol ağırlık denemesindeki yırtılma riskini taşımaz çünkü ağ/ağırlık dosyasına dokunmaz. Yalnız bitiş noktasını düzeltmek yetmez; ara pozisyonlar (hareketin tamamı) ayrıca kontrol edilmeli. Aynı teknik ileride Kiriş boğma gibi kirişle ilgili başka hareketlerde de kullanılabilir.
+- Kaynak: DURUM.md geçmişi (bu sohbet, 29.12, v34-v38).
+
 ### Yürüyüşte omuz: göğüs-kol geçiş ağırlığı (28.12)
 - Tür: başarısız deney
 - Denenen: göğüs-kol geçiş ağırlığını 3 kez değiştirmek.
@@ -26,6 +33,13 @@ Yönetici: DURUM.md. Yalnız ilgili başlık okunur. Kayıt kuralları: docs/KUR
 - Ders: aynı ağırlık değişikliği aynı biçimde yinelenmez.
 - İşe yarayan: koltuk altı ağırlıklarını komşu köşelerle yumuşatmak (k3.js koltukYumusat); Yürü onaylandı.
 - Kaynak: GECMIS_KAYIT "K3 omuz/ayak", "K3 koltuk altı".
+
+### Kılıç savun: ön kol burulması ve mekanik hareket (29.12)
+- Tür: kullanıcı reddi (telefon, v38) + kanıtlanmış hata
+- Denenen: elin yönü her karede kılıcın dünyadaki yönünden hesaplanıyordu; hazır -> siper -> bekle -> hazır.
+- Sonuç: ön kol ıslak çamaşır gibi burulmuş; hareket yapay. Ölçüm: ön kol tek karede 144° (1/60 sn) dönüyor, el 85° yerine ters yönden dolanıyor.
+- Ders: ara karelerde bilek, dünya yönünden değil iki ucun ön kola göre dönüşünden kısa yolla hesaplanır. Yalnız sıçramayı yumuşatmak çözüm değil.
+- Yeni düzeltme (v39): henüz telefonda denenmedi, onaylı sayılmaz.
 
 ## Yürüme ve ayak
 ### Ayak parmağı geçiş bandını fazla genişletmek (28.12)
