@@ -2,7 +2,8 @@
 // Ayrıca en çok bozulan iki yerin yakın çekimi ve sağ boyun-omuz sabit yakın çekimi.
 // Yalnız görüntüler: beden, kemik, ağırlık ve hareket hesabına dokunmaz.
 import * as THREE from "three";
-const G = 360, Y = 432, KARE = 12, ARAC = 3; // ARAC: film aracının sürümü
+import { zipYap } from "./zip.js?v=1";
+const G = 360, Y = 432, KARE = 12, ARAC = 4; // ARAC: film aracının sürümü
 // yon: hedeften kameraya [x, z]. Beden +z'ye bakar; karakterin sağı -x. Üst açıda görüntünün üstü bedenin önüdür.
 const ACILAR = {
   capraz: { ad: "Çapraz", yon: [0.64, 0.77] }, on: { ad: "Ön", yon: [0, 1] }, arka: { ad: "Arka", yon: [0, -1] },
@@ -92,7 +93,7 @@ export function filmKur(k) {
     const ilerle = (t) => { while (gecen < t - 1e-6) { k.adim(1 / 60); gecen += 1 / 60; } };
     const kagit = () => sayfa(G * 4, Y * 3);
     const gorunum = acilar.map((id) => ({ id, film: kagit(), boya: kagit() }));
-    const boyun = kagit(), boyunBoya = kagit(), iz = [[], [], []], enKotu = [];
+    const boyun = kagit(), boyunBoya = kagit(), iz = [[], [], []], enKotu = [], zamanlar = [], yakinlar = [];
     basla();
     const merkez = k.kisi.position.clone();
     for (let n = 0; n < KARE * 2; n++) { // tek sayılı örnekler yalnız ölçülür
@@ -105,7 +106,7 @@ export function filmKur(k) {
       if (kilic.visible) { ag.updateMatrixWorld(true); iz[2].push(kilic.localToWorld(new THREE.Vector3(0, 7.5, 0))); }
       if (n % 2) continue;
       const kare = n / 2, x = (kare % 4) * G, y = Math.floor(kare / 4) * Y, yazi = `${ad} · ${kare + 1}/${KARE} · ${t.toFixed(2)} sn`;
-      durum(`Çekiliyor: ${kare + 1}/${KARE}`); await new Promise((r) => setTimeout(r, 20));
+      zamanlar.push(t); durum(`Çekiliyor: ${kare + 1}/${KARE}`); await new Promise((r) => setTimeout(r, 20));
       // Poz bu karede bir kez hesaplandı: aynı poz bütün açılardan görüntülenir
       for (const g of gorunum) {
         const aci = ACILAR[g.id], [, cf] = g.film, [, cb] = g.boya;
@@ -135,7 +136,7 @@ export function filmKur(k) {
       const { oran, simdi } = olc(), { ag, bolge } = k.parca();
       const hedef = ag.localToWorld(new THREE.Vector3(simdi[s.i * 3], simdi[s.i * 3 + 1], simdi[s.i * 3 + 2]));
       const isim = BOLGE[bolge(s.i).replace(/^[LR]/, "")] || bolge(s.i), yazi = `${isim} · x${s.r.toFixed(1)} · ${s.t.toFixed(2)} sn`;
-      rapor.push(yazi);
+      rapor.push(yazi); yakinlar.push({ isim, t: s.t, ornek: Math.round((s.t * KARE * 2) / sure + 0.5) });
       bak(hedef, 1.1, 0.05); ciz(); kopyala(cy, n * 2 * G, 0, G, Y, yazi); ciz(oran); kopyala(cy, (n * 2 + 1) * G, 0, G, Y, "esneme");
     }
     k.bitir();
@@ -148,8 +149,36 @@ export function filmKur(k) {
     if (secilen.length) liste.push([[yakin], "yakin"]);
     const dosyalar = [];
     for (const [s, son] of liste) dosyalar.push(await dosya(s, son));
-    return { dosyalar, rapor };
+    return { dosyalar, rapor, turler: liste.map(([, son]) => son), surum: k.surum, zamanlar, yakinlar };
   };
+}
+
+// Toplu sayfalar teker teker açılıp karelere kesilir ve sayfalarla birlikte ZIP'e konur.
+// Aynı anda yalnız bir sayfa açık tutulur (telefon belleği).
+async function zipHazirla(ad, { dosyalar, turler, zamanlar, yakinlar }, durum) {
+  const h = sade(ad), sn = (t) => `t${t.toFixed(2)}s`, iki = (n) => String(n).padStart(2, "0");
+  const tuval = document.createElement("canvas"); tuval.width = G; tuval.height = Y;
+  const c = tuval.getContext("2d"), liste = [];
+  let kareSayisi = 0;
+  for (const [i, sayfa] of dosyalar.entries()) {
+    durum(`ZIP hazırlanıyor: sayfa ${i + 1}/${dosyalar.length}`);
+    liste.push({ ad: `sayfalar/${sayfa.name}`, blob: sayfa });
+    const son = turler[i], tur = son.endsWith("-esneme") ? "harita" : "normal", aci = son.replace("-esneme", "");
+    const hucre = aci === "yakin"
+      ? yakinlar.flatMap((y, n) => ["normal", "harita"].map((t, j) => ({ no: n * 2 + j,
+          yol: `kareler/yakin/${h}_capraz_${t}_yakin${n + 1}-${sade(y.isim)}_ornek${iki(y.ornek)}-${KARE * 2}_${sn(y.t)}.jpg` })))
+      : zamanlar.map((t, k) => ({ no: k, yol: `kareler/${aci}/${tur}/${h}_${aci}_${tur}_k${iki(k + 1)}-${KARE}_${sn(t)}.jpg` }));
+    const resim = await createImageBitmap(sayfa);
+    for (const { no, yol } of hucre) {
+      c.drawImage(resim, (no % 4) * G, Math.floor(no / 4) * Y, G, Y, 0, 0, G, Y);
+      const blob = await new Promise((r) => tuval.toBlob(r, "image/jpeg", 0.92));
+      if (!blob) throw new Error("kare oluşturulamadı: " + yol);
+      liste.push({ ad: yol, blob }); kareSayisi++;
+    }
+    resim.close();
+  }
+  durum("ZIP paketleniyor…");
+  return { blob: await zipYap(liste), kareSayisi, sayfaSayisi: dosyalar.length };
 }
 
 export function filmPaneli(cek, hareketler) {
@@ -168,7 +197,8 @@ export function filmPaneli(cek, hareketler) {
   dugme("Kapat", () => { adresler.forEach((u) => URL.revokeObjectURL(u)); kutu.remove(); });
 
   function goster(ad, liste) {
-    cek(ad, (m) => (yazi.textContent = m), liste).then(({ dosyalar, rapor }) => {
+    cek(ad, (m) => (yazi.textContent = m), liste).then((sonuc) => {
+      const { dosyalar, rapor } = sonuc;
       yazi.textContent = `${ad}: ` + (rapor.length ? "en çok bozulan: " + rapor.join(" | ") : "belirgin esneme yok");
       // Paylaşım en çok 10'luk gruplara bölünür
       const grup = [];
@@ -183,8 +213,25 @@ export function filmPaneli(cek, hareketler) {
           await new Promise((r) => setTimeout(r, 300));
         }
       });
+      let zip = null;
+      const zipBilgi = document.createElement("p");
+      const zd = dugme("ZIP indir", async () => {
+        zd.disabled = true;
+        try {
+          if (!zip) {
+            const z = await zipHazirla(ad, sonuc, (m) => (zipBilgi.textContent = m));
+            if (!kutu.isConnected) return; // panel kapatıldı
+            zip = { ...z, url: URL.createObjectURL(z.blob), ad: `k3-v${sonuc.surum}-${sade(ad)}-${liste.length > 1 ? "hepsi" : liste[0]}.zip` };
+            adresler.push(zip.url);
+          }
+          const a = document.createElement("a"); a.href = zip.url; a.download = zip.ad; a.click();
+          zipBilgi.textContent = `${zip.ad}: ${zip.kareSayisi} kare + ${zip.sayfaSayisi} toplu görüntü (${(zip.blob.size / 1e6).toFixed(1)} MB). Paylaşmak için telefonda Dosyalar > İndirilenler'den aç.`;
+        } catch (e) { zipBilgi.textContent = "ZIP hatası: " + e.message; }
+        zd.disabled = false;
+      });
+      kutu.append(zipBilgi);
       for (const u of url) { const im = new Image(); im.loading = "lazy"; im.src = u; im.style.cssText = "width:100%;margin-top:8px"; kutu.append(im); }
-      window.k3Film = { dosyalar, rapor };
+      window.k3Film = sonuc;
     }).catch((e) => (yazi.textContent = "Hata: " + e.message));
   }
 }
