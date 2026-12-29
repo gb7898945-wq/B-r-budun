@@ -7,24 +7,20 @@ Depo: https://github.com/gb7898945-wq/B-r-budun (mevcut kodun üzerine devam edi
 
 ## Güncel aşama (28.12.2026)
 - Aşama 1 bitti. Aşama 2 sürüyor (docs/PLAN.md). Karakter işi K sırasıyla yürüyor (docs/KARAKTER.md): K1, K2 onaylı; **K3 sürüyor**.
-- K3'te onaylanan hareketler: Dur, Yürü, Koş, Koş -> Dur, Kılıç vur.
+- K3'te onaylanan hareketler: Dur, Yürü, Koş, Koş -> Dur, Kılıç vur, Ok at.
 - Bilinen eksikler: haydut yapıların içinden geçebiliyor; 600 m'deki dört gözcü noktası yok (2.3); kahraman oba içinde kılıç taşıyor (OBA töre 12, ileride); dallar ve kişiler yer yüksekliğini okumuyor (oba düz olduğu için sorun yok).
 
 ## Aktif görev
-- [~] **K3: Ok at (Türk usulü)** - v37 telefon testi yapıldı (el yolu düzeldi, onaylı); kiriş için yeni deneme (v38) hazırlandı, henüz test edilmedi. Sayfa ?v=38: https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
-- Kullanıcı tarifi (28.12, ekran görüntüleriyle): Türk tekniği; isabet için yan durur, oku yanağa kadar çeker, el gözün hemen altında yanağa bastırılır.
-- v37 telefon testi (29.12): el hareketi düzeldi, yanağın içinden geçmiyor - BU DÜZELTME KORUNACAK, dokunulmuyor. Ancak kirişin, elin tuttuğu noktanın ÜSTÜNDEKİ kısmı göz hizasından yüzün içinden geçiyordu (yalnız el değil, kirişin kendisi de kontrol edilmeliydi).
-- v38 (deneme, test bekliyor): kiriş çizimi 3 düz noktadan (üst uç, el noktası, alt uç) 4 noktaya çıkarıldı (atolye/js/k3_dovus.js, silahKoy). Üst uç ile el noktası arasındaki segmentin baş merkezine en yakın noktası bir küreye (yarıçap 1.0 dm) girerse araya bir kıvrım noktası eklenip küre yüzeyine itiliyor; girmiyorsa kıvrım noktası düz çizginin ortasında kalıyor (görünüşte fark yok). Baş konumu artık gerçek kemik dönüşünden alınıyor (k3.js, kemik[4]), durus()'teki yaklaşık hesaptan değil. El hareketi (nisanAl, yasak küre), dirsek kutbu (rp), yay geometrisi ve ok yönüne dokunulmadı.
-- Doğrulayabildiğim: kod okunarak kirişin önceden yalnızca 3 düz noktayla çizildiği ve üst segmentin hiç kontrol edilmediği doğrulandı. Görsel/telefon testi yapılamadığından küre yarıçapının (1.0 dm) pratikte yeterli olup olmadığı doğrulanamadı.
-- Telefonda özellikle bakılacak: kirişin üst kısmı artık göz/yüz hizasından geçiyor mu, el hareketi (v37) hâlâ bozulmadı mı, omuz (v36) hâlâ bozulmadı mı.
-- Dosyalar: atolye/js/k3.js (son objesine gerçek baş konumu eklendi), k3_dovus.js (kiriş çizimi 4 noktaya çıkarıldı, kıvrım hesabı eklendi), k3_parmak.js.
-- Tekrar etme (docs/KARARLAR.md): parmak ucunu kanca gibi aşırı bükme; göğüs-kol geçiş ağırlığında yırtılma yapan eski denemeyi yineleme (bu yüzden tüm düzeltmeler ağırlığa değil IK/çizim noktalarına yapıldı).
+- [~] **K3: Kılıç savun** - sunuldu, onay bekliyor. Aynı sayfa (?v=38): https://gb7898945-wq.github.io/B-r-budun/karakter-atolyesi-k3.html
+- Hareket zaten kodda hazırdı (BLOK duruşu, atolye/js/k3_dovus.js): kılıç yukarı-öne kaldırılır (göğüs/baş hizasında), sol el aşağıda açık kalır. "Kılıç savun" düğmesine basarak denenir. Yeni dosya yüklemeye gerek yok, aynı sayfa.
+- Doğrulayabildiğim: kod okunarak BLOK duruşunun tanımlı ve "Kılıç savun" düğmesinin sayfada zaten var olduğu doğrulandı (kodda daha önceki bir oturumda eklenmiş). Telefonda hiç denenmedi, görsel/esneme kontrolü yapılmadı - bu yüzden [~] "sunuldu" olarak işaretlendi, [x] değil.
+- Dosyalar: atolye/js/k3_dovus.js (değişmedi, önceden mevcuttu).
 
 ## Son onaylanan görev
-- [x] K3: Kılıç vur (28.12, A16).
+- [x] K3: Ok at (Türk usulü) - 29.12, A16, v38. Gövde/kalça/bacak/ayak yana dönüşü, kiriş elinin yanağa yaklaşması (yüze girmeden), sağ dirsek/omuz (pazı katlanması gidermiş), kiriş çizgisinin üst kısmı (göz hizasından geçmeden) - hepsi onaylandı. Ayrıntı: docs/KARARLAR.md "Ok at: gövde dönüşü, yanak teması, dirsek, kiriş".
 
 ## Sıradaki görev
-- [ ] K3: Kılıç savun. Ardından sırayla: Kalkan savun, Kalkan vur, Yumruk, El savun, Kiriş boğma (ok atılan yayın kirişiyle, yay elde).
+- [ ] K3: Kalkan savun. Ardından sırayla: Kalkan vur, Yumruk, El savun, Kiriş boğma (ok atılan yayın kirişiyle, yay elde; "yasak küre" tekniği burada da işe yarayabilir).
 
 ## Bekleyen onaylar
 "çalıştı" yalnız **aktif görevi** onaylar; aşağıdakiler ayrıca adıyla onaylanır.
